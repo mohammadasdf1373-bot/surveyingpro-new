@@ -1,73 +1,42 @@
-package androidx.fragment.app;
-
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.AnimationSet;
-import android.view.animation.Transformation;
+package com.android.billingclient.api;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-class s0 extends AnimationSet implements Runnable {
+public class s0 {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private String f5674a;
 
     /* JADX INFO: renamed from: b, reason: collision with root package name */
-    private final ViewGroup f2657b;
+    private String f5675b;
 
     /* JADX INFO: renamed from: c, reason: collision with root package name */
-    private final View f2658c;
+    private String f5676c;
 
-    /* JADX INFO: renamed from: d, reason: collision with root package name */
-    private boolean f2659d;
-
-    /* JADX INFO: renamed from: e, reason: collision with root package name */
-    private boolean f2660e;
-
-    /* JADX INFO: renamed from: f, reason: collision with root package name */
-    private boolean f2661f;
-
-    s0(Animation animation, ViewGroup viewGroup, View view) {
-        super(false);
-        this.f2661f = true;
-        this.f2657b = viewGroup;
-        this.f2658c = view;
-        addAnimation(animation);
-        viewGroup.post(this);
+    /* synthetic */ s0(e3 e3Var) {
     }
 
-    @Override // android.view.animation.AnimationSet, android.view.animation.Animation
-    public boolean getTransformation(long j10, Transformation transformation) {
-        this.f2661f = true;
-        if (this.f2659d) {
-            return !this.f2660e;
+    public t0 a() {
+        String str = this.f5676c;
+        if ("first_party".equals(str)) {
+            throw new IllegalArgumentException("Serialized doc id must be provided for first party products.");
         }
-        if (!super.getTransformation(j10, transformation)) {
-            this.f2659d = true;
-            b0.b1.a(this.f2657b, this);
+        if (this.f5675b == null) {
+            throw new IllegalArgumentException("Product id must be provided.");
         }
-        return true;
+        if (str != null) {
+            return new t0(this, null);
+        }
+        throw new IllegalArgumentException("Product type must be provided.");
     }
 
-    @Override // java.lang.Runnable
-    public void run() {
-        if (this.f2659d || !this.f2661f) {
-            this.f2657b.endViewTransition(this.f2658c);
-            this.f2660e = true;
-        } else {
-            this.f2661f = false;
-            this.f2657b.post(this);
-        }
+    public s0 b(String str) {
+        this.f5675b = str;
+        return this;
     }
 
-    @Override // android.view.animation.Animation
-    public boolean getTransformation(long j10, Transformation transformation, float f10) {
-        this.f2661f = true;
-        if (this.f2659d) {
-            return !this.f2660e;
-        }
-        if (!super.getTransformation(j10, transformation, f10)) {
-            this.f2659d = true;
-            b0.b1.a(this.f2657b, this);
-        }
-        return true;
+    public s0 c(String str) {
+        this.f5676c = str;
+        return this;
     }
 }

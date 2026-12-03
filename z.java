@@ -1,31 +1,29 @@
-package b6;
+package com.android.billingclient.api;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
-/* JADX INFO: loaded from: classes2.dex */
-class z {
+/* JADX INFO: loaded from: classes.dex */
+public final class z {
 
     /* JADX INFO: renamed from: a, reason: collision with root package name */
-    private final Class f4247a;
+    private final boolean f5719a;
 
     /* JADX INFO: renamed from: b, reason: collision with root package name */
-    private final boolean f4248b;
+    private final boolean f5720b;
 
-    public boolean equals(Object obj) {
-        if (obj instanceof z) {
-            z zVar = (z) obj;
-            if (zVar.f4247a.equals(this.f4247a) && zVar.f4248b == this.f4248b) {
-                return true;
-            }
-        }
-        return false;
+    private z(boolean z10, boolean z11) {
+        this.f5719a = z10;
+        this.f5720b = z11;
     }
 
-    public int hashCode() {
-        return ((this.f4247a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.f4248b).hashCode();
+    public static y c() {
+        return new y();
     }
 
-    private z(Class cls, boolean z10) {
-        this.f4247a = cls;
-        this.f4248b = z10;
+    boolean a() {
+        return this.f5719a;
+    }
+
+    boolean b() {
+        return this.f5720b;
     }
 }

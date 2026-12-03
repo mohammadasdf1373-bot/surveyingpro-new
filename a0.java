@@ -1,21 +1,19 @@
-package androidx.core.widget;
+package com.android.billingclient.api;
 
-import android.icu.text.DecimalFormatSymbols;
-import android.text.PrecomputedText;
-import android.widget.TextView;
+import org.json.JSONObject;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-abstract class a0 {
-    static String[] a(DecimalFormatSymbols decimalFormatSymbols) {
-        return decimalFormatSymbols.getDigitStrings();
-    }
+public final class a0 {
 
-    static PrecomputedText.Params b(TextView textView) {
-        return textView.getTextMetricsParams();
-    }
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private final int f5444a;
 
-    static void c(TextView textView, int i10) {
-        textView.setFirstBaselineToTopHeight(i10);
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    private final int f5445b;
+
+    a0(JSONObject jSONObject) {
+        this.f5444a = jSONObject.getInt("commitmentPaymentsCount");
+        this.f5445b = jSONObject.optInt("subsequentCommitmentPaymentsCount");
     }
 }

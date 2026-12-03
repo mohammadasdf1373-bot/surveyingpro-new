@@ -1,6 +1,13 @@
-package b0;
+package com.android.billingclient.api;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-public abstract /* synthetic */ class m3 {
+public enum m3 {
+    CANCEL,
+    RESTORE,
+    PAUSE,
+    RESUME,
+    FIX_PAYMENT,
+    CONFIRM_PRICE_CHANGE,
+    CONFIRM_PRICE_STEP_UP
 }

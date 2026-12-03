@@ -1,15 +1,23 @@
-package androidx.recyclerview.widget;
+package com.android.billingclient.api;
+
+import java.util.List;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-public final class v0 extends x0 {
-    @Override // androidx.recyclerview.widget.x0
-    public int e(int i10, int i11) {
-        return i10 % i11;
+public final class v0 {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private final List f5693a;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    private final List f5694b;
+
+    v0(List list, List list2) {
+        this.f5693a = list;
+        this.f5694b = list2;
     }
 
-    @Override // androidx.recyclerview.widget.x0
-    public int f(int i10) {
-        return 1;
+    public List a() {
+        return this.f5693a;
     }
 }
