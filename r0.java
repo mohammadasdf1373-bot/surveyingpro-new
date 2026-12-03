@@ -1,45 +1,31 @@
-package androidx.core.app;
+package androidx.fragment.app;
 
-import android.app.Notification;
-import android.app.RemoteInput;
-import android.os.Bundle;
+import android.animation.Animator;
+import android.view.animation.Animation;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-abstract class r0 {
-    static boolean a(RemoteInput remoteInput) {
-        return remoteInput.getAllowFreeFormInput();
+class r0 {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public final Animation f2648a;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    public final Animator f2649b;
+
+    r0(Animation animation) {
+        this.f2648a = animation;
+        this.f2649b = null;
+        if (animation == null) {
+            throw new IllegalStateException("Animation cannot be null");
+        }
     }
 
-    static CharSequence[] b(RemoteInput remoteInput) {
-        return remoteInput.getChoices();
-    }
-
-    static Bundle c(Notification.Action action) {
-        return action.getExtras();
-    }
-
-    static Bundle d(RemoteInput remoteInput) {
-        return remoteInput.getExtras();
-    }
-
-    static String e(Notification notification) {
-        return notification.getGroup();
-    }
-
-    static CharSequence f(RemoteInput remoteInput) {
-        return remoteInput.getLabel();
-    }
-
-    static RemoteInput[] g(Notification.Action action) {
-        return action.getRemoteInputs();
-    }
-
-    static String h(RemoteInput remoteInput) {
-        return remoteInput.getResultKey();
-    }
-
-    static String i(Notification notification) {
-        return notification.getSortKey();
+    r0(Animator animator) {
+        this.f2648a = null;
+        this.f2649b = animator;
+        if (animator == null) {
+            throw new IllegalStateException("Animator cannot be null");
+        }
     }
 }

@@ -1,4 +1,4 @@
-package androidx.customview;
+package androidx.lifecycle.extensions;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class R$string {
