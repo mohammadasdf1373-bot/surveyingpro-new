@@ -1,33 +1,16 @@
-package androidx.core.app;
+package androidx.lifecycle;
 
-import android.app.Notification;
-import android.media.AudioAttributes;
-import android.net.Uri;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-abstract class j1 {
-    static Notification.Builder a(Notification.Builder builder, String str) {
-        return builder.addPerson(str);
-    }
+public final class j1 extends o1 {
 
-    static Notification.Builder b(Notification.Builder builder, String str) {
-        return builder.setCategory(str);
-    }
+    /* JADX INFO: renamed from: d, reason: collision with root package name */
+    private final Map f2823d = new LinkedHashMap();
 
-    static Notification.Builder c(Notification.Builder builder, int i10) {
-        return builder.setColor(i10);
-    }
-
-    static Notification.Builder d(Notification.Builder builder, Notification notification) {
-        return builder.setPublicVersion(notification);
-    }
-
-    static Notification.Builder e(Notification.Builder builder, Uri uri, Object obj) {
-        return builder.setSound(uri, (AudioAttributes) obj);
-    }
-
-    static Notification.Builder f(Notification.Builder builder, int i10) {
-        return builder.setVisibility(i10);
+    public final Map f() {
+        return this.f2823d;
     }
 }

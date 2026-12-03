@@ -1,9 +1,12 @@
-package androidx.core.app;
+package androidx.lifecycle;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-public interface u1 {
-    void addOnMultiWindowModeChangedListener(a0.a aVar);
+final class u1 implements j1.b {
 
-    void removeOnMultiWindowModeChangedListener(a0.a aVar);
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public static final u1 f2875a = new u1();
+
+    private u1() {
+    }
 }

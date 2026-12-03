@@ -1,12 +1,12 @@
-package androidx.emoji2.text;
+package androidx.profileinstaller;
 
-import android.os.Handler;
-import android.os.Looper;
+import android.content.Context;
+import java.io.File;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
 abstract class c {
-    public static Handler a(Looper looper) {
-        return Handler.createAsync(looper);
+    static File a(Context context) {
+        return context.createDeviceProtectedStorageContext().getCodeCacheDir();
     }
 }
