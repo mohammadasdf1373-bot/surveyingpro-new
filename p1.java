@@ -1,12 +1,118 @@
-package androidx.lifecycle;
+package b0;
+
+import android.view.MotionEvent;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-final class p1 implements j1.b {
+class p1 {
 
     /* JADX INFO: renamed from: a, reason: collision with root package name */
-    public static final p1 f2845a = new p1();
+    private final float[] f3996a = new float[20];
 
-    private p1() {
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    private final long[] f3997b = new long[20];
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    private float f3998c = 0.0f;
+
+    /* JADX INFO: renamed from: d, reason: collision with root package name */
+    private int f3999d = 0;
+
+    /* JADX INFO: renamed from: e, reason: collision with root package name */
+    private int f4000e = 0;
+
+    p1() {
+    }
+
+    private void b() {
+        this.f3999d = 0;
+        this.f3998c = 0.0f;
+    }
+
+    private float e() {
+        long[] jArr;
+        long j10;
+        int i10 = this.f3999d;
+        if (i10 < 2) {
+            return 0.0f;
+        }
+        int i11 = this.f4000e;
+        int i12 = ((i11 + 20) - (i10 - 1)) % 20;
+        long j11 = this.f3997b[i11];
+        while (true) {
+            jArr = this.f3997b;
+            j10 = jArr[i12];
+            if (j11 - j10 <= 100) {
+                break;
+            }
+            this.f3999d--;
+            i12 = (i12 + 1) % 20;
+        }
+        int i13 = this.f3999d;
+        if (i13 < 2) {
+            return 0.0f;
+        }
+        if (i13 == 2) {
+            int i14 = (i12 + 1) % 20;
+            long j12 = jArr[i14];
+            if (j10 == j12) {
+                return 0.0f;
+            }
+            return this.f3996a[i14] / (j12 - j10);
+        }
+        float fAbs = 0.0f;
+        int i15 = 0;
+        for (int i16 = 0; i16 < this.f3999d - 1; i16++) {
+            int i17 = i16 + i12;
+            long[] jArr2 = this.f3997b;
+            long j13 = jArr2[i17 % 20];
+            int i18 = (i17 + 1) % 20;
+            if (jArr2[i18] != j13) {
+                i15++;
+                float f10 = f(fAbs);
+                float f11 = this.f3996a[i18] / (this.f3997b[i18] - j13);
+                fAbs += (f11 - f10) * Math.abs(f11);
+                if (i15 == 1) {
+                    fAbs *= 0.5f;
+                }
+            }
+        }
+        return f(fAbs);
+    }
+
+    private static float f(float f10) {
+        return (f10 < 0.0f ? -1.0f : 1.0f) * ((float) Math.sqrt(Math.abs(f10) * 2.0f));
+    }
+
+    void a(MotionEvent motionEvent) {
+        long eventTime = motionEvent.getEventTime();
+        if (this.f3999d != 0 && eventTime - this.f3997b[this.f4000e] > 40) {
+            b();
+        }
+        int i10 = (this.f4000e + 1) % 20;
+        this.f4000e = i10;
+        int i11 = this.f3999d;
+        if (i11 != 20) {
+            this.f3999d = i11 + 1;
+        }
+        this.f3996a[i10] = motionEvent.getAxisValue(26);
+        this.f3997b[this.f4000e] = eventTime;
+    }
+
+    void c(int i10, float f10) {
+        float fE = e() * i10;
+        this.f3998c = fE;
+        if (fE < (-Math.abs(f10))) {
+            this.f3998c = -Math.abs(f10);
+        } else if (this.f3998c > Math.abs(f10)) {
+            this.f3998c = Math.abs(f10);
+        }
+    }
+
+    float d(int i10) {
+        if (i10 != 26) {
+            return 0.0f;
+        }
+        return this.f3998c;
     }
 }

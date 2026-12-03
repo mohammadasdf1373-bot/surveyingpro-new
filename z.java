@@ -1,21 +1,31 @@
-package androidx.profileinstaller;
+package b6;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
-/* JADX INFO: loaded from: classes.dex */
-public class z {
+/* JADX INFO: loaded from: classes2.dex */
+class z {
 
     /* JADX INFO: renamed from: a, reason: collision with root package name */
-    final int f2991a;
+    private final Class f4247a;
 
     /* JADX INFO: renamed from: b, reason: collision with root package name */
-    private final boolean f2992b;
+    private final boolean f4248b;
 
-    /* JADX INFO: renamed from: c, reason: collision with root package name */
-    private final boolean f2993c;
+    public boolean equals(Object obj) {
+        if (obj instanceof z) {
+            z zVar = (z) obj;
+            if (zVar.f4247a.equals(this.f4247a) && zVar.f4248b == this.f4248b) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    z(int i10, boolean z10, boolean z11) {
-        this.f2991a = i10;
-        this.f2993c = z11;
-        this.f2992b = z10;
+    public int hashCode() {
+        return ((this.f4247a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.f4248b).hashCode();
+    }
+
+    private z(Class cls, boolean z10) {
+        this.f4247a = cls;
+        this.f4248b = z10;
     }
 }
