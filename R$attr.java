@@ -1,4 +1,4 @@
-package androidx.appcompat;
+package androidx.biometric;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class R$attr {
@@ -20,7 +20,6 @@ public final class R$attr {
     public static int actionMenuTextColor = 2130968591;
     public static int actionModeBackground = 2130968592;
     public static int actionModeCloseButtonStyle = 2130968593;
-    public static int actionModeCloseContentDescription = 2130968594;
     public static int actionModeCloseDrawable = 2130968595;
     public static int actionModeCopyDrawable = 2130968596;
     public static int actionModeCutDrawable = 2130968597;
@@ -31,7 +30,6 @@ public final class R$attr {
     public static int actionModeShareDrawable = 2130968602;
     public static int actionModeSplitBackground = 2130968603;
     public static int actionModeStyle = 2130968604;
-    public static int actionModeTheme = 2130968605;
     public static int actionModeWebSearchDrawable = 2130968606;
     public static int actionOverflowButtonStyle = 2130968607;
     public static int actionOverflowMenuStyle = 2130968608;
@@ -43,6 +41,7 @@ public final class R$attr {
     public static int alertDialogStyle = 2130968617;
     public static int alertDialogTheme = 2130968618;
     public static int allowStacking = 2130968621;
+    public static int alpha = 2130968622;
     public static int alphabeticModifiers = 2130968623;
     public static int arrowHeadLength = 2130968624;
     public static int arrowShaftLength = 2130968625;
@@ -72,9 +71,6 @@ public final class R$attr {
     public static int buttonStyleSmall = 2130968650;
     public static int buttonTint = 2130968651;
     public static int buttonTintMode = 2130968652;
-    public static int checkMarkCompat = 2130968653;
-    public static int checkMarkTint = 2130968654;
-    public static int checkMarkTintMode = 2130968655;
     public static int checkboxStyle = 2130968656;
     public static int checkedTextViewStyle = 2130968659;
     public static int closeIcon = 2130968661;
@@ -127,11 +123,19 @@ public final class R$attr {
     public static int editTextColor = 2130968728;
     public static int editTextStyle = 2130968729;
     public static int elevation = 2130968730;
-    public static int emojiCompatEnabled = 2130968733;
     public static int expandActivityOverflowButtonDrawable = 2130968734;
     public static int firstBaselineToTopHeight = 2130968740;
+    public static int font = 2130968743;
     public static int fontFamily = 2130968744;
+    public static int fontProviderAuthority = 2130968745;
+    public static int fontProviderCerts = 2130968746;
+    public static int fontProviderFetchStrategy = 2130968748;
+    public static int fontProviderFetchTimeout = 2130968749;
+    public static int fontProviderPackage = 2130968750;
+    public static int fontProviderQuery = 2130968751;
+    public static int fontStyle = 2130968753;
     public static int fontVariationSettings = 2130968754;
+    public static int fontWeight = 2130968755;
     public static int gapBetweenBars = 2130968756;
     public static int goIcon = 2130968757;
     public static int height = 2130968758;
@@ -263,6 +267,7 @@ public final class R$attr {
     public static int track = 2130968986;
     public static int trackTint = 2130968987;
     public static int trackTintMode = 2130968988;
+    public static int ttcIndex = 2130968989;
     public static int viewInflaterClass = 2130968990;
     public static int voiceIcon = 2130968991;
     public static int windowActionBar = 2130968992;

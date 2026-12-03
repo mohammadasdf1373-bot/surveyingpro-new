@@ -1,4 +1,4 @@
-package androidx.appcompat;
+package androidx.biometric;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class R$integer {
@@ -6,4 +6,5 @@ public final class R$integer {
     public static int abc_config_activityShortDur = 2131427329;
     public static int cancel_button_image_alpha = 2131427330;
     public static int config_tooltipAnimTime = 2131427331;
+    public static int status_bar_notification_info_maxnum = 2131427347;
 }

@@ -1,4 +1,4 @@
-package androidx.appcompat;
+package androidx.biometric;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class R$anim {
@@ -26,4 +26,5 @@ public final class R$anim {
     public static int btn_radio_to_on_mtrl_dot_group_animation = 2130771991;
     public static int btn_radio_to_on_mtrl_ring_outer_animation = 2130771992;
     public static int btn_radio_to_on_mtrl_ring_outer_path_animation = 2130771993;
+    public static int fragment_fast_out_extra_slow_in = 2130771994;
 }

@@ -1,103 +1,78 @@
-package a4;
+package androidx.core.app;
 
-import net.lingala.zip4j.util.InternalZipConstants;
+import android.content.ComponentName;
+import android.content.Context;
+import android.os.PowerManager;
+import com.bytedance.sdk.openadsdk.TTAdConstant;
+import com.mbridge.msdk.playercommon.exoplayer2.source.chunk.ChunkedTrackBlacklistUtil;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-class y {
+final class y extends i0 {
 
-    /* JADX INFO: renamed from: a, reason: collision with root package name */
-    private int f492a;
+    /* JADX INFO: renamed from: d, reason: collision with root package name */
+    private final Context f2085d;
 
-    /* JADX INFO: renamed from: b, reason: collision with root package name */
-    private long f493b;
+    /* JADX INFO: renamed from: e, reason: collision with root package name */
+    private final PowerManager.WakeLock f2086e;
 
-    y(long j10, int i10) {
-        this.f493b = j10;
-        this.f492a = i10;
+    /* JADX INFO: renamed from: f, reason: collision with root package name */
+    private final PowerManager.WakeLock f2087f;
+
+    /* JADX INFO: renamed from: g, reason: collision with root package name */
+    boolean f2088g;
+
+    /* JADX INFO: renamed from: h, reason: collision with root package name */
+    boolean f2089h;
+
+    y(Context context, ComponentName componentName) {
+        super(componentName);
+        this.f2085d = context.getApplicationContext();
+        PowerManager powerManager = (PowerManager) context.getSystemService("power");
+        PowerManager.WakeLock wakeLockNewWakeLock = powerManager.newWakeLock(1, componentName.getClassName() + ":launch");
+        this.f2086e = wakeLockNewWakeLock;
+        wakeLockNewWakeLock.setReferenceCounted(false);
+        PowerManager.WakeLock wakeLockNewWakeLock2 = powerManager.newWakeLock(1, componentName.getClassName() + ":run");
+        this.f2087f = wakeLockNewWakeLock2;
+        wakeLockNewWakeLock2.setReferenceCounted(false);
     }
 
-    static y b(String str, int i10, int i11) {
-        long j10;
-        int i12;
-        if (i10 >= i11) {
-            return null;
-        }
-        long j11 = 0;
-        int i13 = i10;
-        while (i13 < i11) {
-            char cCharAt = str.charAt(i13);
-            if (cCharAt < '0' || cCharAt > '9') {
-                if (cCharAt >= 'A' && cCharAt <= 'F') {
-                    j10 = j11 * 16;
-                    i12 = cCharAt - 'A';
-                } else {
-                    if (cCharAt < 'a' || cCharAt > 'f') {
-                        break;
+    @Override // androidx.core.app.i0
+    public void b() {
+        synchronized (this) {
+            try {
+                if (this.f2089h) {
+                    if (this.f2088g) {
+                        this.f2086e.acquire(ChunkedTrackBlacklistUtil.DEFAULT_TRACK_BLACKLIST_MS);
                     }
-                    j10 = j11 * 16;
-                    i12 = cCharAt - 'a';
+                    this.f2089h = false;
+                    this.f2087f.release();
                 }
-                j11 = j10 + ((long) i12) + 10;
-            } else {
-                j11 = (j11 * 16) + ((long) (cCharAt - '0'));
+            } catch (Throwable th) {
+                throw th;
             }
-            if (j11 > InternalZipConstants.ZIP_64_LIMIT) {
-                return null;
-            }
-            i13++;
         }
-        if (i13 == i10) {
-            return null;
-        }
-        return new y(j11, i13);
     }
 
-    static y c(String str, int i10, int i11, boolean z10) {
-        if (i10 >= i11) {
-            return null;
-        }
-        boolean z11 = false;
-        if (z10) {
-            char cCharAt = str.charAt(i10);
-            if (cCharAt == '+') {
-                i10++;
-            } else if (cCharAt == '-') {
-                z11 = true;
-                i10++;
-            }
-        }
-        long j10 = 0;
-        int i12 = i10;
-        while (i12 < i11) {
-            char cCharAt2 = str.charAt(i12);
-            if (cCharAt2 < '0' || cCharAt2 > '9') {
-                break;
-            }
-            if (z11) {
-                j10 = (j10 * 10) - ((long) (cCharAt2 - '0'));
-                if (j10 < -2147483648L) {
-                    return null;
+    @Override // androidx.core.app.i0
+    public void c() {
+        synchronized (this) {
+            try {
+                if (!this.f2089h) {
+                    this.f2089h = true;
+                    this.f2087f.acquire(TTAdConstant.AD_MAX_EVENT_TIME);
+                    this.f2086e.release();
                 }
-            } else {
-                j10 = (j10 * 10) + ((long) (cCharAt2 - '0'));
-                if (j10 > 2147483647L) {
-                    return null;
-                }
+            } catch (Throwable th) {
+                throw th;
             }
-            i12++;
         }
-        if (i12 == i10) {
-            return null;
-        }
-        return new y(j10, i12);
     }
 
-    int a() {
-        return this.f492a;
-    }
-
-    public int d() {
-        return (int) this.f493b;
+    @Override // androidx.core.app.i0
+    public void d() {
+        synchronized (this) {
+            this.f2088g = false;
+        }
     }
 }

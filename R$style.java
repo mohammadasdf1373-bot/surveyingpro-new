@@ -1,4 +1,4 @@
-package androidx.appcompat;
+package androidx.biometric;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class R$style {
@@ -238,6 +238,11 @@ public final class R$style {
     public static int TextAppearance_AppCompat_Widget_PopupMenu_Small = 2131820829;
     public static int TextAppearance_AppCompat_Widget_Switch = 2131820830;
     public static int TextAppearance_AppCompat_Widget_TextView_SpinnerItem = 2131820831;
+    public static int TextAppearance_Compat_Notification = 2131820832;
+    public static int TextAppearance_Compat_Notification_Info = 2131820833;
+    public static int TextAppearance_Compat_Notification_Line2 = 2131820834;
+    public static int TextAppearance_Compat_Notification_Time = 2131820835;
+    public static int TextAppearance_Compat_Notification_Title = 2131820836;
     public static int TextAppearance_Widget_AppCompat_ExpandedMenu_Item = 2131820837;
     public static int TextAppearance_Widget_AppCompat_Toolbar_Subtitle = 2131820838;
     public static int TextAppearance_Widget_AppCompat_Toolbar_Title = 2131820839;
@@ -345,4 +350,6 @@ public final class R$style {
     public static int Widget_AppCompat_TextView_SpinnerItem = 2131820945;
     public static int Widget_AppCompat_Toolbar = 2131820946;
     public static int Widget_AppCompat_Toolbar_Button_Navigation = 2131820947;
+    public static int Widget_Compat_NotificationActionContainer = 2131820948;
+    public static int Widget_Compat_NotificationActionText = 2131820949;
 }

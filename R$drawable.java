@@ -1,4 +1,4 @@
-package androidx.appcompat;
+package androidx.biometric;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class R$drawable {
@@ -65,21 +65,17 @@ public final class R$drawable {
     public static int abc_seekbar_track_material = 2131230780;
     public static int abc_spinner_mtrl_am_alpha = 2131230781;
     public static int abc_spinner_textfield_background_material = 2131230782;
-    public static int abc_star_black_48dp = 2131230783;
-    public static int abc_star_half_black_48dp = 2131230784;
     public static int abc_switch_thumb_material = 2131230785;
     public static int abc_switch_track_mtrl_alpha = 2131230786;
     public static int abc_tab_indicator_material = 2131230787;
     public static int abc_tab_indicator_mtrl_alpha = 2131230788;
     public static int abc_text_cursor_material = 2131230789;
-    public static int abc_text_select_handle_left_mtrl = 2131230790;
-    public static int abc_text_select_handle_middle_mtrl = 2131230791;
-    public static int abc_text_select_handle_right_mtrl = 2131230792;
     public static int abc_textfield_activated_mtrl_alpha = 2131230793;
     public static int abc_textfield_default_mtrl_alpha = 2131230794;
     public static int abc_textfield_search_activated_mtrl_alpha = 2131230795;
     public static int abc_textfield_search_default_mtrl_alpha = 2131230796;
     public static int abc_textfield_search_material = 2131230797;
+    public static int abc_vector_test = 2131230798;
     public static int btn_checkbox_checked_mtrl = 2131230850;
     public static int btn_checkbox_checked_to_unchecked_mtrl_animation = 2131230851;
     public static int btn_checkbox_unchecked_mtrl = 2131230852;
@@ -88,7 +84,20 @@ public final class R$drawable {
     public static int btn_radio_off_to_on_mtrl_animation = 2131230883;
     public static int btn_radio_on_mtrl = 2131230884;
     public static int btn_radio_on_to_off_mtrl_animation = 2131230885;
-    public static int test_level_drawable = 2131231820;
+    public static int fingerprint_dialog_error = 2131231017;
+    public static int fingerprint_dialog_fp_icon = 2131231018;
+    public static int notification_action_background = 2131231479;
+    public static int notification_bg = 2131231480;
+    public static int notification_bg_low = 2131231481;
+    public static int notification_bg_low_normal = 2131231482;
+    public static int notification_bg_low_pressed = 2131231483;
+    public static int notification_bg_normal = 2131231484;
+    public static int notification_bg_normal_pressed = 2131231485;
+    public static int notification_icon_background = 2131231486;
+    public static int notification_template_icon_bg = 2131231488;
+    public static int notification_template_icon_low_bg = 2131231489;
+    public static int notification_tile_bg = 2131231490;
+    public static int notify_panel_notification_icon_bg = 2131231491;
     public static int tooltip_frame_dark = 2131231831;
     public static int tooltip_frame_light = 2131231832;
 }

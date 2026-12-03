@@ -1,11 +1,11 @@
-package androidx.appcompat.app;
+package androidx.core.app;
 
-import android.window.OnBackInvokedDispatcher;
+import android.app.Notification;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-public abstract /* synthetic */ class t0 {
-    public static /* bridge */ /* synthetic */ OnBackInvokedDispatcher a(Object obj) {
-        return (OnBackInvokedDispatcher) obj;
+abstract class t0 {
+    static boolean a(Notification.Action action) {
+        return action.getAllowGeneratedReplies();
     }
 }
