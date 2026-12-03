@@ -1,6 +1,9 @@
-package bb;
+package com.bumptech.glide.manager;
+
+import java.util.Set;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
-/* JADX INFO: loaded from: classes3.dex */
-public interface w extends oa.g {
+/* JADX INFO: loaded from: classes.dex */
+public interface w {
+    Set a();
 }

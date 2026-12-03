@@ -1,47 +1,74 @@
-package com.apm.insight.l;
+package com.bykv.vk.openvk.preload.a.b;
 
-import android.annotation.TargetApi;
-import android.app.ActivityManager;
+import java.io.ObjectInputStream;
+import java.io.ObjectStreamClass;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-public final class i {
-
-    /* JADX INFO: renamed from: a, reason: collision with root package name */
-    private static a f6096a = new b(0);
-
-    /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
-    class a {
-        private a() {
-        }
-
-        public long a(ActivityManager.MemoryInfo memoryInfo) {
-            return 0L;
-        }
-
-        /* synthetic */ a(byte b10) {
-            this();
+public abstract class i {
+    public static i a() {
+        try {
+            Class<?> cls = Class.forName("sun.misc.Unsafe");
+            Field declaredField = cls.getDeclaredField("theUnsafe");
+            declaredField.setAccessible(true);
+            final Object obj = declaredField.get(null);
+            final Method method = cls.getMethod("allocateInstance", Class.class);
+            return new i() { // from class: com.bykv.vk.openvk.preload.a.b.i.1
+                @Override // com.bykv.vk.openvk.preload.a.b.i
+                public final <T> T a(Class<T> cls2) {
+                    i.b(cls2);
+                    return (T) method.invoke(obj, cls2);
+                }
+            };
+        } catch (Exception unused) {
+            try {
+                try {
+                    Method declaredMethod = ObjectStreamClass.class.getDeclaredMethod("getConstructorId", Class.class);
+                    declaredMethod.setAccessible(true);
+                    final int iIntValue = ((Integer) declaredMethod.invoke(null, Object.class)).intValue();
+                    final Method declaredMethod2 = ObjectStreamClass.class.getDeclaredMethod("newInstance", Class.class, Integer.TYPE);
+                    declaredMethod2.setAccessible(true);
+                    return new i() { // from class: com.bykv.vk.openvk.preload.a.b.i.2
+                        @Override // com.bykv.vk.openvk.preload.a.b.i
+                        public final <T> T a(Class<T> cls2) {
+                            i.b(cls2);
+                            return (T) declaredMethod2.invoke(null, cls2, Integer.valueOf(iIntValue));
+                        }
+                    };
+                } catch (Exception unused2) {
+                    return new i() { // from class: com.bykv.vk.openvk.preload.a.b.i.4
+                        @Override // com.bykv.vk.openvk.preload.a.b.i
+                        public final <T> T a(Class<T> cls2) {
+                            throw new UnsupportedOperationException("Cannot allocate ".concat(String.valueOf(cls2)));
+                        }
+                    };
+                }
+            } catch (Exception unused3) {
+                final Method declaredMethod3 = ObjectInputStream.class.getDeclaredMethod("newInstance", Class.class, Class.class);
+                declaredMethod3.setAccessible(true);
+                return new i() { // from class: com.bykv.vk.openvk.preload.a.b.i.3
+                    @Override // com.bykv.vk.openvk.preload.a.b.i
+                    public final <T> T a(Class<T> cls2) {
+                        i.b(cls2);
+                        return (T) declaredMethod3.invoke(null, cls2, Object.class);
+                    }
+                };
+            }
         }
     }
 
-    /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
-    @TargetApi(16)
-    final class b extends a {
-        private b() {
-            super((byte) 0);
+    static void b(Class<?> cls) {
+        int modifiers = cls.getModifiers();
+        if (Modifier.isInterface(modifiers)) {
+            throw new UnsupportedOperationException("Interface can't be instantiated! Interface name: " + cls.getName());
         }
-
-        @Override // com.apm.insight.l.i.a
-        public final long a(ActivityManager.MemoryInfo memoryInfo) {
-            return memoryInfo.totalMem;
-        }
-
-        /* synthetic */ b(byte b10) {
-            this();
+        if (Modifier.isAbstract(modifiers)) {
+            throw new UnsupportedOperationException("Abstract class can't be instantiated! Class name: " + cls.getName());
         }
     }
 
-    public static long a(ActivityManager.MemoryInfo memoryInfo) {
-        return f6096a.a(memoryInfo);
-    }
+    public abstract <T> T a(Class<T> cls);
 }

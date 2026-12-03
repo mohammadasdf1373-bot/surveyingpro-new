@@ -1,29 +1,21 @@
-package com.apm.insight.k;
+package com.bumptech.glide;
 
-import java.io.IOException;
-import java.io.OutputStream;
-import java.util.zip.GZIPOutputStream;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-public final class k extends GZIPOutputStream {
-    public k(OutputStream outputStream) {
-        super(outputStream);
+public class k {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private final Map f6314a;
+
+    k(j jVar) {
+        this.f6314a = Collections.unmodifiableMap(new HashMap(jVar.f6313a));
     }
 
-    public final void a() {
-        super.close();
-    }
-
-    public final void b() throws IOException {
-        super.finish();
-    }
-
-    @Override // java.util.zip.DeflaterOutputStream, java.io.FilterOutputStream, java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-    }
-
-    @Override // java.util.zip.GZIPOutputStream, java.util.zip.DeflaterOutputStream
-    public final void finish() {
+    public boolean a(Class cls) {
+        return this.f6314a.containsKey(cls);
     }
 }
