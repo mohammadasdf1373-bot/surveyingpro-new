@@ -1,39 +1,44 @@
-package ac;
+package androidx.appcompat.view;
+
+import android.view.InflateException;
+import android.view.MenuItem;
+import java.lang.reflect.Method;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
-/* JADX INFO: loaded from: classes5.dex */
-public abstract /* synthetic */ class i {
-    public static /* synthetic */ String a(long j10, int i10) {
-        if (j10 == 0) {
-            return "0";
+/* JADX INFO: loaded from: classes.dex */
+class i implements MenuItem.OnMenuItemClickListener {
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    private static final Class[] f1103c = {MenuItem.class};
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private Object f1104a;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    private Method f1105b;
+
+    public i(Object obj, String str) {
+        this.f1104a = obj;
+        Class<?> cls = obj.getClass();
+        try {
+            this.f1105b = cls.getMethod(str, f1103c);
+        } catch (Exception e10) {
+            InflateException inflateException = new InflateException("Couldn't resolve menu item onClick handler " + str + " in class " + cls.getName());
+            inflateException.initCause(e10);
+            throw inflateException;
         }
-        if (j10 > 0) {
-            return Long.toString(j10, i10);
-        }
-        if (i10 < 2 || i10 > 36) {
-            i10 = 10;
-        }
-        int i11 = 64;
-        char[] cArr = new char[64];
-        int i12 = i10 - 1;
-        if ((i10 & i12) == 0) {
-            int iNumberOfTrailingZeros = Integer.numberOfTrailingZeros(i10);
-            do {
-                i11--;
-                cArr[i11] = Character.forDigit(((int) j10) & i12, i10);
-                j10 >>>= iNumberOfTrailingZeros;
-            } while (j10 != 0);
-        } else {
-            long jA = (i10 & 1) == 0 ? (j10 >>> 1) / ((long) (i10 >>> 1)) : jb.k0.a(j10, i10);
-            long j11 = i10;
-            cArr[63] = Character.forDigit((int) (j10 - (jA * j11)), i10);
-            i11 = 63;
-            while (jA > 0) {
-                i11--;
-                cArr[i11] = Character.forDigit((int) (jA % j11), i10);
-                jA /= j11;
+    }
+
+    @Override // android.view.MenuItem.OnMenuItemClickListener
+    public boolean onMenuItemClick(MenuItem menuItem) {
+        try {
+            if (this.f1105b.getReturnType() == Boolean.TYPE) {
+                return ((Boolean) this.f1105b.invoke(this.f1104a, menuItem)).booleanValue();
             }
+            this.f1105b.invoke(this.f1104a, menuItem);
+            return true;
+        } catch (Exception e10) {
+            throw new RuntimeException(e10);
         }
-        return new String(cArr, i11, 64 - i11);
     }
 }

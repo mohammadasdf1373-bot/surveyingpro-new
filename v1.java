@@ -1,22 +1,33 @@
-package ac;
+package androidx.appcompat.widget;
+
+import android.view.textclassifier.TextClassifier;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
-/* JADX INFO: loaded from: classes5.dex */
-public enum v1 {
-    OBJ('{', '}'),
-    LIST('[', ']'),
-    MAP('{', '}'),
-    POLY_OBJ('[', ']');
+/* JADX INFO: loaded from: classes.dex */
+interface v1 {
+    void a(int[] iArr, int i10);
 
+    void b(int i10);
 
-    /* JADX INFO: renamed from: b, reason: collision with root package name */
-    public final char f735b;
+    int c();
 
-    /* JADX INFO: renamed from: c, reason: collision with root package name */
-    public final char f736c;
+    int d();
 
-    v1(char c10, char c11) {
-        this.f735b = c10;
-        this.f736c = c11;
-    }
+    void e(int i10, float f10);
+
+    int[] f();
+
+    TextClassifier g();
+
+    int h();
+
+    void i(TextClassifier textClassifier);
+
+    void j(int i10, int i11, int i12, int i13);
+
+    void k(int i10);
+
+    int l();
+
+    void m(int i10);
 }
