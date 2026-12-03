@@ -1,9 +1,9 @@
-package androidx.browser;
+package androidx.customview;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class R$color {
-    public static int browser_actions_bg_grey = 2131099699;
-    public static int browser_actions_divider_color = 2131099700;
-    public static int browser_actions_text_color = 2131099701;
-    public static int browser_actions_title_color = 2131099702;
+    public static int notification_action_color_filter = 2131099871;
+    public static int notification_icon_bg_color = 2131099872;
+    public static int ripple_material_light = 2131099887;
+    public static int secondary_text_default_material_light = 2131099939;
 }
