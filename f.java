@@ -1,33 +1,25 @@
-package androidx.exifinterface.media;
+package androidx.work.impl.utils.futures;
 
-import java.io.IOException;
-import java.io.InputStream;
+import java.util.concurrent.Executor;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-class f extends b {
-    f(byte[] bArr) {
-        super(bArr);
-        this.f2355b.mark(Integer.MAX_VALUE);
-    }
+final class f {
 
-    public void l(long j10) throws IOException {
-        int i10 = this.f2357d;
-        if (i10 > j10) {
-            this.f2357d = 0;
-            this.f2355b.reset();
-        } else {
-            j10 -= (long) i10;
-        }
-        k((int) j10);
-    }
+    /* JADX INFO: renamed from: d, reason: collision with root package name */
+    static final f f3824d = new f(null, null);
 
-    f(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.f2355b.mark(Integer.MAX_VALUE);
-            return;
-        }
-        throw new IllegalArgumentException("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    final Runnable f3825a;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    final Executor f3826b;
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    f f3827c;
+
+    f(Runnable runnable, Executor executor) {
+        this.f3825a = runnable;
+        this.f3826b = executor;
     }
 }

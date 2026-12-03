@@ -1,4 +1,4 @@
-package androidx.loader;
+package androidx.viewpager;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class R$layout {

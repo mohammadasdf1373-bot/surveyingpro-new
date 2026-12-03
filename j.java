@@ -1,9 +1,9 @@
-package androidx.loader.content;
+package androidx.viewpager.widget;
+
+import android.view.View;
 
 /* JADX INFO: compiled from: r8-map-id-e95ed76db85a69fa58443face35ef53b55006425a06ab4ede2f7ac339dd73aaa */
 /* JADX INFO: loaded from: classes.dex */
-public enum j {
-    PENDING,
-    RUNNING,
-    FINISHED
+public interface j {
+    void a(View view, float f10);
 }
