@@ -105,7 +105,7 @@ jobs:
           "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project DbCommitTrace \
             -import extracted/libgstarcadmc.so -noanalysis \
             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
-            -postScript DbCommitTrace.java "$GITHUB_WORKSPACE/analysis-output/db-polyline-commit-trace.txt" \
+            -postScript DbCommitTrace.java "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" "$GITHUB_WORKSPACE/analysis-output/db-polyline-commit-trace.txt" \
             -deleteProject \
             -log "$GITHUB_WORKSPACE/analysis-output/db-polyline-commit.log" \
             -scriptlog "$GITHUB_WORKSPACE/analysis-output/db-polyline-commit-script.log"
