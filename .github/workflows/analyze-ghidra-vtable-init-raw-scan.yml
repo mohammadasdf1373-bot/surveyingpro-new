@@ -75,7 +75,7 @@ jobs:
                   if(adrp(w)){
                     adrpCount++;long page=adrpTarget(pc,w);int reg=rd(w);
                     for(int j=1;j<=4&&i+j*4+4<=b.length;j++){
-                      long a=word(b,i+j*4);if(!addImm(a)||rd(a)!=reg||((a>>>5)&31)!=reg)continue;
+                      long a=word(b,i+j*4);if(!addImm(a)||((a>>>5)&31)!=reg)continue;
                       long target=page+addValue(a);
                       if(hits.containsKey(target)){
                         StringBuilder q=new StringBuilder();q.append("[ADRP_ADD_VPTR] vtable=").append(hx(target)).append(" adrp=").append(hx(pc)).append(" add=").append(hx(pc+j*4)).append(" block=").append(block.getName());
