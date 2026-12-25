@@ -1,17 +1,17 @@
-name: Ghidra Finish Slot198 Candidate Callsite Trace
+name: Ghidra BlockRecord Wrapper Slot308/310 Caller Trace
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/analyze-ghidra-finish-slot198-callsite.yml"
+      - ".github/workflows/analyze-ghidra-blockrecord-wrapper-callers.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: ghidra-finish-slot198-callsite
+  group: ghidra-blockrecord-wrapper-callers
   cancel-in-progress: false
 
 jobs:
@@ -39,7 +39,7 @@ jobs:
           echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
           unzip -q /tmp/ghidra.zip -d /opt
           echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
-      - name: Create targeted slot198 callsite decompiler
+      - name: Create targeted blockrecord wrapper callsite decompiler
         run: |
           cat > ghidra_scripts/FinishSlot48Callsite.java <<'JAVA'
           import ghidra.app.script.GhidraScript;
@@ -71,7 +71,7 @@ jobs:
               while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
             }
             public void run()throws Exception{
-              long call=0x2747968L;Address ca=toAddr(call);
+              long call=0x245854cL;Address ca=toAddr(call);
               MemoryBlock block=currentProgram.getMemory().getBlock(ca);
               if(block==null)throw new Exception("callsite is not in a memory block");
               long start=Math.max(block.getStart().getOffset(),call-0x2000);
@@ -81,7 +81,7 @@ jobs:
               Collections.sort(prologues,Collections.reverseOrder());
               DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
-                out.println("Targeted global slot +0x198 callsite in Pline/command address region.");
+                out.println("Targeted global slot +0x310 callsite in BlockRecord wrapper caller region; nearby +0x308 call is also in this caller.");
                 out.println("callsite="+hx(ca)+" prologue_candidates="+prologues.size());
                 for(int i=0;i<Math.min(12,prologues.size());i++)out.println("[PROLOGUE_CANDIDATE] "+hx(toAddr(prologues.get(i)))+" distance="+(call-prologues.get(i)));
                 if(!prologues.isEmpty()){
@@ -102,29 +102,29 @@ jobs:
             }
           }
           JAVA
-      - name: Run slot198 callsite decompilation
+      - name: Run blockrecord wrapper callsite decompilation
         run: |
           mkdir -p /tmp/ghidra-project
-          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project FinishSlot48Callsite             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript FinishSlot48Callsite.java "$GITHUB_WORKSPACE/analysis-output/finish-slot198-callsite.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/finish-slot198-callsite.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/finish-slot198-callsite-script.log"
-          test -s analysis-output/finish-slot198-callsite.txt
-      - name: Publish slot198 callsite trace
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project FinishSlot48Callsite             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript FinishSlot48Callsite.java "$GITHUB_WORKSPACE/analysis-output/blockrecord-wrapper-slot-callsites.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/blockrecord-wrapper-slot-callsites.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/blockrecord-wrapper-slot-callsites-script.log"
+          test -s analysis-output/blockrecord-wrapper-slot-callsites.txt
+      - name: Publish blockrecord wrapper callsite trace
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/finish-slot198-callsite.txt analysis-output/finish-slot198-callsite.log analysis-output/finish-slot198-callsite-script.log
-          git commit -m "Trace finish command slot198 callsite" || echo "No report changes"
+          git add analysis-output/blockrecord-wrapper-slot-callsites.txt analysis-output/blockrecord-wrapper-slot-callsites.log analysis-output/blockrecord-wrapper-slot-callsites-script.log
+          git commit -m "Trace finish command blockrecord wrapper callsite" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
             if git push; then break; fi
             if [ "$attempt" -eq 5 ]; then exit 1; fi
             sleep $((attempt * 3))
           done
-      - name: Upload slot198 artifact
+      - name: Upload blockrecord-wrapper-callers artifact
         uses: actions/upload-artifact@v4
         with:
-          name: finish-slot198-callsite
+          name: blockrecord-wrapper-slot-callsites
           path: |
-            analysis-output/finish-slot198-callsite.txt
-            analysis-output/finish-slot198-callsite.log
-            analysis-output/finish-slot198-callsite-script.log
+            analysis-output/blockrecord-wrapper-slot-callsites.txt
+            analysis-output/blockrecord-wrapper-slot-callsites.log
+            analysis-output/blockrecord-wrapper-slot-callsites-script.log
           retention-days: 14
