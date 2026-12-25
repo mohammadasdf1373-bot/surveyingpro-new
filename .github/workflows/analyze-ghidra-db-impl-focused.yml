@@ -108,6 +108,8 @@ jobs:
                 0x1b9a464L,0x1b9e120L,0x1b9a45cL,0x1b9a488L,
                 0x207c51cL,0x207b468L,0x207cb34L,0x207bd70L,0x207c9d4L,0x207b488L,
                 0x1a3c660L,0x1a3c670L,0x1a3c538L,0x1a3c5f0L,0x1a3c620L,0x1a3c630L,
+                // RTTI-verified BlockTableRecord wrapper slots and their storage helpers
+                0x1a50cf8L,0x1a50d40L,0x2037f7cL,0x1e6f504L,0x184ef74L,
                 0x274096cL,0x2740af4L,0x27418a4L,0x27419b8L,0x2740570L,0x2743178L,
                 0x273ff90L,0x2740374L,0x273f6b0L,0x273f3fcL};
               DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
