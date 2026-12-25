@@ -85,7 +85,7 @@ jobs:
                 out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
             }
             public void run()throws Exception{
-              String mapPath="analysis-output/rtti-vtable-function-map.txt",outPath=getScriptArgs()[0];
+              String mapPath="analysis-output/rtti-vtable-function-map.txt",outPath=getScriptArgs()[1];
               String map=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(mapPath)),"UTF-8");
               Map<String,LinkedHashSet<Long>> byClass=new LinkedHashMap<>();String active="";
               Pattern p=Pattern.compile("slot 0x([0-9a-fA-F]+) -> code 0x([0-9a-fA-F]+)");
