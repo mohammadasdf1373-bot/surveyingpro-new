@@ -481,6 +481,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add analysis-output/polyline-storage-finish-trace.txt analysis-output/storage-finish-analysis.log analysis-output/storage-finish-script.log
           git commit -m "Trace polyline vertex storage and finish path" || echo "No report changes"
+          git pull --rebase origin main
           git push
       - name: Upload reports
         uses: actions/upload-artifact@v4
