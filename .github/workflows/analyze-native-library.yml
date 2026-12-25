@@ -72,8 +72,7 @@ jobs:
               "N3ocs14MeasureAreaJigE", "N3ocs15MeasureAngleJigE",
               "12OdDbPolyline", "14OdDb2dPolyline", "14OdDb3dPolyline",
               "19OdDbBlockTableRecord", "11OdDbDatabase", "14OdDbBlockTable",
-              "10OdDbEntity", "10OdDbObject"
-          ]
+              "10OdDbEntity", "10OdDbObject", "12OdDb2dVertex", "20OdDb3dPolylineVertex",\n              "16OdObjectWithImplI12OdDbPolyline16OdDbPolylineImplE",\n              "16OdObjectWithImplI14OdDb2dPolyline18OdDb2dPolylineImplE",\n              "16OdObjectWithImplI14OdDb3dPolyline18OdDb3dPolylineImplE"\n          ]
           out = []
           with open(path, "rb") as f:
               elf = ELFFile(f)
@@ -119,8 +118,8 @@ jobs:
                           for vr in vtable_refs[:8]:
                               vt = vr[0] + 8
                               out.append(f"    vtable candidate=0x{vt:x} (typeinfo ref at 0x{vr[0]:x})")
-                              slots = [r for r in relocs if vt+16 <= r[0] < vt+16+512 and executable(r[1])]
-                              for slot in slots[:24]:
+                              slots = [r for r in relocs if vt+16 <= r[0] < vt+16+1024 and executable(r[1])]
+                              for slot in slots[:96]:
                                   out.append(f"      slot 0x{slot[0]:x} -> code 0x{slot[1]:x} [{executable(slot[1])}]")
           open("analysis-output/rtti-vtable-function-map.txt","w").write("\n".join(out)+"\n")
           PY
