@@ -964,3 +964,120 @@ Caused by: java.lang.ClassNotFoundException: EntityAppendTrace not found by 87f8
 2026-12-25 11:57:27 INFO  (LocalFileSystem) /libgstarcadmc.so: file created (runner)  
 2026-12-25 11:57:27 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /libgstarcadmc.so (EntityAppendTrace:/libgstarcadmc.so)  
 2026-12-25 11:57:27 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
+2026-12-25 11:58:34 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-25 11:58:34 INFO  (LoggingInitialization) Using log file: /home/runner/work/surveyingpro-new/surveyingpro-new/analysis-output/entity-append-xref.log  
+2026-12-25 11:58:34 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-25 11:58:34 INFO  (Preferences) Loading user preferences: /home/runner/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-25 11:58:34 INFO  (ClassSearcher) Searching for classes...  
+2026-12-25 11:58:35 INFO  (ClassSearcher) Class search complete (924 ms)  
+2026-12-25 11:58:35 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-25 11:58:36 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-25 11:58:36 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-25 11:58:36 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 112 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-25 11:58:36 INFO  (DefaultTrustManagerFactory) Loaded 112 trusted CA certificates from the OS trust store.  
+2026-12-25 11:58:37 INFO  (DefaultTrustManagerFactory) Loaded 112 trusted CA certificates from the Java default trust store.  
+2026-12-25 11:58:37 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/runner-ghidra/fscache2  
+2026-12-25 11:58:37 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-25 11:58:37 INFO  (AnalyzeHeadless) Headless startup complete (5265 ms)  
+2026-12-25 11:58:37 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-25 11:58:37 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/runner/work/surveyingpro-new/surveyingpro-new/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts  
+2026-12-25 11:58:37 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-25 11:58:37 INFO  (HeadlessAnalyzer) Creating temporary project: /tmp/ghidra-project/EntityAppendTrace  
+2026-12-25 11:58:37 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-12-25 11:58:37 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-12-25 11:58:38 INFO  (DefaultProject) Creating project: /tmp/ghidra-project/EntityAppendTrace  
+2026-12-25 11:58:38 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-12-25 11:58:38 INFO  (HeadlessAnalyzer)      project: /tmp/ghidra-project/EntityAppendTrace  
+2026-12-25 11:58:38 INFO  (HeadlessAnalyzer) IMPORTING: file:///home/runner/work/surveyingpro-new/surveyingpro-new/extracted/libgstarcadmc.so  
+2026-12-25 11:58:39 DEBUG (SleighLanguage) Took 433ms (179ms inside lock) to initialize language /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/AARCH64/data/languages/AARCH64.slaspec -> /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/AARCH64/data/languages/AARCH64.sla  
+2026-12-25 11:58:39 INFO  (ProgramLoader) Using Loader: Executable and Linking Format (ELF)  
+2026-12-25 11:58:39 INFO  (ProgramLoader) Using Language/Compiler: AARCH64:LE:64:v8A:default  
+2026-12-25 11:58:39 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64]  
+2026-12-25 11:58:39 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-12-25 11:58:39 DEBUG (ElfHeader) Elf relocation table section .rela.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-12-25 11:58:39 DEBUG (ElfHeader) Elf relocation table section .rela.plt linked to symbol table section .dynsym affecting .plt  
+2026-12-25 11:58:40 DEBUG (ElfProgramBuilder) Discarding 8-byte alignment/filler segment_1.3 at 03395118  
+2026-12-25 11:58:40 DEBUG (ElfProgramBuilder) Discarding 8-byte alignment/filler segment_1.7 at 03633ff8  
+2026-12-25 11:58:40 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.3 at 001001ec  
+2026-12-25 11:58:40 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.5 at 00102ba4  
+2026-12-25 11:58:40 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.14 at 02aa8e5c  
+2026-12-25 11:58:40 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.17 at 02d11334  
+2026-12-25 11:58:44 INFO  (ProgramLoader) Additional info:
+Loading file:///home/runner/work/surveyingpro-new/surveyingpro-new/extracted/libgstarcadmc.so?MD5=d3ec0539dbc3f67f823baf6fe21010ac...
+Setting block .init_array to read-only
+Setting block .fini_array to read-only
+Setting block .data.rel.ro to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of 'libgstarcadmc.so' to imported libraries...
+  [libGLESv1_CM.so] -> not found in project
+  [libEGL.so] -> not found in project
+  [liblog.so] -> not found in project
+  [libandroid.so] -> not found in project
+  [libz.so] -> not found in project
+  [libdl.so] -> not found in project
+  [libm.so] -> not found in project
+  [libstdc++.so] -> not found in project
+  [libc.so] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/libgstarcadmc.so] - 374 unresolved symbols, no external libraries configured - skipping
+  
+2026-12-25 11:58:44 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-25 11:58:44 INFO  (HeadlessAnalyzer) REPORT: Execute script: EntityAppendTrace.java '/home/runner/work/surveyingpro-new/surveyingpro-new/analysis-output/rtti-vtable-function-map.txt' '/home/runner/work/surveyingpro-new/surveyingpro-new/analysis-output/entity-append-xref-trace.txt'   
+2026-12-25 11:58:45 ERROR (HeadlessAnalyzer) EntityAppendTrace.java:167: error: incompatible types: long cannot be converted to ghidra.program.model.listing.Function
+        if(fresh!=null){out.println("\n===== SPLIT_FUNCTION "+hx(a)+" entry="+hx(fresh.getEntryPoint())+" =====");dump(v,dc,out,seen);}
+                                                                                                                       ^
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+skipping /home/runner/work/surveyingpro-new/surveyingpro-new/ghidra_scripts/EntityAppendTrace.java
+  
+2026-12-25 11:58:45 ERROR (HeadlessAnalyzer) REPORT SCRIPT ERROR: EntityAppendTrace.java : The class could not be found. It must be the public class of the .java file: EntityAppendTrace not found by 87f84d14 [1] ghidra.app.script.GhidraScriptLoadException: The class could not be found. It must be the public class of the .java file: EntityAppendTrace not found by 87f84d14 [1]
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:114)
+	at ghidra.app.util.headless.HeadlessAnalyzer.runScriptsList(HeadlessAnalyzer.java:929)
+	at ghidra.app.util.headless.HeadlessAnalyzer.analyzeProgram(HeadlessAnalyzer.java:1107)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFileWithImport(HeadlessAnalyzer.java:1606)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processWithLoader(HeadlessAnalyzer.java:1770)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processWithImport(HeadlessAnalyzer.java:1705)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processWithImport(HeadlessAnalyzer.java:1795)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processLocal(HeadlessAnalyzer.java:464)
+	at ghidra.app.util.headless.AnalyzeHeadless.launch(AnalyzeHeadless.java:211)
+	at ghidra.GhidraLauncher.launch(GhidraLauncher.java:78)
+	at ghidra.Ghidra.main(Ghidra.java:41)
+Caused by: java.lang.ClassNotFoundException: EntityAppendTrace not found by 87f84d14 [1]
+	at org.apache.felix.framework.BundleWiringImpl.findClassOrResourceByDelegation(BundleWiringImpl.java:1591)
+	at org.apache.felix.framework.BundleWiringImpl.access$300(BundleWiringImpl.java:79)
+	at org.apache.felix.framework.BundleWiringImpl$BundleClassLoader.loadClass(BundleWiringImpl.java:1976)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.felix.framework.Felix.loadBundleClass(Felix.java:2116)
+	at org.apache.felix.framework.BundleImpl.loadClass(BundleImpl.java:986)
+	at ghidra.app.script.JavaScriptProvider.loadClass(JavaScriptProvider.java:166)
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:97)
+	... 10 more
+ 
+2026-12-25 11:58:46 INFO  (LocalFileSystem) /libgstarcadmc.so: file created (runner)  
+2026-12-25 11:58:46 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /libgstarcadmc.so (EntityAppendTrace:/libgstarcadmc.so)  
+2026-12-25 11:58:46 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
