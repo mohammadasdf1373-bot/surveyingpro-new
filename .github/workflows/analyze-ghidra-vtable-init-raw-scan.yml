@@ -1,0 +1,130 @@
+name: Ghidra Raw Vtable Initializer Scan
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-vtable-init-raw-scan.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-vtable-init-raw-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create raw vtable initializer scanner
+        run: |
+          cat > ghidra_scripts/RawVtableInitScan.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.program.model.mem.*;
+          import ghidra.program.model.address.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class RawVtableInitScan extends GhidraScript {
+            private String hx(long v){return "0x"+Long.toHexString(v);}
+            private long word(byte[] b,int i){return (b[i]&255L)|((b[i+1]&255L)<<8)|((b[i+2]&255L)<<16)|((b[i+3]&255L)<<24);}
+            private boolean adrp(long w){return (w&0x9f000000L)==0x90000000L;}
+            private int rd(long w){return (int)(w&31);}
+            private long sign(long v,int bits){long m=1L<<(bits-1);return (v^m)-m;}
+            private long adrpTarget(long pc,long w){long imm=((w>>>29)&3)|(((w>>>5)&0x7ffffL)<<2);return ((pc&~0xfffL)+(sign(imm,21)<<12));}
+            private boolean addImm(long w){return (w&0xff000000L)==0x91000000L;}
+            private long addValue(long w){long v=(w>>>10)&0xfffL;return ((w>>>22)&1)==1?v<<12:v;}
+            private boolean ldrLiteral(long w){return (w&0x3b000000L)==0x18000000L;}
+            private long literalTarget(long pc,long w){return pc+(sign((w>>>5)&0x7ffffL,19)<<2);}
+            private long read64(byte[] b,int i){return word(b,i)|(word(b,i+4)<<32);}
+            public void run()throws Exception{
+              long[] vt={0x351dfa0L,0x351e098L,0x351def0L,0x351df48L,0x351dcb0L,0x351dd08L,
+                0x342dc00L,0x342f290L,0x3411138L,0x341c7d0L,0x343f240L,0x34e20d0L,
+                0x3443030L,0x3443060L,0x3495250L,0x34953c0L,0x33eb880L,0x33eb9e0L,
+                0x341ca40L,0x342f7e0L};
+              Map<Long,List<String>> hits=new LinkedHashMap<>();for(long v:vt)hits.put(v,new ArrayList<>());
+              long scanned=0,adrpCount=0,literalCount=0;
+              for(MemoryBlock block:currentProgram.getMemory().getBlocks()){
+                if(!block.isExecute())continue;long sz=block.getSize();if(sz<4||sz>Integer.MAX_VALUE)continue;
+                byte[] b=new byte[(int)sz];currentProgram.getMemory().getBytes(block.getStart(),b);long base=block.getStart().getOffset();scanned+=sz;
+                for(int i=0;i+4<=b.length;i+=4){
+                  long w=word(b,i),pc=base+i;
+                  if(adrp(w)){
+                    adrpCount++;long page=adrpTarget(pc,w);int reg=rd(w);
+                    for(int j=1;j<=4&&i+j*4+4<=b.length;j++){
+                      long a=word(b,i+j*4);if(!addImm(a)||rd(a)!=reg||((a>>>5)&31)!=reg)continue;
+                      long target=page+addValue(a);
+                      if(hits.containsKey(target)){
+                        StringBuilder q=new StringBuilder();q.append("[ADRP_ADD_VPTR] vtable=").append(hx(target)).append(" adrp=").append(hx(pc)).append(" add=").append(hx(pc+j*4)).append(" block=").append(block.getName());
+                        for(int k=1;k<=3&&i+(j+k)*4+4<=b.length;k++){long z=word(b,i+(j+k)*4);q.append(" next").append(k).append("=").append(hx(z));}
+                        hits.get(target).add(q.toString());
+                      }
+                    }
+                  }
+                  if(ldrLiteral(w)){
+                    long t=literalTarget(pc,w),off=t-base;
+                    if(off>=0&&off+8<=b.length){
+                      long val=read64(b,(int)off);
+                      if(hits.containsKey(val)){literalCount++;hits.get(val).add("[LDR_LITERAL_VPTR] vtable="+hx(val)+" ldr="+hx(pc)+" literal="+hx(t)+" block="+block.getName());}
+                    }
+                  }
+                }
+              }
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("Raw ARM64 executable-code scan for ADRP/ADD and LDR-literal references to RTTI-derived vtable addresses.");
+                out.println("executable_bytes_scanned="+scanned+" adrp_instructions="+adrpCount+" literal_vptr_refs="+literalCount);
+                for(long v:vt){List<String> l=hits.get(v);out.println("\n===== VTABLE "+hx(v)+" hits="+l.size()+" =====");for(String x:l)out.println(x);}
+                out.println("[END]");
+              }
+            }
+          }
+          JAVA
+      - name: Run raw vtable initializer scan
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project RawVtableInitScan             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript RawVtableInitScan.java "$GITHUB_WORKSPACE/analysis-output/raw-vtable-init-scan.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/raw-vtable-init-scan.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/raw-vtable-init-script.log"
+          test -s analysis-output/raw-vtable-init-scan.txt
+      - name: Publish raw vtable initializer scan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/raw-vtable-init-scan.txt analysis-output/raw-vtable-init-scan.log analysis-output/raw-vtable-init-script.log
+          git commit -m "Scan raw vtable initializer references" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 3))
+          done
+      - name: Upload raw vtable initializer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-vtable-init-scan
+          path: |
+            analysis-output/raw-vtable-init-scan.txt
+            analysis-output/raw-vtable-init-scan.log
+            analysis-output/raw-vtable-init-script.log
+          retention-days: 14
