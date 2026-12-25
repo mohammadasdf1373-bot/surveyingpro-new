@@ -102,6 +102,9 @@ jobs:
                 0xa07924L,0x1bba1f4L,0x1bba06cL,0x1b6ba08L,0x1d88fe4L,
                 // Database-side callers and container maintenance helpers
                 0x1aa7b8cL,0x213b56cL,0x1e615e4L,0x1e75404L,
+                // McEdPlineCmd full-analysis entry and direct context/commit callees
+                0x26df110L,0x2701904L,0x27018b8L,0x1b438b0L,0x1ead9fcL,
+                0x1b5d6b8L,0x1d896a8L,0x1d8973cL,
                 // Trace the global manager dispatch and object-registration handoff
                 0x2701510L,0x2701378L,0x19498ccL,0x277d248L,0x1b6b7b8L,0x1d8907cL,
                 // Trace the next object-manager handoff after 0x19498cc
