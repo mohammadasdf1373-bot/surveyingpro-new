@@ -160,6 +160,33 @@ jobs:
                   }
                   out.println("[XREF-COUNT-CAPPED] "+n);
                 }
+                // Raw AArch64 BL scan across executable blocks: works without whole-program auto-analysis.
+                out.println("\\n===== RAW AARCH64 BL XREF SCAN =====");
+                HashSet<Long> targetValues=new HashSet<>();
+                for(String key:targets.keySet()) targetValues.add(Long.parseUnsignedLong(key.substring(2),16));
+                long blCount=0;
+                for(ghidra.program.model.mem.MemoryBlock block:currentProgram.getMemory().getBlocks()) {
+                  if(!block.isExecute()) continue;
+                  long size=block.getSize();
+                  for(long off=0;off+4<=size;off+=4) {
+                    Address at=block.getStart().add(off);
+                    try {
+                      int word=currentProgram.getMemory().getInt(at);
+                      if((word & 0xfc000000)==0x94000000) {
+                        long imm=(long)(word & 0x03ffffff);
+                        if((imm & 0x02000000L)!=0) imm|=0xfffffffffc000000L;
+                        long delta=imm<<2;
+                        long dest=at.add(delta).getOffset();
+                        if(targetValues.contains(dest)) {
+                          blCount++;
+                          Function caller=fn(at);
+                          out.println("[RAW-BL-XREF] "+hx(at)+" -> 0x"+Long.toHexString(dest)+" caller="+(caller==null?"<unresolved-function>":caller.getName()+" @ "+hx(caller.getEntryPoint())));
+                        }
+                      }
+                    } catch(Exception ignored) {}
+                  }
+                }
+                out.println("[RAW-BL-XREF-COUNT] "+blCount);
                 // Direct references to important command/jig functions, then callers one hop outward.
                 out.println("\n===== FUNCTION DECOMPILES AND MEMORY-FIELD/P-CODE =====");
                 int count=0;
