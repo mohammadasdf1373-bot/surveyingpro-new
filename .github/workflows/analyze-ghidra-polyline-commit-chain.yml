@@ -108,7 +108,9 @@ jobs:
                 0x18452fcL,0x1844ec0L,0x184efe8L,0x1848bf0L,0x184b410L,0x1845ca4L,0x1897a5cL,0x183a054L,0x1897440L,0x1852b08L,0x184508cL,0x18981e8L,0x18453f8L,0x189ba10L,0x1846aecL,0x1857510L,0x18574a8L,0x18451f0L,0x20366b4L,0x203c018L,0x2037488L,0x2037748L,0x2037cc0L,0x20371dcL,0x2037a04L,0x2037f7cL,0x2038240L,0x20384fcL,0x20387b8L,0x2038a94L,0x2038d70L,0x203902cL,0x20392f8L,0x20395a4L,0x2039860L,0x2039b0cL,0x2039e48L,
                 0x1b9a464L,0x1b9e120L,0x1b9a45cL,0x1b9a488L,0x207c51cL,0x207b468L,0x207cb34L,0x207bd70L,0x207c9d4L,0x207b488L,0x207ca84L,0x207b4b4L,0x207c874L,0x207b4bcL,0x207b4c4L,0x207c924L,0x171d14cL,0x171d3acL,0x171d1d0L,0x171d260L,0x207ba50L,0x207bf3cL,0x207b474L,0x207ba4cL,0x207ba84L,0x207bca8L,0x207c14cL,0x207c1a8L,0x207bc04L,0x171d19cL,0x171d078L,0x1ab5d28L,0x1b4c968L,0x1baea58L,0x1baeae8L,0x1b80b18L,0x1b80920L,0x207bffcL,0x1b80f40L,0x1b80eacL,
                 0x1a3cba0L,0x1a3ca88L,0x1a3caccL,0x1a93c70L,0x1727700L,0x23e0030L,
-                0x2795b50L,0x27c8470L,0x1f3aa30L,0x1f3c82cL
+                0x2795b50L,0x27c8470L,0x1f3aa30L,0x1f3c82cL,
+                // Trace the BTR slot +0x258 insertion caller and compare PlineJig path
+                0x2762ab4L,0x188fa2cL,0x275f8ecL,0x275faccL,0x27621a0L,0x2740ca8L
               };
               DecompInterface dc=new DecompInterface(); dc.setOptions(new DecompileOptions()); dc.toggleCCode(true); dc.toggleSyntaxTree(true); dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))) {
@@ -126,16 +128,16 @@ jobs:
           "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project PolylineCommitChain \
             -import extracted/libgstarcadmc.so -noanalysis \
             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
-            -postScript PolylineCommitChain.java "$GITHUB_WORKSPACE/analysis-output/polyline-finish-commit-chain.txt" \
+            -postScript PolylineCommitChain.java "$GITHUB_WORKSPACE/analysis-output/polyline-finish-commit-chain-${{ github.run_id }}.txt" \
             -deleteProject \
-            -log "$GITHUB_WORKSPACE/analysis-output/polyline-finish-commit-chain.log" \
-            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-finish-commit-chain-script.log"
-          test -s analysis-output/polyline-finish-commit-chain.txt
+            -log "$GITHUB_WORKSPACE/analysis-output/polyline-finish-commit-chain-${{ github.run_id }}.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-finish-commit-chain-script-${{ github.run_id }}.log"
+          test -s analysis-output/polyline-finish-commit-chain-${{ github.run_id }}.txt
       - name: Publish report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/polyline-finish-commit-chain.txt analysis-output/polyline-finish-commit-chain.log analysis-output/polyline-finish-commit-chain-script.log
+          git add analysis-output/polyline-finish-commit-chain-${{ github.run_id }}.txt analysis-output/polyline-finish-commit-chain-${{ github.run_id }}.log analysis-output/polyline-finish-commit-chain-script-${{ github.run_id }}.log
           git commit -m "Trace polyline finish to database commit chain" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
@@ -151,7 +153,7 @@ jobs:
         with:
           name: polyline-finish-commit-chain
           path: |
-            analysis-output/polyline-finish-commit-chain.txt
-            analysis-output/polyline-finish-commit-chain.log
-            analysis-output/polyline-finish-commit-chain-script.log
+            analysis-output/polyline-finish-commit-chain-${{ github.run_id }}.txt
+            analysis-output/polyline-finish-commit-chain-${{ github.run_id }}.log
+            analysis-output/polyline-finish-commit-chain-script-${{ github.run_id }}.log
           retention-days: 14
