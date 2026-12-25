@@ -85,6 +85,8 @@ jobs:
                 0x2897160L,0x2893240L,0x28908acL,0x28951c0L,0x2892b28L,
                 // Immediate callee of the command's entity/property finalization helper
                 0x288b4fcL,0x1f07cecL,0x1f00470L,0x1f7fcb4L,0x1f7fc80L,
+                // Context lookup and final entity operation called by 0x288b4fc
+                0x277bb78L,0x277bbd0L,0x29a3d1cL,
                 0x1e8c108L,0x1e8c13cL,0x1e61360L,0x1e8c108L,0x1e613c0L,
                 // Helpers called by the command's geometry/finalization branch
                 0x288b5fcL,0x288b520L,0x288b7b8L,0x288b77cL,0x288cde0L,
