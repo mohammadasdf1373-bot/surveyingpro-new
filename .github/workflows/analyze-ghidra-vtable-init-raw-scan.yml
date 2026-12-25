@@ -109,7 +109,7 @@ jobs:
                 }
               }
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
-                out.println("Raw ARM64 executable-code scan for RTTI vptr initializers; prioritize OdDbBlockTableRecordImpl and the 0x22f39e0 finish-dispatch receiver.");
+                out.println("Raw ARM64 executable-code scan for RTTI vptr initializers using ADRP+ADD, ADRP+LDR pointer loads, and LDR-literal; prioritize OdDbBlockTableRecordImpl.");
                 out.println("executable_bytes_scanned="+scanned+" adrp_instructions="+adrpCount+" literal_vptr_refs="+literalCount);
                 for(long v:vt){List<String> l=hits.get(v);out.println("\n===== VTABLE "+hx(v)+" hits="+l.size()+" =====");for(String x:l)out.println(x);}
                 out.println("[END]");
