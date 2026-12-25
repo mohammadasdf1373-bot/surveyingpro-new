@@ -1,0 +1,304 @@
+Targeted global slot +0x48 callsite in Pline/command address region.
+callsite=0x273b890 prologue_candidates=37
+[PROLOGUE_CANDIDATE] 0x273b568 distance=808
+[PROLOGUE_CANDIDATE] 0x273b31c distance=1396
+[PROLOGUE_CANDIDATE] 0x273b1ec distance=1700
+[PROLOGUE_CANDIDATE] 0x273b0c4 distance=1996
+[PROLOGUE_CANDIDATE] 0x273af98 distance=2296
+[PROLOGUE_CANDIDATE] 0x273af0c distance=2436
+[PROLOGUE_CANDIDATE] 0x273ae74 distance=2588
+[PROLOGUE_CANDIDATE] 0x273adf0 distance=2720
+[PROLOGUE_CANDIDATE] 0x273ad54 distance=2876
+[PROLOGUE_CANDIDATE] 0x273acdc distance=2996
+[PROLOGUE_CANDIDATE] 0x273ac24 distance=3180
+[PROLOGUE_CANDIDATE] 0x273abf8 distance=3224
+[CHOSEN_PROLOGUE] 0x273b568
+
+===== FUNCTION 0x273b568 =====
+[FUNCTION] FUN_0273b568 entry=0x273b568 bytes=848
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0273b568(undefined8 *param_1)
+
+{
+  bool bVar1;
+  undefined8 *puVar2;
+  undefined8 uVar3;
+  
+  func_0x027460c8();
+  *param_1 = &UNK_03603f60;
+  param_1[0x7e] = &UNK_036045c8;
+  param_1[0x38c] = &UNK_03605660;
+  param_1[0x7f] = &UNK_03604960;
+  param_1[0x80] = &UNK_03604d78;
+  param_1[0x81] = &UNK_03604ee0;
+  param_1[0xa2] = &UNK_036050c0;
+  param_1[0xa3] = &UNK_036051a0;
+  param_1[0xa4] = &UNK_03605330;
+  param_1[0xa5] = &UNK_036053d8;
+  param_1[0x2cf] = &UNK_036053f0;
+  param_1[0x2e5] = &UNK_03605550;
+  param_1[0x38b] = &UNK_036055a8;
+  *(undefined1 *)(param_1 + 0x38d) = 0;
+  param_1[0x38e] = 0;
+  param_1[0x395] = 0;
+  func_0x022fd02c(param_1 + 0x396);
+  param_1[0x39b] = 0;
+  puVar2 = param_1 + 0x3a9;
+  bVar1 = true;
+  *(undefined2 *)((long)param_1 + 0x1cf4) = 0;
+  *(undefined4 *)(param_1 + 0x39f) = 0;
+  param_1[0x39a] = &UNK_033d4520;
+  *(undefined1 *)(param_1 + 0x3a4) = 1;
+  *(undefined4 *)((long)param_1 + 0x1d24) = 2;
+  *(undefined4 *)(param_1 + 0x3a5) = 2;
+  *(undefined1 *)((long)param_1 + 0x1d2c) = 1;
+  *(undefined1 *)((long)param_1 + 0x1d2d) = 1;
+  *(undefined4 *)(param_1 + 0x3a6) = 2;
+  *(undefined4 *)((long)param_1 + 0x1d34) = 2;
+  *(undefined1 *)(param_1 + 0x3a7) = 1;
+  *(undefined4 *)(param_1 + 0x3a8) = 0;
+  while( true ) {
+    *(undefined4 *)puVar2 = 0;
+    puVar2[1] = 0x36487e0;
+    puVar2[2] = 0x36487e0;
+    puVar2[3] = 0x36487e0;
+    _DAT_036487d0 = _DAT_036487d0 + 6;
+    puVar2[4] = 0x36487e0;
+    puVar2[5] = 0x36487e0;
+    puVar2[6] = 0x36487e0;
+    func_0x0272a2ec(puVar2 + 7);
+    func_0x0272a2ec((undefined4 *)((long)puVar2 + 0x44));
+    puVar2 = puVar2 + 10;
+    if (!bVar1) break;
+    bVar1 = false;
+  }
+  *(undefined1 *)(param_1 + 0x3bd) = 0;
+  *(undefined4 *)((long)param_1 + 0x1dec) = 0;
+  *(undefined1 *)(param_1 + 0x3be) = 0;
+  *(undefined4 *)((long)param_1 + 0x1df4) = 0;
+  *(undefined4 *)(param_1 + 0x3bf) = 0;
+  *(undefined4 *)(param_1 + 0x3c2) = 0;
+  param_1[0x3c3] = 0;
+  *(undefined1 *)(param_1 + 0x3c6) = 0;
+  *(undefined1 *)((long)param_1 + 0x1e31) = 0;
+  param_1[0x3c4] = 0;
+  param_1[0x3c5] = 0;
+  param_1[0x3c7] = 0x36487e0;
+  *(undefined4 *)(param_1 + 0x3c8) = 0x100;
+  _DAT_036487d0 = _DAT_036487d0 + 1;
+  puVar2 = (undefined8 *)_Znwm(0x20);
+  *puVar2 = &UNK_033d4410;
+  puVar2[1] = 0;
+  *(undefined4 *)(puVar2 + 3) = 0x400;
+  *(undefined4 *)(puVar2 + 2) = 0;
+  *(undefined4 *)((long)puVar2 + 0x1c) = 0xffc00;
+  *(undefined4 *)((long)puVar2 + 0x14) = 0;
+  param_1[0x39b] = puVar2;
+  *(undefined4 *)(param_1 + 0x3c1) = 0;
+  *(undefined4 *)((long)param_1 + 0x1e04) = 0;
+  param_1[0x3c9] = &UNK_033d4720;
+  param_1[0x3cf] = 0;
+  param_1[0x3d0] = 0x36487e0;
+  param_1[0x3cc] = 0;
+  param_1[0x3cd] = 0;
+  param_1[0x3ce] = 0;
+  *(undefined1 *)(param_1 + 0x3d1) = 0;
+  *(undefined4 *)((long)param_1 + 0x1e8c) = 1;
+  *(undefined1 *)(param_1 + 0x3d2) = 1;
+  *(undefined1 *)((long)param_1 + 0x1e91) = 0;
+  param_1[0x3d3] = 0;
+  *(undefined1 *)(param_1 + 0x3d4) = 0;
+  param_1[0x3d6] = 0;
+  param_1[0x3d5] = 0;
+  param_1[0x3d8] = 0;
+  param_1[0x3d7] = 0;
+  param_1[0x3da] = 0;
+  param_1[0x3d9] = 0;
+  _DAT_036487d0 = _DAT_036487d0 + 1;
+  param_1[0x3db] = 0;
+  param_1[0x3dc] = 0;
+  param_1[0x3dd] = 0;
+  param_1[0x3df] = 0;
+  param_1[0x3de] = 0;
+  param_1[0x3e1] = 0;
+  param_1[0x3e0] = 0;
+  param_1[0x3e3] = 0;
+  param_1[0x3e2] = 0;
+  param_1[0x3e4] = 0;
+  param_1[0x3e5] = 0;
+  param_1[0x3e6] = 0;
+  func_0x0222b4e0(param_1 + 999);
+  *(undefined1 *)(param_1 + 0x3f7) = 1;
+  *(undefined4 *)((long)param_1 + 0x1fbc) = 2;
+  *(undefined4 *)(param_1 + 0x3f8) = 2;
+  *(undefined1 *)((long)param_1 + 0x1fc4) = 1;
+  *(undefined1 *)((long)param_1 + 0x1fc5) = 1;
+  *(undefined4 *)(param_1 + 0x3f9) = 2;
+  *(undefined4 *)((long)param_1 + 0x1fcc) = 2;
+  *(undefined1 *)(param_1 + 0x3fa) = 1;
+  *(uint *)(param_1 + 0x215) = *(uint *)(param_1 + 0x215) | 0x10;
+  param_1[0x3cf] = param_1 + 0x38b;
+  uVar3 = (**(code **)(param_1[0x38b] + 0x38))(param_1 + 0x38b);
+  param_1[0x3cc] = uVar3;
+  uVar3 = (**(code **)(*(long *)param_1[0x3cf] + 0x40))((long *)param_1[0x3cf]);
+  param_1[0x3cd] = uVar3;
+  uVar3 = (**(code **)(*(long *)param_1[0x3cf] + 0x48))((long *)param_1[0x3cf]);
+  param_1[0x3ce] = uVar3;
+  return;
+}
+
+
+[CALLREF] 0x273b584 -> 0x27460c8
+[CALLREF] 0x273b638 -> 0x22fd02c
+[CALLREF] 0x273b6c8 -> 0x272a2ec
+[CALLREF] 0x273b6d0 -> 0x272a2ec
+[CALLREF] 0x273b730 -> 0x12a279c
+[CALLREF] 0x273b814 -> 0x222b4e0
+[PCODE CALL @0x273b584]  ---  CALL (ram, 0x27460c8, 8)
+[PCODE CALL @0x273b638]  ---  CALL (ram, 0x22fd02c, 8) , (unique, 0x23800, 8)
+[PCODE CALL @0x273b6c8]  ---  CALL (ram, 0x272a2ec, 8) , (unique, 0x23800, 8)
+[PCODE CALL @0x273b6d0]  ---  CALL (ram, 0x272a2ec, 8) , (unique, 0x23800, 8)
+[PCODE CALL @0x273b730] (unique, 0x100004dd, 8) CALL (ram, 0x12a279c, 8) , (const, 0x20, 8)
+[PCODE CALL @0x273b814]  ---  CALL (ram, 0x222b4e0, 8) , (unique, 0x23800, 8)
+[PCODE CALLIND @0x273b860] (register, 0x4000, 8) CALLIND (register, 0x4008, 8) , (unique, 0x23800, 8)
+[PCODE CALLIND @0x273b878] (register, 0x4000, 8) CALLIND (register, 0x4008, 8) , (register, 0x4008, 8)
+[PCODE CALLIND @0x273b890] (register, 0x4000, 8) CALLIND (register, 0x4008, 8) , (register, 0x4008, 8)
+
+===== CALLSITE CONTEXT =====
+0x273b810 str d0,[x4, #0x10]
+0x273b814 bl 0x0222b4e0
+0x273b818 ldr w5,[x19, #0x10a8]
+0x273b81c mov w3,#0x1
+0x273b820 mov w4,#0x2
+0x273b824 strb w3,[x20, #0xfb8]
+0x273b828 str w4,[x20, #0xfbc]
+0x273b82c orr w5,w5,#0x10
+0x273b830 str w4,[x20, #0xfc0]
+0x273b834 add x2,x20,#0xc58
+0x273b838 strb w3,[x20, #0xfc4]
+0x273b83c mov x0,x2
+0x273b840 strb w3,[x20, #0xfc5]
+0x273b844 str w4,[x20, #0xfc8]
+0x273b848 str w4,[x20, #0xfcc]
+0x273b84c strb w3,[x20, #0xfd0]
+0x273b850 ldr x1,[x19, #0x1c58]
+0x273b854 str w5,[x19, #0x10a8]
+0x273b858 str x2,[x20, #0xe78]
+0x273b85c ldr x1,[x1, #0x38]
+0x273b860 blr x1
+0x273b864 ldr x1,[x20, #0xe78]
+0x273b868 str x0,[x20, #0xe60]
+0x273b86c mov x0,x1
+0x273b870 ldr x1,[x1]
+0x273b874 ldr x1,[x1, #0x40]
+0x273b878 blr x1
+0x273b87c ldr x1,[x20, #0xe78]
+0x273b880 str x0,[x20, #0xe68]
+0x273b884 mov x0,x1
+0x273b888 ldr x1,[x1]
+0x273b88c ldr x1,[x1, #0x48]
+0x273b890 blr x1
+0x273b894 str x0,[x20, #0xe70]
+0x273b898 ldp x21,x22,[sp, #0x20]
+0x273b89c ldp x19,x20,[sp, #0x10]
+0x273b8a0 ldp x23,x24,[sp, #0x30]
+0x273b8a4 ldr x25,[sp, #0x40]
+0x273b8a8 ldp x29,x30,[sp], #0x50
+0x273b8ac ret
+0x273b8b0 mov x24,#0x0
+0x273b8b4 b 0x0273b694
+
+===== BLOCKTABLE RECORD METHOD CANDIDATE =====
+
+===== FUNCTION 0x2037f7c =====
+[FUNCTION] FUN_02037f7c entry=0x2037f7c bytes=308
+[C]
+
+void FUN_02037f7c(void)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  long lVar3;
+  undefined8 uVar4;
+  long lVar5;
+  long unaff_x19;
+  long unaff_x20;
+  int unaff_w21;
+  long *unaff_x23;
+  long unaff_x24;
+  long unaff_x25;
+  undefined4 unaff_w27;
+  ulong unaff_x28;
+  long unaff_x29;
+  
+  func_0x01e6f504();
+  lVar3 = (unaff_x28 & 0xffffffff) * 0x18;
+  lVar5 = *unaff_x23 + lVar3;
+  if (lVar5 != 0) {
+    iVar2 = *(int *)(unaff_x20 + -0x10);
+    *(long *)(*unaff_x23 + lVar3) = unaff_x20;
+    uVar4 = *(undefined8 *)(unaff_x25 + 8);
+    uVar1 = *(undefined8 *)(unaff_x25 + 0x10);
+    *(int *)(unaff_x20 + -0x10) = iVar2 + 1;
+    *(undefined8 *)(lVar5 + 8) = uVar4;
+    *(undefined8 *)(lVar5 + 0x10) = uVar1;
+  }
+  func_0x0184ef74();
+  iVar2 = *(int *)(unaff_x20 + -0x10);
+  *(undefined4 *)(*unaff_x23 + -4) = unaff_w27;
+  iVar2 = iVar2 + -1;
+  *(int *)(unaff_x20 + -0x10) = iVar2;
+  if ((iVar2 == 0) && (unaff_w21 != 0)) {
+    func_0x02a1d4a4();
+  }
+  lVar5 = *(long *)(unaff_x29 + 0x68);
+  iVar2 = *(int *)(lVar5 + -0x10) + -1;
+  *(int *)(lVar5 + -0x10) = iVar2;
+  if ((iVar2 == 0) && (unaff_x24 = *(long *)(unaff_x24 + 0x20), lVar5 + -0x10 != unaff_x24)) {
+    func_0x02a1d4a4();
+  }
+  if (*(long *)(unaff_x29 + 0x98) == **(long **)(unaff_x19 + 0xc68)) {
+    return;
+  }
+  uVar4 = func_0x008a12b0(0);
+  func_0x0184ef74();
+  iVar2 = *(int *)(unaff_x20 + -0x10) + -1;
+  *(int *)(unaff_x20 + -0x10) = iVar2;
+  if ((iVar2 == 0) && (unaff_w21 != 0)) {
+    func_0x02a1d4a4();
+  }
+  do {
+    lVar5 = *(long *)(unaff_x29 + 0x68);
+    iVar2 = *(int *)(lVar5 + -0x10) + -1;
+    *(int *)(lVar5 + -0x10) = iVar2;
+    if ((iVar2 == 0) && (unaff_x24 = *(long *)(unaff_x24 + 0x20), lVar5 + -0x10 != unaff_x24)) {
+      func_0x02a1d4a4();
+    }
+    uVar4 = _Unwind_Resume(uVar4);
+  } while( true );
+}
+
+
+[CALLREF] 0x2037f84 -> 0x1e6f504
+[CALLREF] 0x2037fc4 -> 0x184ef74
+[CALLREF] 0x2037fe8 -> 0x2a1d4a4
+[CALLREF] 0x2038010 -> 0x2a1d4a4
+[CALLREF] 0x203802c -> 0x8a12b0
+[CALLREF] 0x2038038 -> 0x184ef74
+[CALLREF] 0x2038054 -> 0x2a1d4a4
+[CALLREF] 0x203807c -> 0x2a1d4a4
+[CALLREF] 0x2038084 -> 0x2aa7000
+[PCODE CALL @0x2037f84]  ---  CALL (ram, 0x1e6f504, 8)
+[PCODE CALL @0x2037fc4]  ---  CALL (ram, 0x184ef74, 8)
+[PCODE CALL @0x2037fe8]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALL @0x2038010]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALL @0x203802c] (register, 0x4000, 8) CALL (ram, 0x8a12b0, 8) , (const, 0x0, 8)
+[PCODE CALL @0x2038038]  ---  CALL (ram, 0x184ef74, 8)
+[PCODE CALL @0x2038054]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALL @0x203807c]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALL @0x2038084] (register, 0x4000, 8) CALL (ram, 0x2aa7000, 8) , (register, 0x4098, 8)
+[END]
