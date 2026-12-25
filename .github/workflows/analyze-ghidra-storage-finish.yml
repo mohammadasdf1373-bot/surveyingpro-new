@@ -194,6 +194,79 @@ jobs:
                   }
                 }
                 out.println("[RAW-BL-XREF-COUNT] "+blCount);
+                // Find code references that materialize RTTI-discovered vtable pointers (constructor clues).
+                out.println("\\n===== AARCH64 VTABLE ADDRESS MATERIALIZATION SCAN =====");
+                LinkedHashMap<Long,String> vptrTargets=new LinkedHashMap<>();
+                String vtClass="";
+                Pattern vp=Pattern.compile("vtable candidate=0x([0-9a-fA-F]+)");
+                for(String line:map.split("\\r?\\n")) {
+                  if(line.startsWith("### ")) {
+                    if(line.contains("PlineJig")) vtClass="PlineJig";
+                    else if(line.contains("McEdPlineCmd")) vtClass="McEdPlineCmd";
+                    else if(line.contains("LineJig")) vtClass="LineJig";
+                    else if(line.contains("OdDb2dPolyline")) vtClass="OdDb2dPolyline";
+                    else if(line.contains("OdDb3dPolyline")) vtClass="OdDb3dPolyline";
+                    else if(line.contains("OdDbPolyline")) vtClass="OdDbPolyline";
+                    else if(line.contains("OdDbEntity")) vtClass="OdDbEntity";
+                    else if(line.contains("OdDbObject")) vtClass="OdDbObject";
+                    else if(line.contains("OdDbBlockTable")) vtClass="OdDbBlockTable";
+                    else vtClass="";
+                  }
+                  Matcher vm=vp.matcher(line);
+                  if(!vtClass.isEmpty() && vm.find()) {
+                    long vptr=Long.parseUnsignedLong(vm.group(1),16)+16;
+                    vptrTargets.put(vptr,vtClass);
+                  }
+                }
+                long vtRefCount=0;
+                for(ghidra.program.model.mem.MemoryBlock block:currentProgram.getMemory().getBlocks()) {
+                  if(!block.isExecute()) continue;
+                  long size=block.getSize();
+                  for(long off=0;off+8<=size;off+=4) {
+                    Address at=block.getStart().add(off);
+                    try {
+                      int w1=currentProgram.getMemory().getInt(at);
+                      if((w1 & 0x9f000000)==0x90000000) {
+                        int rd=w1 & 31;
+                        long imm21=((long)((w1>>>29)&3)) | (((long)(w1>>>5)&0x7ffffL)<<2);
+                        if((imm21 & 0x100000L)!=0) imm21|=~0x1fffffL;
+                        long page=(at.getOffset() & ~0xfffL)+(imm21<<12);
+                        int w2=currentProgram.getMemory().getInt(at.add(4));
+                        if((w2 & 0xff000000)==0x91000000 && ((w2>>>5)&31)==rd && ((w2>>>22)&1)==0) {
+                          long value=page+((w2>>>10)&0xfff);
+                          if(vptrTargets.containsKey(value)) {
+                            vtRefCount++;
+                            Address start=null;
+                            for(long back=4;back<=0x400 && back<=off;back+=4) {
+                              Address probe=at.subtract(back);
+                              int pw=currentProgram.getMemory().getInt(probe);
+                              if((pw & 0xffc07fff)==0xa9807bfd) { start=probe; break; }
+                            }
+                            Function owner=fn(at);
+                            if(owner==null && start!=null) {
+                              try { if(getInstructionAt(start)==null) disassemble(start); owner=createFunction(start,null); } catch(Exception ignored) {}
+                            }
+                            if(owner!=null) selected.put(hx(owner.getEntryPoint()),owner);
+                            out.println("[VTABLE-ADRP-ADD] site="+hx(at)+" vptr=0x"+Long.toHexString(value)+" class="+vptrTargets.get(value)+" prologue="+(start==null?"<not-found>":hx(start))+" owner="+(owner==null?"<unresolved>":owner.getName()+" @ "+hx(owner.getEntryPoint())));
+                          }
+                        }
+                        if((w2 & 0xffc00000)==0xf9400000 && ((w2>>>5)&31)==rd) {
+                          long slot=page+(((long)(w2>>>10)&0xfffL)*8L);
+                          try {
+                            long value=currentProgram.getMemory().getLong(toAddr(slot));
+                            if(vptrTargets.containsKey(value)) {
+                              vtRefCount++;
+                              Function owner=fn(at);
+                              out.println("[VTABLE-ADRP-LDR] site="+hx(at)+" slot=0x"+Long.toHexString(slot)+" vptr=0x"+Long.toHexString(value)+" class="+vptrTargets.get(value)+" owner="+(owner==null?"<unresolved>":owner.getName()+" @ "+hx(owner.getEntryPoint())));
+                            }
+                          } catch(Exception ignored) {}
+                        }
+                      }
+                    } catch(Exception ignored) {}
+                  }
+                }
+                out.println("[VTABLE-REF-COUNT] "+vtRefCount);
+
                 // Direct references to important command/jig functions, then callers one hop outward.
                 out.println("\n===== FUNCTION DECOMPILES AND MEMORY-FIELD/P-CODE =====");
                 int count=0;
