@@ -70,7 +70,7 @@ jobs:
               while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to));}
             }
             public void run()throws Exception{
-              long call=0x1a95a8cL;Address ca=toAddr(call);
+              long call=0x27b1e50L;Address ca=toAddr(call);
               MemoryBlock block=currentProgram.getMemory().getBlock(ca);
               if(block==null)throw new Exception("callsite is not in a memory block");
               long start=Math.max(block.getStart().getOffset(),call-0x3000);
@@ -80,7 +80,7 @@ jobs:
               Collections.sort(prologues,Collections.reverseOrder());
               DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
-                out.println("Targeted strong global virtual-BlockTableRecord secondary slot +0x260 callsite; slot-to-class identity is not assumed.");
+                out.println("Targeted Finish-region strong global virtual slot +0x260 callsite; slot-to-class identity is not assumed.");
                 out.println("callsite="+hx(ca)+" prologue_candidates="+prologues.size());
                 Function containing=getFunctionContaining(ca);
                 if(containing!=null){out.println("[EXISTING_CONTAINING_FUNCTION] "+containing.getName()+" entry="+hx(containing.getEntryPoint()));dumpFunction(containing.getEntryPoint(),dc,out);}
@@ -94,8 +94,11 @@ jobs:
                 disassemble(lo);
                 InstructionIterator it=currentProgram.getListing().getInstructions(lo,true);
                 while(it.hasNext()){Instruction ins=it.next();if(ins.getAddress().compareTo(hi)>0)break;out.println(hx(ins.getAddress())+" "+ins);}
-                out.println("\n===== CANDIDATE BLOCKTABLE RECORD IMPL METHOD 0x1a50cf8 =====");
+                out.println("\n===== OdDbBlockTableRecord SECONDARY VTABLE METHOD CANDIDATES =====");
                 dumpFunction(toAddr(0x1a50cf8L),dc,out);
+                dumpFunction(toAddr(0x1a50d40L),dc,out);
+                out.println("\n===== OdDbBlockTableRecordImpl SLOT +0x198 METHOD CANDIDATE =====");
+                dumpFunction(toAddr(0x2037f7cL),dc,out);
                 out.println("[END]");
               }finally{dc.dispose();}
             }
