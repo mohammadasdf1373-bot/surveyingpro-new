@@ -1,0 +1,50 @@
+RTTI identification for vtable pointers stored by FUN_01f80a80.
+
+===== VTABLE_ADDRESS_POINT 0x3527460 =====
+offset_to_top=0x0 typeinfo_ptr=0x35224e8
+typeinfo_name_ptr=0x2bbdfc0 mangled_name=8OdDbLine
+[VTABLE_SLOT] offset=0x0 target=0x1b51a10
+[VTABLE_SLOT] offset=0x8 target=0x1b51a24
+[VTABLE_SLOT] offset=0x10 target=0x1b52170
+[VTABLE_SLOT] offset=0x18 target=0x2562a70
+[VTABLE_SLOT] offset=0x20 target=0x1b50fb0
+[VTABLE_SLOT] offset=0x28 target=0x1d89874
+[VTABLE_SLOT] offset=0x30 target=0x1d956a4
+[VTABLE_SLOT] offset=0x38 target=0x1d89888
+[VTABLE_SLOT] offset=0x40 target=0x25628e4
+[VTABLE_SLOT] offset=0x48 target=0x1f19024
+[VTABLE_SLOT] offset=0x50 target=0x25628b8
+[VTABLE_SLOT] offset=0x58 target=0x25628ac
+
+===== VTABLE_ADDRESS_POINT 0x3522b50 =====
+offset_to_top=0x0 typeinfo_ptr=0x3522500
+typeinfo_name_ptr=0x2bbdfd0 mangled_name=12OdDbLineImpl
+[VTABLE_SLOT] offset=0x0 target=0x1b510ac
+[VTABLE_SLOT] offset=0x8 target=0x1b511f4
+[VTABLE_SLOT] offset=0x10 target=0x1efc74c
+[VTABLE_SLOT] offset=0x18 target=0x1d8f5b8
+[VTABLE_SLOT] offset=0x20 target=0x1d86344
+[VTABLE_SLOT] offset=0x28 target=0x1937058
+[VTABLE_SLOT] offset=0x30 target=0x1937060
+[VTABLE_SLOT] offset=0x38 target=0x1b3bdb8
+[VTABLE_SLOT] offset=0x40 target=0x1937068
+[VTABLE_SLOT] offset=0x48 target=0x193706c
+[VTABLE_SLOT] offset=0x50 target=0x1f0a92c
+[VTABLE_SLOT] offset=0x58 target=0x1d971c8
+
+===== VTABLE_ADDRESS_POINT 0x3522cc8 =====
+offset_to_top=0xffffffffffffff00 typeinfo_ptr=0x3522500
+typeinfo_name_ptr=0x2bbdfd0 mangled_name=12OdDbLineImpl
+[VTABLE_SLOT] offset=0x0 target=0x1b52938
+[VTABLE_SLOT] offset=0x8 target=0x0
+[VTABLE_SLOT] offset=0x10 target=0x3522568
+[VTABLE_SLOT] offset=0x18 target=0x1b51080
+[VTABLE_SLOT] offset=0x20 target=0x1b51188
+[VTABLE_SLOT] offset=0x28 target=0x1efc74c
+[VTABLE_SLOT] offset=0x30 target=0x1d8f5b8
+[VTABLE_SLOT] offset=0x38 target=0x1d86344
+[VTABLE_SLOT] offset=0x40 target=0x1937058
+[VTABLE_SLOT] offset=0x48 target=0x1937060
+[VTABLE_SLOT] offset=0x50 target=0x1b3bdb8
+[VTABLE_SLOT] offset=0x58 target=0x1937068
+[END]
