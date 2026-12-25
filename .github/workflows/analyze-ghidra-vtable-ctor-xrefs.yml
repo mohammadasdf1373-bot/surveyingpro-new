@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-vtable-ctor-xrefs
+  group: ghidra-vtable-ctor-xrefs-v2
   cancel-in-progress: false
 
 jobs:
@@ -135,6 +135,45 @@ jobs:
               }
               out.println("[RAW_VPTR_SCAN_SUMMARY] adrp_instructions="+adrpCount+" adrp_add_matches="+addHits+" adrp_ldr_matches="+ldrHits+" following_str_matches="+storeHits);
             }
+            private void scanRawFunctionPointerValues(PrintWriter out)throws Exception{
+              LinkedHashMap<Long,String> targets=new LinkedHashMap<>();
+              targets.put(0x27df6acL,"BTR append adapter candidate");
+              targets.put(0x1845ca4L,"OdDbBlockTableRecordImpl list insert");
+              targets.put(0x18452fcL,"OdDbBlockTableRecordImpl list remove");
+              targets.put(0x213c300L,"database/object-id list insert candidate");
+              targets.put(0x19498ccL,"object registration helper");
+              targets.put(0x29a3d1cL,"database manager registration path");
+              targets.put(0x288b4fcL,"polyline command registration thunk");
+              targets.put(0x28951c0L,"polyline entity update candidate");
+              targets.put(0x289727cL,"McEdPlineCmd shared vtable method");
+              targets.put(0x2750504L,"polyline vertex-array transfer candidate");
+              long hits=0;
+              for(MemoryBlock block:currentProgram.getMemory().getBlocks()){
+                if(block.isExecute())continue;
+                long size=block.getSize();
+                if(size<8||size>Integer.MAX_VALUE)continue;
+                byte[] data=new byte[(int)size];
+                currentProgram.getMemory().getBytes(block.getStart(),data);
+                for(int p=0;p+8<=data.length;p+=8){
+                  long value=0;
+                  for(int k=0;k<8;k++)value|=((long)data[p+k]&0xffL)<<(8*k);
+                  String label=targets.get(value);
+                  if(label==null)continue;
+                  long at=block.getStart().getOffset()+p;
+                  hits++;
+                  out.println("[FUNCTION_POINTER_DATA] at="+hx(at)+" target="+hx(value)+" label="+label+" block="+block.getName());
+                  long lo=Math.max(0,p-0x20),hi=Math.min(size,p+0x28);
+                  StringBuilder sb=new StringBuilder();
+                  for(long q=lo;q+8<=hi;q+=8){
+                    long w=0;for(int k=0;k<8;k++)w|=((long)data[(int)q+k]&0xffL)<<(8*k);
+                    if(sb.length()>0)sb.append(" ");
+                    sb.append(hx(w));
+                  }
+                  out.println("[POINTER_CONTEXT] "+sb);
+                }
+              }
+              out.println("[FUNCTION_POINTER_DATA_SUMMARY] hits="+hits+" targets="+targets.size());
+            }
             public void run()throws Exception{
               String mapPath="analysis-output/rtti-vtable-function-map.txt";
               String outPath=getScriptArgs()[0];
@@ -220,6 +259,8 @@ jobs:
                 }
                 out.println("\n===== RAW ADRP/ADD/LDR VTABLE CONSTRUCTION SCAN =====");
                 scanRawVptrStores(vptrs,out);
+                out.println("\\n===== RAW FUNCTION-POINTER DATA SCAN =====");
+                scanRawFunctionPointerValues(out);
                 out.println("\n===== VPTR STORE FUNCTION CANDIDATES =====");
                 LinkedHashSet<String> parents=new LinkedHashSet<>();
                 Set<String> seen=new LinkedHashSet<>();
