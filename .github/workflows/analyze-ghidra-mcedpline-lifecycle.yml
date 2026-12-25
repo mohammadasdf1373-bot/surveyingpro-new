@@ -118,8 +118,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add analysis-output/mcedpline-lifecycle-trace.txt analysis-output/mcedpline-lifecycle.log analysis-output/mcedpline-lifecycle-script.log
           git commit -m "Trace McEdPlineCmd finish close cancel lifecycle" || echo "No report changes"
-          git pull --rebase origin main
-          git push
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then
+              echo "Report publication succeeded on attempt $attempt"
+              break
+            fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 3))
+          done
       - name: Upload lifecycle artifact
         uses: actions/upload-artifact@v4
         with:
