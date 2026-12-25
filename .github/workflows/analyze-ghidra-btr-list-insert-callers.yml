@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-btr-list-insert-callers-v4
+  group: ghidra-btr-list-insert-callers-v5
   cancel-in-progress: false
 
 jobs:
@@ -124,13 +124,13 @@ jobs:
       - name: Run BTR list-insert caller trace
         run: |
           mkdir -p /tmp/ghidra-project
-          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project BtrListInsertCallers             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript BtrListInsertCallers.java "$GITHUB_WORKSPACE/analysis-output/btr-list-insert-callers.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/btr-list-insert-callers.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/btr-list-insert-callers-script.log"
-          test -s analysis-output/btr-list-insert-callers.txt
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project BtrListInsertCallers             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript BtrListInsertCallers.java "$GITHUB_WORKSPACE/analysis-output/btr-list-insert-callers-${GITHUB_RUN_ID}.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/btr-list-insert-callers.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/btr-list-insert-callers-script.log"
+          test -s analysis-output/btr-list-insert-callers-${GITHUB_RUN_ID}.txt
       - name: Publish BTR list-insert caller trace
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/btr-list-insert-callers.txt analysis-output/btr-list-insert-callers.log analysis-output/btr-list-insert-callers-script.log
+          git add analysis-output/btr-list-insert-callers-${GITHUB_RUN_ID}.txt analysis-output/btr-list-insert-callers.log analysis-output/btr-list-insert-callers-script.log
           git commit -m "Trace BlockTableRecord list insert callsites" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
@@ -143,7 +143,7 @@ jobs:
         with:
           name: btr-list-insert-callers
           path: |
-            analysis-output/btr-list-insert-callers.txt
+            analysis-output/btr-list-insert-callers-${{ github.run_id }}.txt
             analysis-output/btr-list-insert-callers.log
             analysis-output/btr-list-insert-callers-script.log
           retention-days: 14
