@@ -1,0 +1,3 @@
+CAD command string search and raw code-reference scan.
+nonexec_bytes_scanned=2869602 exec_bytes_scanned=52965476 adrp_instructions=259977 literal_refs=0
+[END]
