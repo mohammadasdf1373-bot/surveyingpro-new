@@ -1,0 +1,148 @@
+Ghidra Polyline/Line call graph
+Program: libgstarcadmc.so
+Seed functions: 69
+\n[SEED FUNCTIONS]
+0x274096c\tPlineJig\tFUN_0274096c
+0x2897270\tLineJig\tFUN_02897270
+0x2893240\tLineJig\tFUN_02893240
+0x2893248\tLineJig\tFUN_02893248
+0x2893250\tLineJig\tFUN_02893250
+0x27419b8\tPlineJig\tFUN_027419b8
+0x26df488\tLineJig\tFUN_026df488
+0x289329c\tLineJig\tFUN_0289329c
+0x26df490\tLineJig\tFUN_026df490
+0x2893224\tLineJig\tFUN_02893224
+0x2893234\tLineJig\tFUN_02893234
+0x2740af4\tPlineJig\tFUN_02740af4
+0x289727c\tLineJig\tFUN_0289727c
+0x2740e50\tPlineJig\tFUN_02740e50
+0x289728c\tLineJig\tFUN_0289728c
+0x2897294\tLineJig\tFUN_02897294
+0x289729c\tMcEdPlineCmd\tFUN_0289729c
+0x28972a4\tMcEdPlineCmd\tFUN_028972a4
+0x28972ac\tMcEdPlineCmd\tFUN_028972ac
+0x28972b4\tMcEdPlineCmd\tFUN_028972b4
+0x28972bc\tMcEdPlineCmd\tFUN_028972bc
+0x28972c4\tMcEdPlineCmd\tFUN_028972c4
+0x28972cc\tMcEdPlineCmd\tFUN_028972cc
+0x28972d4\tMcEdPlineCmd\tFUN_028972d4
+0x2740f80\tMcEdPlineCmd\tFUN_02740f80
+0x26f0c44\tLineJig\tFUN_026f0c44
+0x26f0c4c\tLineJig\tFUN_026f0c4c
+0x26f0c54\tLineJig\tFUN_026f0c54
+0x26f0c5c\tLineJig\tFUN_026f0c5c
+0x26f0c64\tLineJig\tFUN_026f0c64
+0x2744d58\tMcEdPlineCmd\tFUN_02744d58
+0x2745494\tMcEdPlineCmd\tFUN_02745494
+0x2744c28\tMcEdPlineCmd\tFUN_02744c28
+0x2744518\tMcEdPlineCmd\tFUN_02744518
+0x2744058\tMcEdPlineCmd\tFUN_02744058
+0x274486c\tMcEdPlineCmd\tFUN_0274486c
+0x2743ee0\tMcEdPlineCmd\tFUN_02743ee0
+0x28af180\tLineJig\tFUN_028af180
+0x27447a8\tMcEdPlineCmd\tFUN_027447a8
+0x2744dc8\tMcEdPlineCmd\tFUN_02744dc8
+0x274550c\tMcEdPlineCmd\tFUN_0274550c
+0x2744864\tMcEdPlineCmd\tFUN_02744864
+0x2743f5c\tMcEdPlineCmd\tFUN_02743f5c
+0x2742ee0\tPlineJig\tFUN_02742ee0
+0x274127c\tPlineJig\tFUN_0274127c
+0x2740b20\tPlineJig\tFUN_02740b20
+0x2741f20\tPlineJig\tFUN_02741f20
+0x2740964\tPlineJig\tFUN_02740964
+0x2740f88\tPlineJig\tFUN_02740f88
+0x2743dcc\tPlineJig\tFUN_02743dcc
+0x2743ed8\tPlineJig\tFUN_02743ed8
+0x2741274\tPlineJig\tFUN_02741274
+0x27409f0\tPlineJig\tFUN_027409f0
+0x27418a4\tPlineJig\tFUN_027418a4
+0x273f6b0\tLineJig\tFUN_0273f6b0
+0x273f3fc\tLineJig\tFUN_0273f3fc
+0x273f29c\tLineJig\tFUN_0273f29c
+0x273f504\tLineJig\tFUN_0273f504
+0x273f084\tLineJig\tFUN_0273f084
+0x273f744\tLineJig\tFUN_0273f744
+0x273ff90\tLineJig\tFUN_0273ff90
+0x2740084\tLineJig\tFUN_02740084
+0x273f8bc\tLineJig\tFUN_0273f8bc
+0x273f0fc\tLineJig\tFUN_0273f0fc
+0x273f8c4\tLineJig\tFUN_0273f8c4
+0x273f08c\tLineJig\tFUN_0273f08c
+0x273f140\tLineJig\tFUN_0273f140
+0x273f4d8\tLineJig\tFUN_0273f4d8
+0x2897284\tLineJig\tFUN_02897284
+\n[DIRECT CALL EDGES FROM SEED FUNCTIONS]
+\n[INDIRECT OR UNRESOLVED CALLS]
+\n[EXTERNAL CALLERS INTO SEED FUNCTIONS]
+\n[ONE-HOP CALLEE NODES]
+\n[SEED FUNCTION SUMMARIES]
+0x274096c\tFUN_0274096c\t1 addresses
+0x2897270\tFUN_02897270\t1 addresses
+0x2893240\tFUN_02893240\t1 addresses
+0x2893248\tFUN_02893248\t1 addresses
+0x2893250\tFUN_02893250\t1 addresses
+0x27419b8\tFUN_027419b8\t1 addresses
+0x26df488\tFUN_026df488\t1 addresses
+0x289329c\tFUN_0289329c\t1 addresses
+0x26df490\tFUN_026df490\t1 addresses
+0x2893224\tFUN_02893224\t1 addresses
+0x2893234\tFUN_02893234\t1 addresses
+0x2740af4\tFUN_02740af4\t1 addresses
+0x289727c\tFUN_0289727c\t1 addresses
+0x2740e50\tFUN_02740e50\t1 addresses
+0x289728c\tFUN_0289728c\t1 addresses
+0x2897294\tFUN_02897294\t1 addresses
+0x289729c\tFUN_0289729c\t1 addresses
+0x28972a4\tFUN_028972a4\t1 addresses
+0x28972ac\tFUN_028972ac\t1 addresses
+0x28972b4\tFUN_028972b4\t1 addresses
+0x28972bc\tFUN_028972bc\t1 addresses
+0x28972c4\tFUN_028972c4\t1 addresses
+0x28972cc\tFUN_028972cc\t1 addresses
+0x28972d4\tFUN_028972d4\t1 addresses
+0x2740f80\tFUN_02740f80\t1 addresses
+0x26f0c44\tFUN_026f0c44\t1 addresses
+0x26f0c4c\tFUN_026f0c4c\t1 addresses
+0x26f0c54\tFUN_026f0c54\t1 addresses
+0x26f0c5c\tFUN_026f0c5c\t1 addresses
+0x26f0c64\tFUN_026f0c64\t1 addresses
+0x2744d58\tFUN_02744d58\t1 addresses
+0x2745494\tFUN_02745494\t1 addresses
+0x2744c28\tFUN_02744c28\t1 addresses
+0x2744518\tFUN_02744518\t1 addresses
+0x2744058\tFUN_02744058\t1 addresses
+0x274486c\tFUN_0274486c\t1 addresses
+0x2743ee0\tFUN_02743ee0\t1 addresses
+0x28af180\tFUN_028af180\t1 addresses
+0x27447a8\tFUN_027447a8\t1 addresses
+0x2744dc8\tFUN_02744dc8\t1 addresses
+0x274550c\tFUN_0274550c\t1 addresses
+0x2744864\tFUN_02744864\t1 addresses
+0x2743f5c\tFUN_02743f5c\t1 addresses
+0x2742ee0\tFUN_02742ee0\t1 addresses
+0x274127c\tFUN_0274127c\t1 addresses
+0x2740b20\tFUN_02740b20\t1 addresses
+0x2741f20\tFUN_02741f20\t1 addresses
+0x2740964\tFUN_02740964\t1 addresses
+0x2740f88\tFUN_02740f88\t1 addresses
+0x2743dcc\tFUN_02743dcc\t1 addresses
+0x2743ed8\tFUN_02743ed8\t1 addresses
+0x2741274\tFUN_02741274\t1 addresses
+0x27409f0\tFUN_027409f0\t1 addresses
+0x27418a4\tFUN_027418a4\t1 addresses
+0x273f6b0\tFUN_0273f6b0\t1 addresses
+0x273f3fc\tFUN_0273f3fc\t1 addresses
+0x273f29c\tFUN_0273f29c\t1 addresses
+0x273f504\tFUN_0273f504\t1 addresses
+0x273f084\tFUN_0273f084\t1 addresses
+0x273f744\tFUN_0273f744\t1 addresses
+0x273ff90\tFUN_0273ff90\t1 addresses
+0x2740084\tFUN_02740084\t1 addresses
+0x273f8bc\tFUN_0273f8bc\t1 addresses
+0x273f0fc\tFUN_0273f0fc\t1 addresses
+0x273f8c4\tFUN_0273f8c4\t1 addresses
+0x273f08c\tFUN_0273f08c\t1 addresses
+0x273f140\tFUN_0273f140\t1 addresses
+0x273f4d8\tFUN_0273f4d8\t1 addresses
+0x2897284\tFUN_02897284\t1 addresses
+\nSUMMARY seeds=69 nodes_with_callees=0 call_edges=0 indirect_or_unresolved=0 external_callers=0
