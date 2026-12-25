@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-vtable-ctor-xrefs-v2
+  group: ghidra-vtable-ctor-xrefs-v3
   cancel-in-progress: false
 
 jobs:
@@ -58,7 +58,6 @@ jobs:
             private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
             private String hx(long v){return "0x"+Long.toHexString(v);}
             private Function containing(Address a){Function f=getFunctionAt(a);return f!=null?f:getFunctionContaining(a);}
-            private long word(byte[] b,int p){return (b[p]&255L)|((b[p+1]&255L)<<8)|((b[p+2]&255L)<<16)|((b[p+3]&255L)<<24);}
             private long adrpPage(long pc,long ins){
               long immlo=(ins>>>29)&3L,immhi=(ins>>>5)&0x7ffffL,imm=(immhi<<2)|immlo;
               if((imm&(1L<<20))!=0)imm|=~((1L<<21)-1);
@@ -322,7 +321,7 @@ jobs:
         with:
           name: vtable-constructor-xrefs
           path: |
-            analysis-output/vtable-ctor-xrefs-${GITHUB_RUN_ID}.txt
-            analysis-output/vtable-ctor-xrefs-${GITHUB_RUN_ID}.log
-            analysis-output/vtable-ctor-xrefs-script-${GITHUB_RUN_ID}.log
+            analysis-output/vtable-ctor-xrefs-${{ github.run_id }}.txt
+            analysis-output/vtable-ctor-xrefs-${{ github.run_id }}.log
+            analysis-output/vtable-ctor-xrefs-script-${{ github.run_id }}.log
           retention-days: 14
