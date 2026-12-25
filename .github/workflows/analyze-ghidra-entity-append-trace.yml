@@ -1,4 +1,5 @@
 name: Ghidra Polyline Entity Append Boundary Trace
+# Re-run after adding BTR adapter and full OdDbDatabase vtable targets
 
 on:
   workflow_dispatch:
