@@ -190,6 +190,8 @@ jobs:
               targets.put("0x2748368","McEdPlineCmd lifecycle candidate");
               targets.put("0x2749520","PlineJig virtual-dispatch caller");
               targets.put("0x274ea00","PlineJig virtual-dispatch/finish candidate");
+              targets.put("0x24875a4","PlineJig geometry snapshot reconstruction helper");
+              targets.put("0x245ab34","PlineJig segment-record array growth helper");
 
 
 
@@ -389,7 +391,7 @@ jobs:
                           int w3=currentProgram.getMemory().getInt(at.add(m*4));
                           if((w3 & 0xfffffc1f)==0xd63f0000 && ((w3>>>5)&31)==callReg) {
                             Address callAt=at.add(m*4);
-                            if(callAt.getOffset()<0x2600000L || callAt.getOffset()>0x2900000L) continue;
+                            if(callAt.getOffset()<0x2400000L || callAt.getOffset()>0x2900000L) continue;
                             if(!seenSlotCalls.add(callAt.getOffset())) continue;
                             slotCallCount++;
                             Function owner=fn(callAt);
