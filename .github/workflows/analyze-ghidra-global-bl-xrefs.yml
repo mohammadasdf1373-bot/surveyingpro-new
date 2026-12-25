@@ -74,7 +74,9 @@ jobs:
                 0x1f38150L,0x1f387bcL,0x1f386e0L,0x1f36800L,
                 0x2740ca8L,0x278b258L,0x2795b50L,0x27c8470L,
                 0x2740570L,0x2743178L,0x2742140L,0x2744518L,0x2745494L,
-                0x28951c0L,0x288b4fcL,0x29a3d1cL,0x277bb78L,0x277bbd0L};
+                0x28951c0L,0x288b4fcL,0x29a3d1cL,0x277bb78L,0x277bbd0L,
+                // Pline/BlockTableRecord insertion candidate and its helper chain
+                0x2762ab4L,0x188fa2cL,0x27621a0L,0x275f8ecL,0x275faccL};
               for(long v:extra)targets.add(v);
               var blocks=currentProgram.getMemory().getBlocks();
               long bytesScanned=0, blCount=0;
@@ -122,16 +124,16 @@ jobs:
           "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project GlobalDbBlXrefs \
             -import extracted/libgstarcadmc.so -noanalysis \
             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
-            -postScript GlobalDbBlXrefs.java "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" "$GITHUB_WORKSPACE/analysis-output/global-db-bl-xrefs.txt" \
+            -postScript GlobalDbBlXrefs.java "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" "$GITHUB_WORKSPACE/analysis-output/global-db-bl-xrefs-${{ github.run_id }}.txt" \
             -deleteProject \
-            -log "$GITHUB_WORKSPACE/analysis-output/global-db-bl-xrefs.log" \
-            -scriptlog "$GITHUB_WORKSPACE/analysis-output/global-db-bl-xrefs-script.log"
-          test -s analysis-output/global-db-bl-xrefs.txt
+            -log "$GITHUB_WORKSPACE/analysis-output/global-db-bl-xrefs-${{ github.run_id }}.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/global-db-bl-xrefs-script-${{ github.run_id }}.log"
+          test -s analysis-output/global-db-bl-xrefs-${{ github.run_id }}.txt
       - name: Publish direct-call scan
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/global-db-bl-xrefs.txt analysis-output/global-db-bl-xrefs.log analysis-output/global-db-bl-xrefs-script.log
+          git add analysis-output/global-db-bl-xrefs-${{ github.run_id }}.txt analysis-output/global-db-bl-xrefs-${{ github.run_id }}.log analysis-output/global-db-bl-xrefs-script-${{ github.run_id }}.log
           git commit -m "Scan global direct callers of database and polyline methods" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
@@ -144,7 +146,7 @@ jobs:
         with:
           name: global-db-bl-xrefs
           path: |
-            analysis-output/global-db-bl-xrefs.txt
-            analysis-output/global-db-bl-xrefs.log
-            analysis-output/global-db-bl-xrefs-script.log
+            analysis-output/global-db-bl-xrefs-${{ github.run_id }}.txt
+            analysis-output/global-db-bl-xrefs-${{ github.run_id }}.log
+            analysis-output/global-db-bl-xrefs-script-${{ github.run_id }}.log
           retention-days: 14
