@@ -1,0 +1,153 @@
+name: Ghidra Polyline and BlockRecord Vtable Callsite Scan
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-vtable-callsite-scan.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-vtable-callsite-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create virtual-callsite scanner
+        run: |
+          cat > ghidra_scripts/VtableCallsiteScan.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.pcode.*;
+          import ghidra.program.model.scalar.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class VtableCallsiteScan extends GhidraScript {
+            private String hx(long v){return "0x"+Long.toHexString(v);}
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function find(Address a){Function f=getFunctionAt(a);return f==null?getFunctionContaining(a):f;}
+            private Function ensure(Address a,PrintWriter out)throws Exception{
+              Function f=find(a);
+              if(f==null){
+                boolean ok=false;
+                try{ok=disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+hx(a)+" "+e);}
+                out.println("[DISASM] "+hx(a)+" ok="+ok+" instruction="+currentProgram.getListing().getInstructionAt(a));
+                f=find(a);
+                if(f==null)try{f=createFunction(a,"FUN_"+a.toString());}catch(Exception e){out.println("[CREATE-ERR] "+hx(a)+" "+e);}
+                if(f==null)out.println("[NO-FUNCTION-AFTER-CREATE] "+hx(a));
+              }
+              return f;
+            }
+            private void trace(Varnode v,int depth,Set<String> seen,StringBuilder b){
+              if(v==null||depth>8)return;
+              String k=v.toString();
+              if(!seen.add(k))return;
+              PcodeOp def=v.getDef();
+              if(def==null)return;
+              b.append(" {").append(def.getMnemonic()).append("@").append(hx(def.getSeqnum().getTarget())).append(":");
+              for(int i=0;i<def.getNumInputs();i++){
+                Varnode in=def.getInput(i);
+                if(in.isConstant())b.append(" const=").append(hx(in.getOffset()));
+                else trace(in,depth+1,seen,b);
+              }
+              b.append("}");
+            }
+            public void run()throws Exception{
+              long[] seeds={
+                0x274096cL,0x27409f0L,0x2740b20L,0x2740ca8L,0x2740f88L,0x27418a4L,0x27419b8L,0x2741f20L,
+                0x2743178L,0x2742140L,0x2743594L,0x2744518L,0x2745494L,0x2744de0L,0x2745738L,
+                0x273fc1cL,0x273e494L,0x273e104L,0x273d490L,0x273875cL,0x2733875cL,
+                0x20366b4L,0x2037f7cL,0x2038240L,0x20384fcL,0x1f38150L
+              };
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("ARM64 indirect-call dataflow scan");
+                out.println("Target virtual methods: OdDbPolyline wrapper slot +0x128 -> 0x1f38150; BlockTableRecordImpl secondary vtable slot +0x48 -> 0x2037f7c.");
+                Set<String> seen=new LinkedHashSet<>();
+                for(long value:seeds){
+                  monitor.checkCancelled();
+                  Address a=toAddr(value);Function f=ensure(a,out);
+                  out.println("\n===== SEED "+hx(a)+" function="+(f==null?"NONE":f.getName()+"@"+hx(f.getEntryPoint()))+" =====");
+                  if(f==null||!seen.add(f.getEntryPoint().toString()))continue;
+                  DecompileResults dr=dc.decompileFunction(f,60,monitor);
+                  if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));continue;}
+                  out.println("[C]\n"+dr.getDecompiledFunction().getC());
+                  Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+                  while(it.hasNext()){
+                    PcodeOp op=it.next();
+                    if(op.getOpcode()==PcodeOp.CALLIND){
+                      StringBuilder b=new StringBuilder();trace(op.getInput(0),0,new HashSet<>(),b);
+                      out.println("[INDIRECT-CALL @"+hx(op.getSeqnum().getTarget())+"] "+op+" DATAFLOW="+b);
+                    }
+                  }
+                  InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+                  while(ii.hasNext()){
+                    Instruction ins=ii.next();
+                    for(int n=0;n<ins.getNumOperands();n++){
+                      for(Object o:ins.getOpObjects(n)){
+                        if(o instanceof Scalar){
+                          long v=((Scalar)o).getUnsignedValue();
+                          if(v==0x48||v==0x128||v==0x118||v==0x1a8||v==0x108||v==0x110)
+                            out.println("[OFFSET-INSN] "+hx(ins.getAddress())+" "+ins+" operand="+n+" offset="+hx(v));
+                        }
+                      }
+                    }
+                  }
+                }
+                out.println("\nUNIQUE_FUNCTIONS_SCANNED="+seen.size());
+                out.println("[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run vtable callsite scan
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project VtableCallsiteScan             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript VtableCallsiteScan.java "$GITHUB_WORKSPACE/analysis-output/vtable-callsite-scan.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/vtable-callsite-scan.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/vtable-callsite-scan-script.log"
+          test -s analysis-output/vtable-callsite-scan.txt
+      - name: Publish vtable callsite scan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/vtable-callsite-scan.txt analysis-output/vtable-callsite-scan.log analysis-output/vtable-callsite-scan-script.log
+          git commit -m "Publish polyline block record vtable callsite scan" || echo "No report changes"
+          git pull --rebase origin main
+          git push
+      - name: Upload scan artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: polyline-blockrecord-vtable-callsite-scan
+          path: |
+            analysis-output/vtable-callsite-scan.txt
+            analysis-output/vtable-callsite-scan.log
+            analysis-output/vtable-callsite-scan-script.log
+          retention-days: 14
