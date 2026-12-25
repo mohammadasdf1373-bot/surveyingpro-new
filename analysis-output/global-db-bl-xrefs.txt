@@ -1,0 +1,11 @@
+Global AArch64 BL-immediate scan across executable memory blocks.
+Purpose: identify direct callers of OdDbPolyline/OdDbBlockTableRecord/OdDbDatabase vtable targets without relying on incomplete no-analysis xrefs.
+database_vtable_targets=552
+executable_bytes_scanned=52965476
+bl_instructions_scanned=776214
+matching_direct_call_sites=4
+[BL_XREF] target=0x1f3aa30 callsite=0x1f3c82c caller=<function-not-defined> block=.text
+[BL_XREF] target=0x2795b50 callsite=0x2796030 caller=<function-not-defined> block=.text
+[BL_XREF] target=0x2795b50 callsite=0x2796178 caller=<function-not-defined> block=.text
+[BL_XREF] target=0x27c8470 callsite=0x2795ec8 caller=<function-not-defined> block=.text
+[END]
