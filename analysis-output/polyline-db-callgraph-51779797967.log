@@ -1,0 +1,205 @@
+2026-12-25 11:44:52 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-25 11:44:52 INFO  (LoggingInitialization) Using log file: /home/runner/work/surveyingpro-new/surveyingpro-new/analysis-output/polyline-db-callgraph-51779797967.log  
+2026-12-25 11:44:52 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-25 11:44:52 INFO  (Preferences) Loading user preferences: /home/runner/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-25 11:44:52 INFO  (ClassSearcher) Searching for classes...  
+2026-12-25 11:44:53 INFO  (ClassSearcher) Class search complete (772 ms)  
+2026-12-25 11:44:53 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-25 11:44:53 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-25 11:44:53 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-25 11:44:53 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 112 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-25 11:44:53 INFO  (DefaultTrustManagerFactory) Loaded 112 trusted CA certificates from the OS trust store.  
+2026-12-25 11:44:53 INFO  (DefaultTrustManagerFactory) Loaded 112 trusted CA certificates from the Java default trust store.  
+2026-12-25 11:44:53 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/runner-ghidra/fscache2  
+2026-12-25 11:44:53 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-25 11:44:53 INFO  (AnalyzeHeadless) Headless startup complete (2183 ms)  
+2026-12-25 11:44:53 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-25 11:44:54 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/runner/work/surveyingpro-new/surveyingpro-new/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts  
+2026-12-25 11:44:54 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-25 11:44:54 INFO  (HeadlessAnalyzer) Creating temporary project: /tmp/ghidra-project/PolylineDbCallGraph  
+2026-12-25 11:44:54 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-12-25 11:44:54 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-12-25 11:44:54 INFO  (DefaultProject) Creating project: /tmp/ghidra-project/PolylineDbCallGraph  
+2026-12-25 11:44:54 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-12-25 11:44:54 INFO  (HeadlessAnalyzer)      project: /tmp/ghidra-project/PolylineDbCallGraph  
+2026-12-25 11:44:54 INFO  (HeadlessAnalyzer) IMPORTING: file:///home/runner/work/surveyingpro-new/surveyingpro-new/extracted/libgstarcadmc.so  
+2026-12-25 11:44:55 DEBUG (SleighLanguage) Took 435ms (176ms inside lock) to initialize language /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/AARCH64/data/languages/AARCH64.slaspec -> /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/AARCH64/data/languages/AARCH64.sla  
+2026-12-25 11:44:55 INFO  (ProgramLoader) Using Loader: Executable and Linking Format (ELF)  
+2026-12-25 11:44:55 INFO  (ProgramLoader) Using Language/Compiler: AARCH64:LE:64:v8A:default  
+2026-12-25 11:44:55 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64]  
+2026-12-25 11:44:55 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-12-25 11:44:55 DEBUG (ElfHeader) Elf relocation table section .rela.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-12-25 11:44:56 DEBUG (ElfHeader) Elf relocation table section .rela.plt linked to symbol table section .dynsym affecting .plt  
+2026-12-25 11:44:56 DEBUG (ElfProgramBuilder) Discarding 8-byte alignment/filler segment_1.3 at 03395118  
+2026-12-25 11:44:56 DEBUG (ElfProgramBuilder) Discarding 8-byte alignment/filler segment_1.7 at 03633ff8  
+2026-12-25 11:44:56 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.3 at 001001ec  
+2026-12-25 11:44:56 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.5 at 00102ba4  
+2026-12-25 11:44:56 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.14 at 02aa8e5c  
+2026-12-25 11:44:56 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.17 at 02d11334  
+2026-12-25 11:44:59 INFO  (ProgramLoader) Additional info:
+Loading file:///home/runner/work/surveyingpro-new/surveyingpro-new/extracted/libgstarcadmc.so?MD5=d3ec0539dbc3f67f823baf6fe21010ac...
+Setting block .init_array to read-only
+Setting block .fini_array to read-only
+Setting block .data.rel.ro to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of 'libgstarcadmc.so' to imported libraries...
+  [libGLESv1_CM.so] -> not found in project
+  [libEGL.so] -> not found in project
+  [liblog.so] -> not found in project
+  [libandroid.so] -> not found in project
+  [libz.so] -> not found in project
+  [libdl.so] -> not found in project
+  [libm.so] -> not found in project
+  [libstdc++.so] -> not found in project
+  [libc.so] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/libgstarcadmc.so] - 374 unresolved symbols, no external libraries configured - skipping
+  
+2026-12-25 11:44:59 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-25 11:44:59 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///home/runner/work/surveyingpro-new/surveyingpro-new/extracted/libgstarcadmc.so  
+2026-12-25 11:45:00 INFO  (ExternalDebugFileSectionProvider) DWARF external debug information found: [BuildIdDebugInfo [buildId=[110, 104, -64, -109, 101, 14, -27, 36, 69, -66, -50, -91, 66, 34, -68, 3, 67, 101, 68, -111], objectType=DEBUGINFO, ]]  
+2026-12-25 11:45:00 DEBUG (LocalDirDebugInfoDProvider) Finished cache cleanup of debug files in /var/tmp/runner-ghidra/debuginfo-cache, deleted 0 files, 0 total bytes  
+2026-12-25 11:45:00 INFO  (DWARFAnalyzer) Unable to find DWARF information, skipping DWARF analysis  
+2026-12-25 11:47:35 ERROR (GifDataType) Invalid GIF data at 02aec1e0  
+2026-12-25 11:47:35 ERROR (PngDataType) Invalid PNG data at 02b95780  
+2026-12-25 11:50:25 WARN  (DecompileCallback) Decompiling 02a79dc4, pcode error at 02a92cdc: Unable to resolve constructor at 02a92cdc  
+2026-12-25 11:50:25 WARN  (DecompileCallback) Decompiling 02a79dc4, pcode error at 02a92cc0: Unable to resolve constructor at 02a92cc0  
+2026-12-25 11:50:25 WARN  (DecompileCallback) Decompiling 02a79dc4, pcode error at 02aacef0: Unable to resolve constructor at 02aacef0  
+2026-12-25 11:50:25 WARN  (DecompileCallback) Decompiling 02a79dc4, pcode error at 02ab1df8: Unable to resolve constructor at 02ab1df8  
+2026-12-25 11:50:25 WARN  (DecompileCallback) Decompiling 02a79dc4, pcode error at 02ab0ee0: Unable to resolve constructor at 02ab0ee0  
+2026-12-25 11:52:40 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:52:40 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:52:57 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @01875c50 for: d25-01875c50  
+2026-12-25 11:53:01 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:01 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:01 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:02 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:02 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:02 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:02 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018742d4 for: d21-018742d4  
+2026-12-25 11:53:03 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:03 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: x18-018758ec  
+2026-12-25 11:53:03 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:04 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:04 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:04 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: x18-018758ec  
+2026-12-25 11:53:04 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:04 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:04 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:05 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: x18-018758ec  
+2026-12-25 11:53:05 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:05 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: x18-018758ec  
+2026-12-25 11:53:05 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: x18-018758ec  
+2026-12-25 11:53:05 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:06 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:06 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:06 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:07 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:07 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: x18-018758ec  
+2026-12-25 11:53:07 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:07 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:07 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:08 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: x18-018758ec  
+2026-12-25 11:53:08 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:08 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @00b569a8 for: d22-00b569a8  
+2026-12-25 11:53:09 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:09 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:09 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:09 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: x18-018758ec  
+2026-12-25 11:53:09 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018742fc for: d19-018742fc  
+2026-12-25 11:53:09 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:10 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018742fc for: d19-018742fc  
+2026-12-25 11:53:10 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: x18-018758ec  
+2026-12-25 11:53:10 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:11 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:11 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:11 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:13 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @018758ec for: d19-018758ec  
+2026-12-25 11:53:23 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @01c7627c for: d23-01c7627c  
+2026-12-25 11:53:23 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @01bd67dc for: d31-01bd67dc  
+2026-12-25 11:53:43 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @0212c8a0 for: x17-0212c8a0  
+2026-12-25 11:54:33 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @01ca2e2c for: d27-01ca2e2c  
+2026-12-25 11:54:55 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @02678370 for: x8-02678370  
+2026-12-25 11:56:56 DEBUG (FidAnalyzer) No FID Libraries apply for language AARCH64:LE:64:v8A  
+2026-12-25 11:56:56 INFO  (PackedDatabaseCache) Packed database cache: /var/tmp/runner-ghidra/packed-db-cache  
+2026-12-25 11:56:56 DEBUG (PackedDatabaseCache) Caching packed database: /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib_64.gdt  
+2026-12-25 11:56:56 DEBUG (PackedDatabase) Unpacking database /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib_64.gdt -> /var/tmp/runner-ghidra/packed-db-cache/pdbD9725314/db.1.gbf  
+2026-12-25 11:56:56 DEBUG (PackedDatabaseCache) Cache update completed: /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib_64.gdt  
+2026-12-25 11:56:56 DEBUG (SleighLanguage) Took 279ms (104ms inside lock) to initialize language /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-12-25 11:56:57 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib_64  
+2026-12-25 11:59:00 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @01c76268 for: d24-01c76268  
+2026-12-25 11:59:00 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @01bd67dc for: d31-01bd67dc  
+2026-12-25 11:59:32 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @01875c50 for: d25-01875c50  
+2026-12-25 11:59:39 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @0212c874 for: x18-0212c874  
+2026-12-25 11:59:49 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @00b569a8 for: d21-00b569a8  
+2026-12-25 12:00:43 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    AARCH64 ELF PLT Thunks                     0.166 secs
+    ASCII Strings                              2.272 secs
+    Apply Data Archives                        1.295 secs
+    Basic Constant Reference Analyzer        156.990 secs
+    Call Convention ID                         2.606 secs
+    Call-Fixup Installer                      93.716 secs
+    Create Address Tables                     32.823 secs
+    Create Address Tables - One Time          31.475 secs
+    Create Function                           12.691 secs
+    DWARF                                      0.009 secs
+    Data Reference                            47.645 secs
+    Decompiler Switch Analysis               157.892 secs
+    Demangler GNU                              6.899 secs
+    Disassemble                               31.067 secs
+    Disassemble Entry Points                   1.360 secs
+    Embedded Media                             0.194 secs
+    External Entry References                  0.012 secs
+    Function ID                                0.027 secs
+    Function Start Search                      2.766 secs
+    Function Start Search After Code           4.882 secs
+    Function Start Search After Data           4.903 secs
+    Function Start Search delayed - One Time   3.048 secs
+    GCC Exception Handlers                   122.393 secs
+    Non-Returning Functions - Discovered      22.470 secs
+    Non-Returning Functions - Known            0.010 secs
+    Reference                                 49.437 secs
+    Shared Return Calls                       21.514 secs
+    Source Language Support                    0.031 secs
+    Stack                                     78.622 secs
+    Subroutine References                      8.684 secs
+    Subroutine References - One Time           0.107 secs
+    Variadic Function Signature Override      44.974 secs
+-----------------------------------------------------
+     Total Time   942 secs
+-----------------------------------------------------
+  
+2026-12-25 12:00:43 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///home/runner/work/surveyingpro-new/surveyingpro-new/extracted/libgstarcadmc.so  
+2026-12-25 12:00:43 INFO  (HeadlessAnalyzer) REPORT: Execute script: PolylineDbCallGraph.java '/home/runner/work/surveyingpro-new/surveyingpro-new/analysis-output/polyline-db-callgraph-51779797967.txt'   
+2026-12-25 12:00:44 INFO  (HeadlessAnalyzer) SCRIPT: /home/runner/work/surveyingpro-new/surveyingpro-new/ghidra_scripts/PolylineDbCallGraph.java  
+2026-12-25 12:00:53 INFO  (HeadlessAnalyzer) ANALYZING changes made by post scripts: file:///home/runner/work/surveyingpro-new/surveyingpro-new/extracted/libgstarcadmc.so  
+2026-12-25 12:00:53 INFO  (HeadlessAnalyzer) REPORT: Post-analysis succeeded for file: file:///home/runner/work/surveyingpro-new/surveyingpro-new/extracted/libgstarcadmc.so  
+2026-12-25 12:01:02 INFO  (LocalFileSystem) /libgstarcadmc.so: file created (runner)  
+2026-12-25 12:01:02 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /libgstarcadmc.so (PolylineDbCallGraph:/libgstarcadmc.so)  
+2026-12-25 12:01:02 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
