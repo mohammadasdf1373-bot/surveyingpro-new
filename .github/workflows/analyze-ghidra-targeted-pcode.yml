@@ -289,13 +289,13 @@ jobs:
             -deleteProject \
             -log "$GITHUB_WORKSPACE/analysis-output/targeted-pcode-analysis-${GITHUB_RUN_ID}.log" \
             -scriptlog "$GITHUB_WORKSPACE/analysis-output/targeted-pcode-script-${GITHUB_RUN_ID}.log"
-          test -s analysis-output/polyline-line-targeted-pcode.txt
-          grep -E "SUMMARY seeds=" analysis-output/polyline-line-targeted-pcode.txt
+          test -s analysis-output/polyline-finish-transfer-ready-pcode-${GITHUB_RUN_ID}.txt
+          grep -E "SUMMARY seeds=" analysis-output/polyline-finish-transfer-ready-pcode-${GITHUB_RUN_ID}.txt
       - name: Publish targeted reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/polyline-line-targeted-pcode.txt analysis-output/targeted-pcode-analysis.log analysis-output/targeted-pcode-script.log
+          git add "analysis-output/polyline-finish-transfer-ready-pcode-${GITHUB_RUN_ID}.txt" "analysis-output/targeted-pcode-analysis-${GITHUB_RUN_ID}.log" "analysis-output/targeted-pcode-script-${GITHUB_RUN_ID}.log"
           git commit -m "Expand Polyline Finish to BTR and Database P-code analysis" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
@@ -311,8 +311,8 @@ jobs:
         with:
           name: polyline-finish-transfer-ready-pcode-${{ github.run_id }}
           path: |
-            analysis-output/polyline-line-targeted-pcode.txt
-            analysis-output/targeted-pcode-analysis.log
-            analysis-output/targeted-pcode-script.log
+            analysis-output/polyline-finish-transfer-ready-pcode-${{ github.run_id }}.txt
+            analysis-output/targeted-pcode-analysis-${{ github.run_id }}.log
+            analysis-output/targeted-pcode-script-${{ github.run_id }}.log
           if-no-files-found: error
           retention-days: 14
