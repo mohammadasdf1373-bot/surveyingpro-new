@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-entity-append-trace-v3
+  group: ghidra-entity-append-trace-v4
   cancel-in-progress: false
 
 jobs:
@@ -150,6 +150,8 @@ jobs:
                 0x19498ccL,0x213c300L,0x213b56cL,0x27df6acL,0x27df4acL,0x27df4b4L,
                 0x27df9c8L,0x27df5acL,0x27df6f0L,0x27dfe18L,0x1e0a92cL,0x1e11e34L,
                 0x1e17790L,0x1e12a34L,0x1845ca4L,0x18452fcL,
+                // Geometry-to-entity helper chain called from PlineJig vertex transfer
+                0x274f448L,0x274b098L,0x274a78cL,0x274ab20L,0x248a8a4L,0x2744de0L,0x1f386e0L,
                 0x24628b8L,0x207ca84L,0x207c924L,0x171d260L,
                 0x207b4ccL,0x207b4d4L,
                 // OdDbDatabase secondary-vtable candidate methods (RTTI table 0x34e20c0)
