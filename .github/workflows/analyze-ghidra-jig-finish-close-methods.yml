@@ -1,0 +1,129 @@
+name: Ghidra Jig Finish Close Cancel Method Trace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-jig-finish-close-methods.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-jig-finish-close-methods
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create finish close cancel entrypoint split
+        run: |
+          cat > ghidra_scripts/JigFinishCloseCancel.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+          public class JigFinishCloseCancel extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function find(Address a){Function f=getFunctionAt(a);return f==null?getFunctionContaining(a):f;}
+            private Function ensure(Address a,PrintWriter out)throws Exception{
+              Function f=find(a);
+              if(f!=null&&!f.getEntryPoint().equals(a)){
+                out.println("[SPLIT] target="+hx(a)+" removing-containing-entry="+hx(f.getEntryPoint())+" name="+f.getName());
+                currentProgram.getFunctionManager().removeFunction(f.getEntryPoint());
+              }
+              f=getFunctionAt(a);
+              if(f==null){try{disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+e);}f=getFunctionAt(a);}
+              if(f==null){try{f=createFunction(a,null);}catch(Exception e){out.println("[CREATE-ERR] "+e);}f=find(a);}
+              return f;
+            }
+            private void dump(long value,String group,DecompInterface dc,PrintWriter out)throws Exception{
+              Address a=toAddr(value);out.println("\n===== "+group+" TARGET "+hx(a)+" =====");
+              Function f=ensure(a,out);if(f==null){out.println("[NO-FUNCTION] "+getInstructionAt(a));return;}
+              out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" bytes="+f.getBody().getNumAddresses());
+              ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());int k=0;
+              while(refs.hasNext()&&k++<100){Reference r=refs.next();Function p=find(r.getFromAddress());out.println("[XREF] "+hx(r.getFromAddress())+" caller="+(p==null?"NONE":p.getName()+"@"+hx(p.getEntryPoint())));}
+              DecompileResults dr=dc.decompileFunction(f,75,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to));}
+              Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+              while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
+            }
+            public void run()throws Exception{
+              long[] pline={0x2744dc8L,0x2744864L,0x2743f5cL,0x2743ee8L};
+              long[] line={0x26f0c5cL,0x2893250L,0x26df488L};
+              long[] command={0x2893224L,0x274477cL,0x2744518L,0x2745494L,0x2744d58L,0x2744c28L};
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("Split and compare the adjacent +0x2b8/+0x2c8 virtual methods for PlineJig, LineJig, and McEdPlineCmd. It is a candidate lifecycle pair only; semantic labels Finish/Close/Cancel must come from the bodies and callers.");
+                out.println("RTTI-derived targets: PlineJig +0x2b8=0x2744dc8, +0x2c8=0x2744864; second PlineJig vtable +0x2b8=0x2743f5c, +0x2c8=0x2743ee8; LineJig +0x2b8=0x26f0c5c; shared LineJig secondary +0x2b8=0x2893250,+0x2c8=0x26df488; McEdPlineCmd +0x2b8=0x2893224,+0x2c8=0x274477c.");
+                for(long v:pline){monitor.checkCancelled();dump(v,"PLINEJIG",dc,out);}
+                for(long v:line){monitor.checkCancelled();dump(v,"LINEJIG",dc,out);}
+                for(long v:command){monitor.checkCancelled();dump(v,"MCEDPLINECMD",dc,out);}
+                out.println("[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run finish close cancel method trace
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project JigFinishCloseCancel \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript JigFinishCloseCancel.java "$GITHUB_WORKSPACE/analysis-output/jig-finish-close-cancel-trace.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/jig-finish-close-cancel.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/jig-finish-close-cancel-script.log"
+          test -s analysis-output/jig-finish-close-cancel-trace.txt
+      - name: Publish lifecycle trace
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/jig-finish-close-cancel-trace.txt analysis-output/jig-finish-close-cancel.log analysis-output/jig-finish-close-cancel-script.log
+          git commit -m "Trace PlineJig and LineJig lifecycle vtable methods" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort || true; sleep $((attempt*3)); continue; fi
+            if git push; then exit 0; fi
+            sleep $((attempt*3))
+          done
+          exit 1
+      - name: Upload lifecycle trace
+        uses: actions/upload-artifact@v4
+        with:
+          name: jig-finish-close-cancel-trace
+          path: |
+            analysis-output/jig-finish-close-cancel-trace.txt
+            analysis-output/jig-finish-close-cancel.log
+            analysis-output/jig-finish-close-cancel-script.log
+          retention-days: 14
