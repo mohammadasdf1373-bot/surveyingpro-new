@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-entity-append-trace
+  group: ghidra-entity-append-trace-v2
   cancel-in-progress: false
 
 jobs:
@@ -143,6 +143,12 @@ jobs:
                 0x1a93cf0L,0x24628e4L,0x1a92290L,0x177813cL,
                 0x207b468L,0x2462964L,0x207b488L,0x207b4bcL,
                 0x1c928fcL,0x1c9344cL,0x1c8a1a0L,0x1c8a1b0L,
+                // Explicit PlineJig vertex-to-entity and BlockRecord insertion candidates
+                0x2741f20L,0x2742550L,0x274127cL,0x2742ee0L,0x2740f88L,0x273ff90L,0x2740374L,
+                0x2750504L,0x2762ab4L,0x289727cL,0x28951c0L,0x288b4fcL,0x29a3d1cL,
+                0x19498ccL,0x213c300L,0x213b56cL,0x27df6acL,0x27df4acL,0x27df4b4L,
+                0x27df9c8L,0x27df5acL,0x27df6f0L,0x27dfe18L,0x1e0a92cL,0x1e11e34L,
+                0x1e17790L,0x1e12a34L,0x1845ca4L,0x18452fcL,
                 0x24628b8L,0x207ca84L,0x207c924L,0x171d260L,
                 0x207b4ccL,0x207b4d4L,
                 // OdDbDatabase secondary-vtable candidate methods (RTTI table 0x34e20c0)
