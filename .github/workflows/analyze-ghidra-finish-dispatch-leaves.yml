@@ -81,6 +81,7 @@ jobs:
             }
             public void run()throws Exception{
               long[] targets={
+                0x27460c8L,0x2762ab4L,0x188fa2cL,0x188f354L,0x1891d18L,0x1890cdcL,
                 // Direct callees reached from the PlineJig command callback family; inspect before assigning DB semantics
                 0x1809fdcL,0x1f45ef8L,0x1913e0cL,0x2734648L,0x273d490L,
                 // Block-record entity-list storage and iterator candidates
