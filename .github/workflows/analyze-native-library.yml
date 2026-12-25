@@ -18,10 +18,10 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Install extraction and ELF tools
+      - name: Install extraction and AArch64 ELF tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y p7zip-full binutils file
+          sudo apt-get install -y p7zip-full binutils binutils-aarch64-linux-gnu file
 
       - name: Extract RAR5 archive
         run: |
@@ -36,12 +36,13 @@ jobs:
           LIB="extracted/libgstarcadmc.so"
           file "$LIB" > analysis-output/file-type.txt
           readelf -h "$LIB" > analysis-output/elf-header.txt
+          readelf -SW "$LIB" > analysis-output/section-headers.txt
           readelf -Ws "$LIB" > analysis-output/symbols-all.txt
           readelf -dW "$LIB" > analysis-output/dynamic-section.txt
           readelf -rW "$LIB" > analysis-output/relocations-all.txt
           nm -D --defined-only "$LIB" > analysis-output/exported-symbols-raw.txt 2>&1 || true
-          nm -D -C --defined-only "$LIB" > analysis-output/exported-symbols-demangled.txt 2>&1 || true
-          objdump -T -C "$LIB" > analysis-output/dynamic-symbol-table.txt 2>&1 || true
+          aarch64-linux-gnu-nm -D -C --defined-only "$LIB" > analysis-output/exported-symbols-demangled.txt 2>&1 || true
+          aarch64-linux-gnu-objdump -T -C "$LIB" > analysis-output/dynamic-symbol-table.txt 2>&1 || true
           c++filt < analysis-output/exported-symbols-raw.txt > analysis-output/exported-symbols-demangled.txt
           grep -Ei 'GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig|JNI_OnLoad|JNI_OnUnload|RegisterNatives' analysis-output/exported-symbols-demangled.txt > analysis-output/target-symbols.txt || true
           grep -Ei 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig' analysis-output/relocations-all.txt > analysis-output/target-relocations.txt || true
@@ -53,43 +54,45 @@ jobs:
           grep -Ei 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|Java_|native[A-Z_]|GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig|polyline|vertex|grip|snap|cursor|touch|gesture|render|entity|geometry|area|angle' analysis-output/strings-with-offsets.txt > analysis-output/target-strings.txt || true
           grep -Ei -C 5 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig' analysis-output/strings-with-offsets.txt > analysis-output/target-strings-context.txt || true
           grep -Ei 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|Java_|native[A-Z_]' analysis-output/strings-with-offsets.txt > analysis-output/jni-candidates.txt || true
+          c++filt < analysis-output/target-strings.txt > analysis-output/target-strings-demangled.txt
 
-      - name: Disassemble available JNI and candidate native functions
+      - name: Disassemble JNI entry points with AArch64 support
         run: |
           LIB="extracted/libgstarcadmc.so"
-          for symbol in JNI_OnLoad JNI_OnUnload; do
-            objdump -d -C --disassemble="$symbol" "$LIB" > "analysis-output/disassembly-$symbol.txt" 2>&1 || true
-          done
-          objdump -d -C "$LIB" > analysis-output/disassembly-all.txt 2>&1 || true
-          grep -n -Ei -B 8 -A 35 'GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig|JNI_OnLoad|RegisterNatives' analysis-output/disassembly-all.txt > analysis-output/disassembly-target-context.txt || true
-          rm -f analysis-output/disassembly-all.txt
+          aarch64-linux-gnu-objdump -d -C --disassemble=JNI_OnLoad "$LIB" > analysis-output/disassembly-JNI_OnLoad.txt 2>&1 || true
+          aarch64-linux-gnu-objdump -d -C --disassemble=JNI_OnUnload "$LIB" > analysis-output/disassembly-JNI_OnUnload.txt 2>&1 || true
+          aarch64-linux-gnu-objdump -D -C --start-address=0x7b8b0c --stop-address=0x7b8d20 "$LIB" > analysis-output/disassembly-JNI-region.txt 2>&1 || true
+          grep -Ei -B 4 -A 8 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|FindClass|GetEnv|Call' analysis-output/disassembly-JNI-region.txt > analysis-output/jni-call-context.txt || true
           {
             echo "## Candidate symbol matches"
             cat analysis-output/target-symbols.txt
             echo
-            echo "## Candidate JNI strings"
-            cat analysis-output/jni-candidates.txt
+            echo "## Candidate class/type strings (demangled)"
+            grep -Ei 'GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig|GripEntity|PlineJig|LineJig' analysis-output/target-strings-demangled.txt || true
             echo
-            echo "## Candidate relocation matches"
-            cat analysis-output/target-relocations.txt
+            echo "## JNI entry-point disassembly"
+            cat analysis-output/disassembly-JNI_OnLoad.txt
+            echo
+            echo "## JNI call context"
+            cat analysis-output/jni-call-context.txt
           } > analysis-output/GRIP-PLINE-INVESTIGATION-INDEX.txt
 
       - name: Publish focused text reports to analysis repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/target-symbols.txt analysis-output/target-relocations.txt analysis-output/target-strings.txt analysis-output/target-strings-context.txt analysis-output/jni-candidates.txt analysis-output/disassembly-JNI_OnLoad.txt analysis-output/disassembly-JNI_OnUnload.txt analysis-output/disassembly-target-context.txt analysis-output/GRIP-PLINE-INVESTIGATION-INDEX.txt analysis-output/elf-header.txt analysis-output/dynamic-section.txt analysis-output/file-type.txt
+          git add analysis-output/target-symbols.txt analysis-output/target-relocations.txt analysis-output/target-strings.txt analysis-output/target-strings-context.txt analysis-output/target-strings-demangled.txt analysis-output/jni-candidates.txt analysis-output/disassembly-JNI_OnLoad.txt analysis-output/disassembly-JNI_OnUnload.txt analysis-output/disassembly-JNI-region.txt analysis-output/jni-call-context.txt analysis-output/GRIP-PLINE-INVESTIGATION-INDEX.txt analysis-output/elf-header.txt analysis-output/section-headers.txt analysis-output/dynamic-section.txt analysis-output/file-type.txt
           if git diff --cached --quiet; then
             echo "No report changes to publish."
           else
-            git commit -m "Publish focused Grip and polyline native analysis"
+            git commit -m "Publish AArch64 JNI and Grip/polyline analysis"
             git push
           fi
 
       - name: Upload complete analysis artifact
         uses: actions/upload-artifact@v4
         with:
-          name: gstarcadmc-grip-polyline-deep-analysis
+          name: gstarcadmc-grip-polyline-aarch64-analysis
           path: |
             extracted/libgstarcadmc.so
             analysis-output/
