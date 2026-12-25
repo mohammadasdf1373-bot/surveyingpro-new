@@ -144,7 +144,12 @@ jobs:
                 0x207b468L,0x2462964L,0x207b488L,0x207b4bcL,
                 0x1c928fcL,0x1c9344cL,0x1c8a1a0L,0x1c8a1b0L,
                 0x24628b8L,0x207ca84L,0x207c924L,0x171d260L,
-                0x207b4ccL,0x207b4d4L};
+                0x207b4ccL,0x207b4d4L,
+                // OdDbDatabase secondary-vtable candidate methods (RTTI table 0x34e20c0)
+                0x17598d8L,0x175a08cL,0x1757480L,0x1757e58L,0x175bd14L,0x175aaf0L,
+                0x1a92bd0L,0x1a92bdcL,0x1a92be8L,0x1a92c10L,0x1a92c38L,0x1a92c60L,
+                0x1a92c7cL,0x1a92c98L,0x1a92ca4L,0x1a92cb0L,0x1a92cbcL,0x1a92cc8L,
+                0x1a92cd4L,0x1a92ce0L,0x1a92cecL,0x1a92cf8L};
               // Split overlapping database vtable entrypoints so each slot is decompiled from its true address point.
               long[] splitEntries={0x177813cL,0x207b488L,0x207b4bcL,0x207b4ccL,0x207b4d4L};
               for(long v:splitEntries){
