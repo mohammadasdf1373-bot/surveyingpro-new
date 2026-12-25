@@ -104,6 +104,16 @@ jobs:
                   else if(line.contains("IcDListI14IcGePolyline2dE")) active="IcDListI14IcGePolyline2dE";
                   else if(line.contains("IcPDListI14IcGePolyline2dE")) active="IcPDListI14IcGePolyline2dE";
                   else if(line.contains("IcGePolyline2d")) active="IcGePolyline2d";
+                  else if(line.contains("OdObjectWithImplI20OdDbBlockTableRecord24OdDbBlockTableRecordImplE")) active="OdDbBlockTableRecordImpl";
+                  else if(line.contains("24OdDbBlockTableRecordImpl")) active="OdDbBlockTableRecordImpl";
+                  else if(line.contains("16OdDbDatabaseImpl")) active="OdDbDatabaseImpl";
+                  else if(line.contains("16OdDbPolylineImpl")) active="OdDbPolylineImpl";
+                  else if(line.contains("15OdDbDxfPolyline")) active="OdDbDxfPolyline";
+                  else if(line.contains("29OdGiPolylineImplForDbPolyline")) active="OdGiPolylineImplForDbPolyline";
+                  else if(line.contains("14OdDbEntityImpl")) active="OdDbEntityImpl";
+                  else if(line.contains("18OdDbDatabaseHelper")) active="OdDbDatabaseHelper";
+                  else if(line.contains("20OdDbBlockTableRecord")) active="OdDbBlockTableRecord";
+                  else if(line.contains("12OdDbDatabase")) active="OdDbDatabase";
                   else if(line.contains("OdDb3dPolylineVertex")) active="OdDb3dPolylineVertex";
                   else if(line.contains("OdDb2dVertex")) active="OdDb2dVertex";
                   else if(line.contains("OdDb2dPolyline")) active="OdDb2dPolyline";
@@ -115,7 +125,7 @@ jobs:
                   else active="";
                 }
                 Matcher m=p.matcher(line);
-                if(!active.isEmpty() && m.find()) { int seen=classSlotCounts.containsKey(active)?classSlotCounts.get(active):0; int limit=(active.startsWith("OdDbPolyline") || active.equals("OdDb2dPolyline") || active.equals("OdDb3dPolyline") || active.equals("OdDb2dVertex") || active.equals("OdDb3dPolylineVertex") || active.equals("IcGePolyline2d") || active.startsWith("IcDynArrayBase") || active.startsWith("IcList") || active.startsWith("IcDList") || active.startsWith("IcPDList"))?96:24; if(seen<limit) seeds.put(Long.parseUnsignedLong(m.group(1),16),active); classSlotCounts.put(active,seen+1); }
+                if(!active.isEmpty() && m.find()) { int seen=classSlotCounts.containsKey(active)?classSlotCounts.get(active):0; int limit=(active.startsWith("OdDb") || active.startsWith("OdGiPolyline") || active.equals("IcGePolyline2d") || active.startsWith("IcDynArrayBase") || active.startsWith("IcList") || active.startsWith("IcDList") || active.startsWith("IcPDList"))?96:24; if(seen<limit) seeds.put(Long.parseUnsignedLong(m.group(1),16),active); classSlotCounts.put(active,seen+1); }
               }
               LinkedHashMap<String,String> targets=new LinkedHashMap<>();
               targets.put("0x273ff90","LineJig vertex-array append candidate");
@@ -344,6 +354,16 @@ jobs:
                     else if(line.contains("IcDListI14IcGePolyline2dE")) polyClass="IcDListI14IcGePolyline2dE";
                     else if(line.contains("IcPDListI14IcGePolyline2dE")) polyClass="IcPDListI14IcGePolyline2dE";
                     else if(line.contains("IcGePolyline2d")) polyClass="IcGePolyline2d";
+                    else if(line.contains("OdObjectWithImplI20OdDbBlockTableRecord24OdDbBlockTableRecordImplE")) polyClass="OdDbBlockTableRecordImpl";
+                    else if(line.contains("24OdDbBlockTableRecordImpl")) polyClass="OdDbBlockTableRecordImpl";
+                    else if(line.contains("16OdDbDatabaseImpl")) polyClass="OdDbDatabaseImpl";
+                    else if(line.contains("16OdDbPolylineImpl")) polyClass="OdDbPolylineImpl";
+                    else if(line.contains("15OdDbDxfPolyline")) polyClass="OdDbDxfPolyline";
+                    else if(line.contains("29OdGiPolylineImplForDbPolyline")) polyClass="OdGiPolylineImplForDbPolyline";
+                    else if(line.contains("14OdDbEntityImpl")) polyClass="OdDbEntityImpl";
+                    else if(line.contains("18OdDbDatabaseHelper")) polyClass="OdDbDatabaseHelper";
+                    else if(line.contains("20OdDbBlockTableRecord")) polyClass="OdDbBlockTableRecord";
+                    else if(line.contains("12OdDbDatabase")) polyClass="OdDbDatabase";
                     else if(line.contains("OdDb3dPolylineVertex")) polyClass="OdDb3dPolylineVertex";
                     else if(line.contains("OdDb2dVertex")) polyClass="OdDb2dVertex";
                     else if(line.contains("OdDb2dPolyline")) polyClass="OdDb2dPolyline";
@@ -359,7 +379,7 @@ jobs:
                     long slot=Long.parseUnsignedLong(sm.group(1),16);
                     long fnaddr=Long.parseUnsignedLong(sm.group(2),16);
                     long index=(slot-activeVptr)/8;
-                    if((polyClass.startsWith("Ic") && index>=0 && index<96) || (!polyClass.startsWith("Ic") && index>=32 && index<=40)) {
+                    if(((polyClass.startsWith("Ic") || polyClass.startsWith("OdDbDatabase") || polyClass.startsWith("OdDbBlockTableRecord") || polyClass.startsWith("OdDbPolylineImpl") || polyClass.startsWith("OdDbDxfPolyline") || polyClass.startsWith("OdGiPolyline")) && index>=0 && index<96) || ((!polyClass.startsWith("Ic") && !polyClass.startsWith("OdDbDatabase") && !polyClass.startsWith("OdDbBlockTableRecord") && !polyClass.startsWith("OdDbPolylineImpl") && !polyClass.startsWith("OdDbDxfPolyline") && !polyClass.startsWith("OdGiPolyline")) && index>=32 && index<=40)) {
                       long off=index*8;
                       String label=polyClass+"#"+index+" target=0x"+Long.toHexString(fnaddr);
                       String prev=polySlots.get(off);
@@ -421,11 +441,11 @@ jobs:
                 out.println("\n===== FUNCTION DECOMPILES AND MEMORY-FIELD/P-CODE =====");
                 int count=0;
                 for(Function f:selected.values()) {
-                  monitor.checkCancelled(); if(count++>=400) { out.println("[LIMIT] selected functions capped at 115"); break; }
+                  monitor.checkCancelled(); if(count++>=600) { out.println("[LIMIT] selected functions capped at 115"); break; }
                   dumpFunction(out,f,dc,"target-or-direct-caller");
                 }
                 out.println("\n===== SUMMARY =====");
-                out.println("target_addresses="+targets.size()+" selected_functions="+selected.size()+" decompiled_attempts="+Math.min(count,400));
+                out.println("target_addresses="+targets.size()+" selected_functions="+selected.size()+" decompiled_attempts="+Math.min(count,600));
                 out.println("NOTE: CALLIND and unresolved indirect dispatch must not be treated as a proven call edge. Struct field offsets are reported only when visible in decompile/P-code.");
               } finally { dc.dispose(); }
             }
