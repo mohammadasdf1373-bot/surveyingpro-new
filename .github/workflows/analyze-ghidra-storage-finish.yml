@@ -96,7 +96,14 @@ jobs:
                 if(line.startsWith("### ")) {
                   if(line.contains("PlineJig")) active="PlineJig";
                   else if(line.contains("McEdPlineCmd")) active="McEdPlineCmd";
-                  else if(line.contains("LineJig")) active="LineJig";\n                  else if(line.contains("OdDb2dPolyline")) active="OdDb2dPolyline";\n                  else if(line.contains("OdDb3dPolyline")) active="OdDb3dPolyline";\n                  else if(line.contains("OdDbPolyline")) active="OdDbPolyline";\n                  else if(line.contains("OdDbEntity")) active="OdDbEntity";\n                  else if(line.contains("OdDbObject")) active="OdDbObject";\n                  else if(line.contains("OdDbBlockTable")) active="OdDbBlockTable";\n                  else active="";
+                  else if(line.contains("LineJig")) active="LineJig";
+                  else if(line.contains("OdDb2dPolyline")) active="OdDb2dPolyline";
+                  else if(line.contains("OdDb3dPolyline")) active="OdDb3dPolyline";
+                  else if(line.contains("OdDbPolyline")) active="OdDbPolyline";
+                  else if(line.contains("OdDbEntity")) active="OdDbEntity";
+                  else if(line.contains("OdDbObject")) active="OdDbObject";
+                  else if(line.contains("OdDbBlockTable")) active="OdDbBlockTable";
+                  else active="";
                 }
                 Matcher m=p.matcher(line);
                 if(!active.isEmpty() && m.find()) seeds.put(Long.parseUnsignedLong(m.group(1),16),active);
