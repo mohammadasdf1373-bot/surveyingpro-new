@@ -1,0 +1,83 @@
+===== NATIVE DECLARATIONS AND LIBRARY LOADS =====
+./R$style.java:114:    public static int Base_Widget_AppCompat_ActionButton_CloseMode = 2131820659;
+./R$style.java:286:    public static int Widget_AppCompat_ActionButton_CloseMode = 2131820881;
+./R$style.java:316:    public static int Widget_AppCompat_Light_ActionButton_CloseMode = 2131820911;
+./R$styleable.java:40:    public static int ActionMode_closeItemLayout = 2;
+./R$styleable.java:119:    public static int AppCompatTheme_actionModeCloseButtonStyle = 18;
+./R$styleable.java:120:    public static int AppCompatTheme_actionModeCloseContentDescription = 19;
+./R$styleable.java:121:    public static int AppCompatTheme_actionModeCloseDrawable = 20;
+./R$styleable.java:348:    public static int SearchView_closeIcon = 4;
+./R$styleable.java:448:    public static int[] ActionMode = {R.attr.background, R.attr.backgroundSplit, R.attr.closeItemLayout, R.attr.height, R.attr.subtitleTextStyle, R.attr.titleTextStyle};
+./R$styleable.java:458:    public static int[] AppCompatTheme = {android.R.attr.windowIsFloating, android.R.attr.windowAnimationStyle, R.attr.actionBarDivider, R.attr.actionBarItemBackground, R.attr.actionBarPopupTheme, R.attr.actionBarSize, R.attr.actionBarSplitStyle, R.attr.actionBarStyle, R.attr.actionBarTabBarStyle, R.attr.actionBarTabStyle, R.attr.actionBarTabTextStyle, R.attr.actionBarTheme, R.attr.actionBarWidgetTheme, R.attr.actionButtonStyle, R.attr.actionDropDownStyle, R.attr.actionMenuTextAppearance, R.attr.actionMenuTextColor, R.attr.actionModeBackground, R.attr.actionModeCloseButtonStyle, R.attr.actionModeCloseContentDescription, R.attr.actionModeCloseDrawable, R.attr.actionModeCopyDrawable, R.attr.actionModeCutDrawable, R.attr.actionModeFindDrawable, R.attr.actionModePasteDrawable, R.attr.actionModePopupWindowStyle, R.attr.actionModeSelectAllDrawable, R.attr.actionModeShareDrawable, R.attr.actionModeSplitBackground, R.attr.actionModeStyle, R.attr.actionModeTheme, R.attr.actionModeWebSearchDrawable, R.attr.actionOverflowButtonStyle, R.attr.actionOverflowMenuStyle, R.attr.activityChooserViewStyle, R.attr.alertDialogButtonGroupStyle, R.attr.alertDialogCenterButtons, R.attr.alertDialogStyle, R.attr.alertDialogTheme, R.attr.autoCompleteTextViewStyle, R.attr.borderlessButtonStyle, R.attr.buttonBarButtonStyle, R.attr.buttonBarNegativeButtonStyle, R.attr.buttonBarNeutralButtonStyle, R.attr.buttonBarPositiveButtonStyle, R.attr.buttonBarStyle, R.attr.buttonStyle, R.attr.buttonStyleSmall, R.attr.checkboxStyle, R.attr.checkedTextViewStyle, R.attr.colorAccent, R.attr.colorBackgroundFloating, R.attr.colorButtonNormal, R.attr.colorControlActivated, R.attr.colorControlHighlight, R.attr.colorControlNormal, R.attr.colorError, R.attr.colorPrimary, R.attr.colorPrimaryDark, R.attr.colorSwitchThumbNormal, R.attr.controlBackground, R.attr.dialogCornerRadius, R.attr.dialogPreferredPadding, R.attr.dialogTheme, R.attr.dividerHorizontal, R.attr.dividerVertical, R.attr.dropDownListViewStyle, R.attr.dropdownListPreferredItemHeight, R.attr.editTextBackground, R.attr.editTextColor, R.attr.editTextStyle, R.attr.homeAsUpIndicator, R.attr.imageButtonStyle, R.attr.listChoiceBackgroundIndicator, R.attr.listChoiceIndicatorMultipleAnimated, R.attr.listChoiceIndicatorSingleAnimated, R.attr.listDividerAlertDialog, R.attr.listMenuViewStyle, R.attr.listPopupWindowStyle, R.attr.listPreferredItemHeight, R.attr.listPreferredItemHeightLarge, R.attr.listPreferredItemHeightSmall, R.attr.listPreferredItemPaddingEnd, R.attr.listPreferredItemPaddingLeft, R.attr.listPreferredItemPaddingRight, R.attr.listPreferredItemPaddingStart, R.attr.panelBackground, R.attr.panelMenuListTheme, R.attr.panelMenuListWidth, R.attr.popupMenuStyle, R.attr.popupWindowStyle, R.attr.radioButtonStyle, R.attr.ratingBarStyle, R.attr.ratingBarStyleIndicator, R.attr.ratingBarStyleSmall, R.attr.searchViewStyle, R.attr.seekBarStyle, R.attr.selectableItemBackground, R.attr.selectableItemBackgroundBorderless, R.attr.spinnerDropDownItemStyle, R.attr.spinnerStyle, R.attr.switchStyle, R.attr.textAppearanceLargePopupMenu, R.attr.textAppearanceListItem, R.attr.textAppearanceListItemSecondary, R.attr.textAppearanceListItemSmall, R.attr.textAppearancePopupMenuHeader, R.attr.textAppearanceSearchResultSubtitle, R.attr.textAppearanceSearchResultTitle, R.attr.textAppearanceSmallPopupMenu, R.attr.textColorAlertDialogListItem, R.attr.textColorSearchUrl, R.attr.toolbarNavigationButtonStyle, R.attr.toolbarStyle, R.attr.tooltipForegroundColor, R.attr.tooltipFrameBackground, R.attr.viewInflaterClass, R.attr.windowActionBar, R.attr.windowActionBarOverlay, R.attr.windowActionModeOverlay, R.attr.windowFixedHeightMajor, R.attr.windowFixedHeightMinor, R.attr.windowFixedWidthMajor, R.attr.windowFixedWidthMinor, R.attr.windowMinWidthMajor, R.attr.windowMinWidthMinor, R.attr.windowNoTitle};
+./R$styleable.java:478:    public static int[] SearchView = {android.R.attr.focusable, android.R.attr.maxWidth, android.R.attr.inputType, android.R.attr.imeOptions, R.attr.closeIcon, R.attr.commitIcon, R.attr.defaultQueryHint, R.attr.goIcon, R.attr.iconifiedByDefault, R.attr.layout, R.attr.queryBackground, R.attr.queryHint, R.attr.searchHintIcon, R.attr.searchIcon, R.attr.submitBackground, R.attr.suggestionRowLayout, R.attr.voiceIcon};
+./ToolKit.java:133:                fileOutputStream.close();
+./R$animator.java:5:    public static int fragment_close_enter = 2130837504;
+./R$animator.java:6:    public static int fragment_close_exit = 2130837505;
+./R$attr.java:22:    public static int actionModeCloseButtonStyle = 2130968593;
+./R$attr.java:23:    public static int actionModeCloseContentDescription = 2130968594;
+./R$attr.java:24:    public static int actionModeCloseDrawable = 2130968595;
+./R$attr.java:78:    public static int closeIcon = 2130968661;
+./R$attr.java:79:    public static int closeItemLayout = 2130968662;
+./mbridge_download_dialog_view.xml:51:                android:contentDescription="close"
+./mbridge_download_dialog_view.xml:59:                    android:src="@drawable/close"
+./mbridge_download_dialog_view.xml:60:                    android:contentDescription="close"/>
+./mbridge_download_dialog_view.xml:219:                            app:srcCompat="@android:drawable/ic_menu_close_clear_cancel"/>
+./mbridge_download_dialog_view.xml:260:                            app:srcCompat="@android:drawable/ic_menu_close_clear_cancel"/>
+./mbridge_download_dialog_view.xml:301:                            app:srcCompat="@android:drawable/ic_menu_close_clear_cancel"/>
+./mbridge_download_dialog_view.xml:341:                            app:srcCompat="@android:drawable/ic_menu_close_clear_cancel"/>
+./R$layout.java:10:    public static int abc_action_mode_close_item_material = 2131558405;
+./o1.java:3:import java.io.Closeable;
+./o1.java:25:        if (obj instanceof Closeable) {
+./o1.java:27:                ((Closeable) obj).close();
+./o1.java:55:                        b((Closeable) it2.next());
+./u2.java:28:    @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
+./u2.java:29:    public void close() {
+./INotificationSideChannel.java:36:    void cancel(String str, int i10, String str2);
+./INotificationSideChannel.java:38:    void cancelAll(String str);
+./INotificationSideChannel.java:44:        static final int TRANSACTION_cancel = 2;
+./INotificationSideChannel.java:45:        static final int TRANSACTION_cancelAll = 3;
+./INotificationSideChannel.java:62:            public void cancel(String str, int i10, String str2) {
+./INotificationSideChannel.java:76:            public void cancelAll(String str) {
+./INotificationSideChannel.java:132:                cancel(parcel.readString(), parcel.readInt(), parcel.readString());
+./INotificationSideChannel.java:137:                cancelAll(parcel.readString());
+./INotificationSideChannel.java:156:        public void cancelAll(String str) {
+./INotificationSideChannel.java:160:        public void cancel(String str, int i10, String str2) {
+./R$id.java:53:    public static int action_mode_close_button = 2131361848;
+./R$id.java:111:    public static int search_close_btn = 2131362551;
+./R$integer.java:7:    public static int cancel_button_image_alpha = 2131427330;
+./TaskHandler.java:8:    private AtomicBoolean cancelFlag;
+./TaskHandler.java:11:        this.cancelFlag = atomicBoolean;
+./TaskHandler.java:14:    public void cancel() {
+./TaskHandler.java:15:        this.cancelFlag.set(true);
+./rv_binddatas.xml:32:    <string name="dyStrategy.getClose">close</string>
+./InstallReferrerStateListener.java:8:    void onInstallReferrerSetupFinished(int i10);
+
+===== APP JAVA/KOTLIN SOURCE FILES =====
+app/scr/main/androidmanifest.xml
+app/src/main/java/com/surveyingpro/mainactivity.kt
+
+===== REPOSITORY NATIVE LIBRARIES =====
+./libImSDK.so 5293352 bytes
+./libNativeUnrar.so 1292544 bytes
+./libapminsighta.so 97488 bytes
+./libapminsightb.so 110432 bytes
+./libapplovin-native-crash-reporter.so 867928 bytes
+./libbuffer.so 9992 bytes
+./libbuffer_pgl.so 6580 bytes
+./libc++_shared.so 1005520 bytes
+./libcrashsdk.so 647928 bytes
+./libfile_lock.so 9992 bytes
+./libfile_lock_pgl.so 4704 bytes
+./libjniPdfium.so 55144 bytes
+./libmodft2.so 554880 bytes
+./libmodpdfium.so 5216024 bytes
+./libmodpng.so 214840 bytes
+./libnms.so 276696 bytes
+./libpdfium.cr.so 3167848 bytes
+./libpdfiumandroid.so 230912 bytes
+./libpglarmor.so 61200 bytes
+./libpl_droidsonroids_gif.so 42928 bytes
+./libstub.so 617144 bytes
+./libtobEmbedPagEncrypt.so 8184 bytes
+./libtt_ugen_layout.so 360968 bytes
+./libweibosdkcore.so 26136 bytes
