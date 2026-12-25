@@ -1,0 +1,148 @@
+name: Ghidra McEdPlineCmd and LineJig Vtable Entrypoint Split
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-mcedpline-vtable-split.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-mcedpline-vtable-split
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create independent vtable entrypoint decompiler
+        run: |
+          cat > ghidra_scripts/McEdPlineVtableSplit.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class McEdPlineVtableSplit extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function find(Address a){Function f=getFunctionAt(a);return f!=null?f:getFunctionContaining(a);}
+            private Function ensureIndependent(Address a,PrintWriter out)throws Exception{
+              Function f=find(a);
+              if(f!=null&&!f.getEntryPoint().equals(a)){
+                out.println("[SPLIT_EXISTING] target="+hx(a)+" remove-overlap-entry="+hx(f.getEntryPoint())+" old-name="+f.getName());
+                currentProgram.getFunctionManager().removeFunction(f.getEntryPoint());
+              }
+              f=getFunctionAt(a);
+              if(f==null){try{disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+hx(a)+" "+e);}}
+              f=getFunctionAt(a);
+              if(f==null){try{f=createFunction(a,null);}catch(Exception e){out.println("[CREATE-ERR] "+hx(a)+" "+e);}}
+              if(f==null)f=find(a);
+              return f;
+            }
+            private void dump(long value,String group,DecompInterface dc,PrintWriter out)throws Exception{
+              Address a=toAddr(value);
+              out.println("\n===== "+group+" TARGET "+hx(a)+" =====");
+              Function f=ensureIndependent(a,out);
+              if(f==null){out.println("[NO-FUNCTION] instruction="+getInstructionAt(a));return;}
+              out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" bytes="+f.getBody().getNumAddresses());
+              ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());int n=0;
+              while(refs.hasNext()&&n++<80){Reference r=refs.next();Function parent=find(r.getFromAddress());out.println("[XREF] "+hx(r.getFromAddress())+" caller="+(parent==null?"NONE":parent.getName()+"@"+hx(parent.getEntryPoint())));}
+              DecompileResults dr=dc.decompileFunction(f,75,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to));}
+              Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+              while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
+            }
+            public void run()throws Exception{
+              long[] cmd={
+                0x2897270L,0x2893240L,0x2893248L,0x2893250L,0x289329cL,0x2893224L,0x2893234L,
+                0x27419b8L,0x2744518L,0x2745494L,0x2744d58L,0x2744c28L,0x2744058L,0x274486cL,
+                0x2742550L,0x27447a8L,0x2743ee0L,0x2743f5cL,0x2744cbcL,0x2743ee8L,0x2743fa0L,
+                0x2745900L,0x2745cbcL,0x2745514L,0x2745d0cL,0x2740af4L,0x2740e50L
+              };
+              long[] line={
+                0x273f6b0L,0x273f3fcL,0x273f29cL,0x273f504L,0x273f084L,0x273f744L,
+                0x273ff90L,0x2740084L,0x273f8bcL,0x273f0fcL,0x2742ee0L,0x274127cL,
+                0x2740b20L,0x2741f20L,0x2740964L,0x2740f88L,0x2743dccL,0x2743ed8L,
+                0x27409f0L,0x27418a4L,0x274096cL
+              };
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("Independent vtable-entrypoint split for McEdPlineCmd and LineJig. This separates shared/overlapping Ghidra function bodies before semantic classification.");
+                out.println("McEdPlineCmd RTTI vtable candidates include 0x351df90; LineJig candidate includes 0x351dca0.");
+                Set<String> done=new HashSet<>();
+                for(long v:cmd){monitor.checkCancelled();dump(v,"MCEDPLINECMD",dc,out);}
+                for(long v:line){monitor.checkCancelled();dump(v,"LINEJIG",dc,out);}
+                out.println("\n[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run split vtable entrypoint analysis
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project McEdPlineVtableSplit \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript McEdPlineVtableSplit.java "$GITHUB_WORKSPACE/analysis-output/mcedpline-vtable-split-trace.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/mcedpline-vtable-split.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/mcedpline-vtable-split-script.log"
+          test -s analysis-output/mcedpline-vtable-split-trace.txt
+      - name: Publish split vtable trace
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/mcedpline-vtable-split-trace.txt analysis-output/mcedpline-vtable-split.log analysis-output/mcedpline-vtable-split-script.log
+          git commit -m "Split McEdPlineCmd and LineJig vtable entrypoints" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              sleep $((attempt * 3))
+              continue
+            fi
+            if git push; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          echo "Could not publish split vtable trace after 5 attempts"
+          exit 1
+      - name: Upload split vtable trace
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcedpline-vtable-split-trace
+          path: |
+            analysis-output/mcedpline-vtable-split-trace.txt
+            analysis-output/mcedpline-vtable-split.log
+            analysis-output/mcedpline-vtable-split-script.log
+          retention-days: 14
