@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-btr-list-insert-callers
+  group: ghidra-btr-list-insert-callers-v2
   cancel-in-progress: false
 
 jobs:
@@ -101,6 +101,20 @@ jobs:
                 dumpFunction(toAddr(0x288b4fcL),dc,out);
                 dumpFunction(toAddr(0x1845ca4L),dc,out);
                 dumpFunction(toAddr(0x18452fcL),dc,out);
+                dumpFunction(toAddr(0x27df4acL),dc,out);
+                dumpFunction(toAddr(0x27df4b4L),dc,out);
+                dumpFunction(toAddr(0x27df9c8L),dc,out);
+                dumpFunction(toAddr(0x27df5acL),dc,out);
+                dumpFunction(toAddr(0x27df6acL),dc,out);
+                dumpFunction(toAddr(0x27df6f0L),dc,out);
+                dumpFunction(toAddr(0x27dfe18L),dc,out);
+                dumpFunction(toAddr(0x29972d4L),dc,out);
+                dumpFunction(toAddr(0x29972dcL),dc,out);
+                out.println("\\n===== FUNCTION POINTER TABLE CONTEXT 0x3619000 =====");
+                for(long off=0;off<=0x100;off+=8){
+                  try{Address at=toAddr(0x3619000L+off);long value=currentProgram.getMemory().getLong(at);out.println("[TABLE_WORD] "+hx(at)+" -> "+hx(value));}
+                  catch(Exception e){out.println("[TABLE_WORD-ERR] off="+hx(toAddr(off))+" "+e.getClass().getSimpleName());}
+                }
                 out.println("[END]");
               }finally{dc.dispose();}
             }
