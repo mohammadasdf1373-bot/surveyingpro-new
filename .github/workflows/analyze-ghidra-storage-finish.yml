@@ -96,7 +96,7 @@ jobs:
                 if(line.startsWith("### ")) {
                   if(line.contains("PlineJig")) active="PlineJig";
                   else if(line.contains("McEdPlineCmd")) active="McEdPlineCmd";
-                  else if(line.contains("LineJig")) active="LineJig"; else active="";
+                  else if(line.contains("LineJig")) active="LineJig";\n                  else if(line.contains("OdDb2dPolyline")) active="OdDb2dPolyline";\n                  else if(line.contains("OdDb3dPolyline")) active="OdDb3dPolyline";\n                  else if(line.contains("OdDbPolyline")) active="OdDbPolyline";\n                  else if(line.contains("OdDbEntity")) active="OdDbEntity";\n                  else if(line.contains("OdDbObject")) active="OdDbObject";\n                  else if(line.contains("OdDbBlockTable")) active="OdDbBlockTable";\n                  else active="";
                 }
                 Matcher m=p.matcher(line);
                 if(!active.isEmpty() && m.find()) seeds.put(Long.parseUnsignedLong(m.group(1),16),active);
@@ -131,7 +131,7 @@ jobs:
               targets.put("0x2744a80","McEdPlineCmd helper/cleanup candidate");
 
               for(Map.Entry<Long,String> e:seeds.entrySet())
-                if(e.getValue().equals("PlineJig") || e.getValue().equals("McEdPlineCmd") || e.getValue().equals("LineJig"))
+                if(e.getValue().equals("PlineJig") || e.getValue().equals("McEdPlineCmd") || e.getValue().equals("LineJig") || e.getValue().startsWith("OdDb"))
                   targets.putIfAbsent("0x"+Long.toHexString(e.getKey()),e.getValue()+" vtable target");
 
               DecompInterface dc=new DecompInterface(); dc.setOptions(new DecompileOptions());
@@ -191,11 +191,11 @@ jobs:
                 out.println("\n===== FUNCTION DECOMPILES AND MEMORY-FIELD/P-CODE =====");
                 int count=0;
                 for(Function f:selected.values()) {
-                  monitor.checkCancelled(); if(count++>=115) { out.println("[LIMIT] selected functions capped at 115"); break; }
+                  monitor.checkCancelled(); if(count++>=180) { out.println("[LIMIT] selected functions capped at 115"); break; }
                   dumpFunction(out,f,dc,"target-or-direct-caller");
                 }
                 out.println("\n===== SUMMARY =====");
-                out.println("target_addresses="+targets.size()+" selected_functions="+selected.size()+" decompiled_attempts="+Math.min(count,115));
+                out.println("target_addresses="+targets.size()+" selected_functions="+selected.size()+" decompiled_attempts="+Math.min(count,180));
                 out.println("NOTE: CALLIND and unresolved indirect dispatch must not be treated as a proven call edge. Struct field offsets are reported only when visible in decompile/P-code.");
               } finally { dc.dispose(); }
             }
