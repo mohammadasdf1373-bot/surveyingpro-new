@@ -1,0 +1,263 @@
+name: Ghidra Targeted Polyline Pcode Analysis
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-targeted-pcode.yml"
+      - "analysis-output/rtti-vtable-function-map.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-targeted-pcode
+  cancel-in-progress: true
+
+jobs:
+  targeted-pcode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Download and verify Ghidra 12.2
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          GHIDRA_DIR="$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)"
+          test -x "$GHIDRA_DIR/support/analyzeHeadless"
+          echo "GHIDRA_DIR=$GHIDRA_DIR" >> "$GITHUB_ENV"
+      - name: Create bounded Pcode extraction script
+        run: |
+          cat > ghidra_scripts/TargetedPolylinePcode.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import ghidra.program.model.lang.*;
+          import java.io.*;
+          import java.util.*;
+          import java.util.regex.*;
+
+          public class TargetedPolylinePcode extends GhidraScript {
+              private String hx(Address a) { return "0x" + a.toString().replaceFirst("^0+", "").toLowerCase(); }
+              private Function resolve(Address a) {
+                  Function f = getFunctionAt(a);
+                  if (f == null) f = getFunctionContaining(a);
+                  return f;
+              }
+              private String safe(String s) { return s == null ? "" : s.replace('\n',' ').replace('\r',' '); }
+
+              public void run() throws Exception {
+                  String mapPath = getScriptArgs()[0];
+                  String outPath = getScriptArgs()[1];
+                  String map = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(mapPath)), "UTF-8");
+                  LinkedHashMap<Long,String> seeds = new LinkedHashMap<>();
+                  String active = "";
+                  Pattern code = Pattern.compile("slot 0x[0-9a-fA-F]+ -> code 0x([0-9a-fA-F]+)");
+                  for (String line : map.split("\\r?\\n")) {
+                      if (line.startsWith("### ")) {
+                          if (line.contains("PlineJig")) active = "PlineJig";
+                          else if (line.contains("McEdPlineCmd")) active = "McEdPlineCmd";
+                          else if (line.contains("LineJig")) active = "LineJig";
+                          else active = "";
+                      }
+                      Matcher m = code.matcher(line);
+                      if (!active.isEmpty() && m.find()) seeds.put(Long.parseUnsignedLong(m.group(1),16),active);
+                  }
+
+                  DecompInterface decomp = new DecompInterface();
+                  DecompileOptions opts = new DecompileOptions();
+                  decomp.setOptions(opts);
+                  decomp.toggleCCode(true);
+                  decomp.toggleSyntaxTree(true);
+                  decomp.openProgram(currentProgram);
+
+                  LinkedHashMap<String,Function> funcs = new LinkedHashMap<>();
+                  LinkedHashMap<String,String> labels = new LinkedHashMap<>();
+                  LinkedHashSet<String> seedKeys = new LinkedHashSet<>();
+                  ArrayDeque<Address> queue = new ArrayDeque<>();
+                  HashSet<String> queued = new HashSet<>();
+                  HashMap<String,Integer> depth = new HashMap<>();
+
+                  for (Map.Entry<Long,String> e : seeds.entrySet()) {
+                      Address a = toAddr(e.getKey());
+                      String k = hx(a);
+                      labels.put(k,e.getValue());
+                      seedKeys.add(k);
+                      if (queued.add(k)) { queue.add(a); depth.put(k,0); }
+                  }
+
+                  LinkedHashSet<String> directEdges = new LinkedHashSet<>();
+                  LinkedHashSet<String> indirectOps = new LinkedHashSet<>();
+                  LinkedHashSet<String> failures = new LinkedHashSet<>();
+                  int processed = 0;
+                  final int MAX_FUNCTIONS = 180;
+                  final int MAX_DEPTH = 2;
+
+                  try (PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))) {
+                      out.println("Ghidra targeted Polyline/Line P-code analysis");
+                      out.println("Program: " + currentProgram.getName());
+                      out.println("Mode: -noanalysis plus explicit disassembly of RTTI/vtable targets");
+                      out.println("Seed addresses: " + seedKeys.size());
+
+                      while (!queue.isEmpty() && processed < MAX_FUNCTIONS) {
+                          monitor.checkCancelled();
+                          Address a = queue.removeFirst();
+                          String key = hx(a);
+                          int d = depth.containsKey(key) ? depth.get(key) : 0;
+                          Function f = resolve(a);
+
+                          if (f == null) {
+                              try { disassemble(a); } catch (Exception ex) { failures.add(key + " DISASSEMBLE " + safe(ex.toString())); }
+                              try { f = createFunction(a, null); } catch (Exception ex) { failures.add(key + " CREATE_FUNCTION " + safe(ex.toString())); }
+                          } else if (getInstructionAt(a) == null) {
+                              try { disassemble(a); } catch (Exception ex) { failures.add(key + " DISASSEMBLE " + safe(ex.toString())); }
+                          }
+                          f = resolve(a);
+                          if (f == null) {
+                              failures.add(key + " NO_FUNCTION_AFTER_DISASSEMBLY");
+                              continue;
+                          }
+                          String entry = hx(f.getEntryPoint());
+                          if (funcs.containsKey(entry)) continue;
+                          funcs.put(entry,f);
+                          processed++;
+
+                          out.println("\n===== FUNCTION " + entry + " class=" + labels.getOrDefault(key, d == 0 ? "SEED" : "CALLEE") +
+                                      " depth=" + d + " name=" + safe(f.getName()) + " bodyBytes=" + f.getBody().getNumAddresses() + " =====");
+
+                          DecompileResults dr = decomp.decompileFunction(f, 45, monitor);
+                          if (dr != null && dr.decompileCompleted() && dr.getHighFunction() != null) {
+                              HighFunction hf = dr.getHighFunction();
+                              Iterator<PcodeOpAST> ops = hf.getPcodeOps();
+                              while (ops.hasNext()) {
+                                  PcodeOp op = ops.next();
+                                  int opc = op.getOpcode();
+                                  if (opc == PcodeOp.CALL || opc == PcodeOp.CALLIND) {
+                                      String opname = opc == PcodeOp.CALL ? "CALL" : "CALLIND";
+                                      StringBuilder args = new StringBuilder();
+                                      for (int i=0;i<op.getNumInputs();i++) {
+                                          Varnode vn = op.getInput(i);
+                                          args.append(" in").append(i).append("=").append(vn.toString());
+                                      }
+                                      String record = entry + " " + opname + " @ " + hx(op.getSeqnum().getTarget()) + args;
+                                      if (opc == PcodeOp.CALL) {
+                                          Varnode target = op.getInput(0);
+                                          if (target.isConstant()) {
+                                              long off = target.getOffset();
+                                              Address ta = toAddr(off);
+                                              Function tf = resolve(ta);
+                                              String dst = tf == null ? hx(ta) : hx(tf.getEntryPoint());
+                                              directEdges.add(entry + " -> " + dst + " @ " + hx(op.getSeqnum().getTarget()));
+                                              if (d < MAX_DEPTH && queued.add(dst)) {
+                                                  queue.addLast(ta);
+                                                  depth.put(dst,d+1);
+                                                  labels.put(dst,"CALLEE");
+                                              }
+                                          } else {
+                                              indirectOps.add(record + " [non-constant CALL target]");
+                                          }
+                                      } else {
+                                          indirectOps.add(record);
+                                      }
+                                  }
+                              }
+                              out.println("[DECOMPILED C]");
+                              out.println(dr.getDecompiledFunction().getC());
+                          } else {
+                              out.println("[DECOMPILE STATUS] " + (dr == null ? "null result" : safe(dr.getErrorMessage())));
+                              failures.add(entry + " DECOMPILE_FAILED");
+                          }
+
+                          InstructionIterator ii = currentProgram.getListing().getInstructions(f.getBody(), true);
+                          int instructionCount = 0;
+                          while (ii.hasNext()) {
+                              Instruction ins = ii.next();
+                              instructionCount++;
+                              FlowType ft = ins.getFlowType();
+                              if (ft != null && ft.isCall()) {
+                                  Address[] flows = ins.getFlows();
+                                  if (flows != null && flows.length > 0) {
+                                      for (Address target : flows) {
+                                          Function tf = resolve(target);
+                                          String dst = tf == null ? hx(target) : hx(tf.getEntryPoint());
+                                          directEdges.add(entry + " -> " + dst + " @ " + hx(ins.getAddress()) + " [instruction-flow]");
+                                          if (d < MAX_DEPTH && queued.add(dst)) {
+                                              queue.addLast(target);
+                                              depth.put(dst,d+1);
+                                              labels.put(dst,"CALLEE");
+                                          }
+                                      }
+                                  } else {
+                                      indirectOps.add(entry + " CALL_FLOW_UNKNOWN @ " + hx(ins.getAddress()) + " " + ins);
+                                  }
+                              }
+                          }
+                          out.println("[INSTRUCTION COUNT] " + instructionCount);
+                      }
+
+                      out.println("\n===== DIRECT CALL EDGES =====");
+                      for (String e : directEdges) out.println(e);
+                      out.println("\n===== INDIRECT CALL / CALLIND =====");
+                      for (String e : indirectOps) out.println(e);
+                      out.println("\n===== ANALYSIS WARNINGS =====");
+                      for (String e : failures) out.println(e);
+                      out.println("\nSUMMARY seeds=" + seedKeys.size() + " functions_disassembled=" + funcs.size() +
+                                  " direct_edges=" + directEdges.size() + " indirect_calls=" + indirectOps.size() +
+                                  " warnings=" + failures.size() + " queue_remaining=" + queue.size());
+                  } finally {
+                      decomp.dispose();
+                  }
+              }
+          }
+          JAVA
+      - name: Run bounded targeted analysis
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project HOKTargetedPcode \
+            -import extracted/libgstarcadmc.so \
+            -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript TargetedPolylinePcode.java \
+              "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" \
+              "$GITHUB_WORKSPACE/analysis-output/polyline-line-targeted-pcode.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/targeted-pcode-analysis.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/targeted-pcode-script.log"
+          test -s analysis-output/polyline-line-targeted-pcode.txt
+          grep -E "SUMMARY seeds=" analysis-output/polyline-line-targeted-pcode.txt
+      - name: Publish targeted reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/polyline-line-targeted-pcode.txt analysis-output/targeted-pcode-analysis.log analysis-output/targeted-pcode-script.log
+          git commit -m "Add bounded Polyline and Line P-code analysis" || echo "No report changes"
+          git push
+      - name: Upload targeted reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: polyline-line-targeted-pcode
+          path: |
+            analysis-output/polyline-line-targeted-pcode.txt
+            analysis-output/targeted-pcode-analysis.log
+            analysis-output/targeted-pcode-script.log
+          if-no-files-found: error
+          retention-days: 14
