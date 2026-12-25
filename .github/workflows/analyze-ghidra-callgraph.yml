@@ -1,0 +1,191 @@
+name: Ghidra Polyline and Line Call Graph
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "analysis-output/rtti-vtable-function-map.txt"
+      - ".github/workflows/analyze-ghidra-callgraph.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  callgraph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Download and verify Ghidra 12.2
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          GHIDRA_DIR="$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)"
+          test -x "$GHIDRA_DIR/support/analyzeHeadless"
+          echo "GHIDRA_DIR=$GHIDRA_DIR" >> "$GITHUB_ENV"
+      - name: Create call graph extraction script
+        run: |
+          cat > ghidra_scripts/PolylineLineCallGraph.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.symbol.*;
+          import java.io.*;
+          import java.util.*;
+          import java.util.regex.*;
+
+          public class PolylineLineCallGraph extends GhidraScript {
+              private String hex(Address a) { return "0x" + a.toString().replaceFirst("^0+", "").toLowerCase(); }
+              private Function resolve(Address a) {
+                  Function f = getFunctionAt(a);
+                  if (f == null) f = getFunctionContaining(a);
+                  return f;
+              }
+              public void run() throws Exception {
+                  String mapPath = getScriptArgs()[0];
+                  String outPath = getScriptArgs()[1];
+                  String map = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(mapPath)), "UTF-8");
+                  LinkedHashMap<Long,String> seeds = new LinkedHashMap<>();
+                  String active = "";
+                  Pattern header = Pattern.compile("^### .*?(PlineJig|McEdPlineCmd|LineJig).*", Pattern.MULTILINE);
+                  Pattern code = Pattern.compile("slot 0x[0-9a-fA-F]+ -> code 0x([0-9a-fA-F]+)");
+                  for (String line : map.split("\\r?\\n")) {
+                      if (line.startsWith("### ")) {
+                          if (line.contains("PlineJig")) active = "PlineJig";
+                          else if (line.contains("McEdPlineCmd")) active = "McEdPlineCmd";
+                          else if (line.contains("LineJig")) active = "LineJig";
+                          else active = "";
+                      }
+                      Matcher m = code.matcher(line);
+                      if (!active.isEmpty() && m.find()) {
+                          seeds.put(Long.parseUnsignedLong(m.group(1),16), active);
+                      }
+                  }
+                  LinkedHashMap<String,Function> nodes = new LinkedHashMap<>();
+                  LinkedHashMap<String,String> nodeClass = new LinkedHashMap<>();
+                  for (Map.Entry<Long,String> e : seeds.entrySet()) {
+                      Address a = toAddr(e.getKey());
+                      Function f = resolve(a);
+                      if (f == null) {
+                          try { f = createFunction(a, null); } catch (Exception ex) { }
+                      }
+                      String key = hex(a);
+                      nodeClass.put(key,e.getValue());
+                      if (f != null) nodes.put(key,f);
+                  }
+                  LinkedHashSet<String> seedKeys = new LinkedHashSet<>(nodes.keySet());
+                  LinkedHashSet<String> expanded = new LinkedHashSet<>();
+                  LinkedHashSet<String> edges = new LinkedHashSet<>();
+                  LinkedHashSet<String> indirect = new LinkedHashSet<>();
+                  LinkedHashSet<String> callers = new LinkedHashSet<>();
+                  FunctionIterator allFns = currentProgram.getFunctionManager().getFunctions(true);
+                  Map<String,Function> all = new HashMap<>();
+                  while (allFns.hasNext()) {
+                      Function f = allFns.next();
+                      all.put(hex(f.getEntryPoint()),f);
+                  }
+                  try (PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))) {
+                      out.println("Ghidra Polyline/Line call graph");
+                      out.println("Program: " + currentProgram.getName());
+                      out.println("Seed functions: " + seedKeys.size());
+                      out.println("\\n[SEED FUNCTIONS]");
+                      for (String k : seedKeys) out.println(k + "\\t" + nodeClass.get(k) + "\\t" + nodes.get(k).getName());
+                      for (String key : seedKeys) {
+                          monitor.checkCancelled();
+                          Function f = nodes.get(key);
+                          InstructionIterator it = currentProgram.getListing().getInstructions(f.getBody(), true);
+                          while (it.hasNext()) {
+                              Instruction ins = it.next();
+                              for (Reference ref : currentProgram.getReferenceManager().getReferencesFrom(ins.getAddress())) {
+                                  if (!ref.getReferenceType().isCall()) continue;
+                                  Address to = ref.getToAddress();
+                                  Function target = resolve(to);
+                                  String dst = target == null ? hex(to) : hex(target.getEntryPoint());
+                                  String kind = ref.getReferenceType().toString();
+                                  edges.add(key + "\\t" + dst + "\\t" + kind + "\\t" + ins.getAddress());
+                                  if (ref.getReferenceType().isComputed() || target == null) {
+                                      indirect.add(key + "\\t" + dst + "\\t" + kind + "\\t" + ins.getAddress());
+                                  }
+                                  if (target != null && !nodes.containsKey(dst)) {
+                                      nodes.put(dst,target);
+                                      nodeClass.put(dst,"CALLEE-OF-" + nodeClass.get(key));
+                                      expanded.add(dst);
+                                  }
+                              }
+                          }
+                          ReferenceIterator ri = currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());
+                          while (ri.hasNext()) {
+                              Reference ref = ri.next();
+                              if (!ref.getReferenceType().isCall()) continue;
+                              Function caller = resolve(ref.getFromAddress());
+                              callers.add((caller == null ? "<unknown>" : hex(caller.getEntryPoint())) + "\\t" + key + "\\t" + ref.getReferenceType() + "\\t" + ref.getFromAddress());
+                          }
+                      }
+                      out.println("\\n[DIRECT CALL EDGES FROM SEED FUNCTIONS]");
+                      for (String e : edges) out.println(e);
+                      out.println("\\n[INDIRECT OR UNRESOLVED CALLS]");
+                      for (String e : indirect) out.println(e);
+                      out.println("\\n[EXTERNAL CALLERS INTO SEED FUNCTIONS]");
+                      for (String e : callers) out.println(e);
+                      out.println("\\n[ONE-HOP CALLEE NODES]");
+                      for (String k : expanded) out.println(k + "\\t" + nodeClass.get(k) + "\\t" + nodes.get(k).getName());
+                      out.println("\\n[SEED FUNCTION SUMMARIES]");
+                      for (String key : seedKeys) {
+                          Function f = nodes.get(key);
+                          out.println(key + "\\t" + f.getName() + "\\t" + f.getBody().getNumAddresses() + " addresses");
+                      }
+                      out.println("\\nSUMMARY seeds=" + seedKeys.size() + " nodes_with_callees=" + expanded.size() +
+                                  " call_edges=" + edges.size() + " indirect_or_unresolved=" + indirect.size() +
+                                  " external_callers=" + callers.size());
+                  }
+              }
+          }
+          JAVA
+      - name: Run targeted call graph analysis
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project HOKCallGraph \
+            -import extracted/libgstarcadmc.so \
+            -noanalysis \
+            -max-cpu 2 \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript PolylineLineCallGraph.java \
+              "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" \
+              "$GITHUB_WORKSPACE/analysis-output/polyline-line-callgraph.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/callgraph-analysis.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/callgraph-script.log"
+          test -s analysis-output/polyline-line-callgraph.txt
+          grep -E "SUMMARY seeds=" analysis-output/polyline-line-callgraph.txt
+      - name: Publish call graph reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/polyline-line-callgraph.txt analysis-output/callgraph-analysis.log analysis-output/callgraph-script.log
+          git commit -m "Add Polyline and Line call graph analysis" || echo "No report changes"
+          git push
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: polyline-line-callgraph
+          path: |
+            analysis-output/polyline-line-callgraph.txt
+            analysis-output/callgraph-analysis.log
+            analysis-output/callgraph-script.log
+          if-no-files-found: error
+          retention-days: 14
