@@ -1,0 +1,72 @@
+name: Inspect Repository Archives for CAD Native Dependencies
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/inspect-repo-archives.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inspect-repo-archives
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive and ELF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full binutils unzip
+      - name: Inventory archives and extract native libraries
+        run: |
+          mkdir -p archive-inspect analysis-output
+          REPORT=analysis-output/repo-archive-native-inventory.txt
+          : > "$REPORT"
+          for f in "0000000.zip" "1.rar" "2.zip" "cens.rar" "cens.zip" "New WinRAR archive.rar" "secfcg.zip" "sevb.zip"; do
+            [ -f "$f" ] || continue
+            echo "========== ARCHIVE: $f ==========" >> "$REPORT"
+            7z l -slt "$f" > "archive-inspect/$(basename "$f").listing.txt" 2>&1 || true
+            grep -E '^Path = |^Size = |^Encrypted = ' "archive-inspect/$(basename "$f").listing.txt" >> "$REPORT" || true
+            echo "--- Relevant entries (.so/.apk/.dex/.jar/.aar/manifest) ---" >> "$REPORT"
+            grep -Ei '^Path = .*\.(so|apk|dex|jar|aar|gsi|dwg)$|^Path = .*AndroidManifest\.xml$' "archive-inspect/$(basename "$f").listing.txt" >> "$REPORT" || true
+            out="archive-inspect/extract-$(echo "$f" | tr '. ' '__')"
+            mkdir -p "$out"
+            7z x -y "$f" "-o$out" '*.so' '*.apk' '*.dex' '*.jar' '*.aar' 'AndroidManifest.xml' >/dev/null 2>&1 || true
+            echo >> "$REPORT"
+          done
+          echo "========== EXTRACTED NATIVE LIBRARIES ==========" >> "$REPORT"
+          find archive-inspect -type f -name '*.so' -print | sort | while read -r so; do
+            echo "----- $so -----" >> "$REPORT"
+            sha256sum "$so" >> "$REPORT"
+            readelf -h "$so" 2>/dev/null | grep -E 'Class:|Data:|Machine:|Type:' >> "$REPORT" || true
+            readelf -d "$so" 2>/dev/null | grep NEEDED >> "$REPORT" || true
+            echo "EXPORT_COUNT=$(nm -D --defined-only "$so" 2>/dev/null | wc -l)" >> "$REPORT"
+            strings -a "$so" 2>/dev/null | grep -Ei 'PlineJig|McEdPlineCmd|OdDbBlockTableRecord|OdDbPolyline|JNI_OnLoad|Java_' | head -80 >> "$REPORT" || true
+          done
+          echo "========== APK/DEX/MANIFEST FILES ==========" >> "$REPORT"
+          find archive-inspect -type f \( -name '*.apk' -o -name '*.dex' -o -name '*.jar' -o -name '*.aar' -o -name 'AndroidManifest.xml' \) -print | sort >> "$REPORT"
+          test -s "$REPORT"
+      - name: Publish archive inventory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/repo-archive-native-inventory.txt
+          git commit -m "Inventory repository archives and native dependencies" || echo "No report changes"
+          git pull --rebase origin main
+          git push
+      - name: Upload archive inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: repo-archive-native-inventory
+          path: |
+            analysis-output/repo-archive-native-inventory.txt
+            archive-inspect
+          retention-days: 14
