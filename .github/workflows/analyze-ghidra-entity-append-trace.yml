@@ -186,6 +186,18 @@ jobs:
                   monitor.checkCancelled();
                   dump(f,dc,out,seen);
                 }
+                // Re-decompile each overlapping database vtable entry independently.
+                long[] splitTargets={0x207b468L,0x207b488L,0x207b4bcL,0x207b4ccL,0x207b4d4L,0x177813cL};
+                for(long v:splitTargets){
+                  Address a=toAddr(v);
+                  Function prior=currentProgram.getFunctionManager().getFunctionContaining(a);
+                  if(prior!=null){out.println("\n[SPLIT_ENTRY] "+hx(a)+" removing "+hx(prior.getEntryPoint()));currentProgram.getFunctionManager().removeFunction(prior.getEntryPoint());}
+                  try{disassemble(a);}catch(Exception ex){out.println("[SPLIT_DISASM_ERR] "+hx(a)+" "+ex);}
+                  Function fresh=currentProgram.getFunctionManager().getFunctionAt(a);
+                  if(fresh==null){try{fresh=createFunction(a,null);}catch(Exception ex){out.println("[SPLIT_CREATE_ERR] "+hx(a)+" "+ex);}}
+                  if(fresh!=null){out.println("\n===== SPLIT_FUNCTION "+hx(a)+" entry="+hx(fresh.getEntryPoint())+" =====");dump(v,dc,out,seen);}
+                  else{out.println("[SPLIT_NO_FUNCTION] "+hx(a)+" instruction="+getInstructionAt(a));}
+                }
                 out.println("\nUNIQUE_FUNCTIONS_DECOMPILED="+seen.size());
                 out.println("Vtable_targets_extracted="+targets.size());
               }finally{dc.dispose();}
