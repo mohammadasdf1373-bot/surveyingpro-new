@@ -1,0 +1,160 @@
+name: Ghidra decompile RTTI targets
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "New WinRAR archive.rar"
+      - "analysis-output/rtti-vtable-function-map.txt"
+      - ".github/workflows/analyze-ghidra-targets.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+
+      - name: Download and verify Ghidra 12.2
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          GHIDRA_DIR="$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)"
+          test -x "$GHIDRA_DIR/support/analyzeHeadless"
+          echo "GHIDRA_DIR=$GHIDRA_DIR" >> "$GITHUB_ENV"
+
+      - name: Create Ghidra decompiler export script
+        run: |
+          cat > ghidra_scripts/DecompileRttiTargets.java <<'JAVA'
+          // Export decompiler output and cross-reference evidence for RTTI-derived vtable targets.
+          import ghidra.app.decompiler.*;
+          import ghidra.app.script.GhidraScript;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.util.task.ConsoleTaskMonitor;
+          import java.io.*;
+          import java.util.*;
+          import java.util.regex.*;
+
+          public class DecompileRttiTargets extends GhidraScript {
+              @Override
+              public void run() throws Exception {
+                  String mapPath = getScriptArgs()[0];
+                  String outPath = getScriptArgs()[1];
+                  String map = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(mapPath)), "UTF-8");
+                  Matcher matcher = Pattern.compile("-> code 0x([0-9a-fA-F]+)").matcher(map);
+                  LinkedHashSet<Long> addresses = new LinkedHashSet<>();
+                  while (matcher.find() && addresses.size() < 180) {
+                      addresses.add(Long.parseUnsignedLong(matcher.group(1), 16));
+                  }
+
+                  DecompInterface decomp = new DecompInterface();
+                  decomp.openProgram(currentProgram);
+                  int ok = 0, missing = 0, failed = 0;
+                  try (PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath), "UTF-8"))) {
+                      out.println("Ghidra 12.2 decompiler export");
+                      out.println("Program: " + currentProgram.getName());
+                      out.println("Image base: " + currentProgram.getImageBase());
+                      out.println("Unique RTTI-derived targets: " + addresses.size());
+                      for (long raw : addresses) {
+                          monitor.checkCancelled();
+                          Address entry = toAddr(raw);
+                          Function fn = getFunctionAt(entry);
+                          if (fn == null) {
+                              try { fn = createFunction(entry, null); }
+                              catch (Exception e) { fn = null; }
+                          }
+                          out.println("\n\n============================================================");
+                          out.println("TARGET 0x" + Long.toHexString(raw));
+                          if (fn == null) {
+                              out.println("STATUS: no function could be established at this address");
+                              missing++;
+                              continue;
+                          }
+                          out.println("FUNCTION: " + fn.getName());
+                          out.println("ENTRY: " + fn.getEntryPoint());
+                          out.println("SIGNATURE: " + fn.getSignature());
+                          out.println("BODY: " + fn.getBody());
+                          out.println("CALLERS:");
+                          ReferenceIterator refs = currentProgram.getReferenceManager().getReferencesTo(fn.getEntryPoint());
+                          int callerCount = 0;
+                          while (refs.hasNext() && callerCount < 40) {
+                              Reference ref = refs.next();
+                              Function caller = getFunctionContaining(ref.getFromAddress());
+                              out.println("  " + ref.getFromAddress() + " from " + (caller == null ? "<unknown>" : caller.getName()));
+                              callerCount++;
+                          }
+                          DecompileResults result = decomp.decompileFunction(fn, 90, monitor);
+                          if (result != null && result.decompileCompleted() && result.getDecompiledFunction() != null) {
+                              out.println("DECOMPILE_STATUS: OK");
+                              out.println(result.getDecompiledFunction().getC());
+                              ok++;
+                          } else {
+                              out.println("DECOMPILE_STATUS: FAILED");
+                              out.println(result == null ? "No result" : result.getErrorMessage());
+                              failed++;
+                          }
+                      }
+                      out.println("\n\nSUMMARY ok=" + ok + " failed=" + failed + " missing=" + missing);
+                  } finally {
+                      decomp.dispose();
+                  }
+              }
+          }
+          JAVA
+
+      - name: Run Ghidra headless analysis and decompiler
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project HOKNativeAnalysis \
+            -import extracted/libgstarcadmc.so \
+            -analysisTimeoutPerFile 1800 \
+            -max-cpu 2 \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript DecompileRttiTargets.java \
+              "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" \
+              "$GITHUB_WORKSPACE/analysis-output/ghidra-decompiled-targets.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/ghidra-analysis.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/ghidra-script.log"
+          test -s analysis-output/ghidra-decompiled-targets.txt
+          grep -E "SUMMARY ok=" analysis-output/ghidra-decompiled-targets.txt
+
+      - name: Publish decompiler evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/ghidra-decompiled-targets.txt analysis-output/ghidra-analysis.log analysis-output/ghidra-script.log
+          git commit -m "Add Ghidra decompilation of RTTI target functions" || echo "No report changes"
+          git push
+
+      - name: Upload Ghidra reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghidra-rtti-decompiler-reports
+          path: |
+            analysis-output/ghidra-decompiled-targets.txt
+            analysis-output/ghidra-analysis.log
+            analysis-output/ghidra-script.log
+          if-no-files-found: error
+          retention-days: 14
