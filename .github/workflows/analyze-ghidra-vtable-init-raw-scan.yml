@@ -68,7 +68,7 @@ jobs:
                 0x3443020L,0x3443050L,0x3495240L,0x34953b0L,0x33eb870L,0x33eb9d0L,
                 0x341ca30L,0x342f7d0L,
                 // Function-pointer adapter table discovered in .data.rel.ro; trace its code references
-                0x3619048L,0x3619050L,0x3619058L};
+                0x3619038L,0x3619040L,0x3619048L,0x3619050L,0x3619058L,0x3619060L,0x3619068L};
               long[] vt=new long[bases.length*3];for(int i=0;i<bases.length;i++){vt[i*3]=bases[i];vt[i*3+1]=bases[i]+8;vt[i*3+2]=bases[i]+16;}
               Map<Long,List<String>> hits=new LinkedHashMap<>();for(long v:vt)hits.put(v,new ArrayList<>());
               long scanned=0,adrpCount=0,literalCount=0;
