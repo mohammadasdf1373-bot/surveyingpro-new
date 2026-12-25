@@ -1,4 +1,4 @@
-Raw ARM64 executable-code scan for ADRP/ADD and LDR-literal references to RTTI-derived vtable addresses.
+Raw ARM64 executable-code scan for RTTI vptr initializers; prioritize OdDbBlockTableRecordImpl and the 0x22f39e0 finish-dispatch receiver.
 executable_bytes_scanned=52965476 adrp_instructions=259977 literal_vptr_refs=0
 
 ===== VTABLE 0x351dfa0 hits=0 =====
