@@ -105,16 +105,16 @@ jobs:
           "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project FinishCommandTrace \
             -import extracted/libgstarcadmc.so -noanalysis \
             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
-            -postScript FinishCommandTrace.java "$GITHUB_WORKSPACE/analysis-output/polyline-finish-command-trace.txt" \
+            -postScript FinishCommandTrace.java "$GITHUB_WORKSPACE/analysis-output/polyline-finish-command-trace-${GITHUB_RUN_ID}.txt" \
             -deleteProject \
-            -log "$GITHUB_WORKSPACE/analysis-output/polyline-finish-command.log" \
-            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-finish-command-script.log"
-          test -s analysis-output/polyline-finish-command-trace.txt
+            -log "$GITHUB_WORKSPACE/analysis-output/polyline-finish-command-${GITHUB_RUN_ID}.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-finish-command-script-${GITHUB_RUN_ID}.log"
+          test -s analysis-output/polyline-finish-command-trace-${GITHUB_RUN_ID}.txt
       - name: Publish report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/polyline-finish-command-trace.txt analysis-output/polyline-finish-command.log analysis-output/polyline-finish-command-script.log
+          git add analysis-output/polyline-finish-command-trace-${GITHUB_RUN_ID}.txt analysis-output/polyline-finish-command-${GITHUB_RUN_ID}.log analysis-output/polyline-finish-command-script-${GITHUB_RUN_ID}.log
           git commit -m "Trace polyline Finish and Cancel command dispatch" || echo "No report changes"
           git pull --rebase origin main
           git push
@@ -123,7 +123,7 @@ jobs:
         with:
           name: polyline-finish-command-trace
           path: |
-            analysis-output/polyline-finish-command-trace.txt
-            analysis-output/polyline-finish-command.log
-            analysis-output/polyline-finish-command-script.log
+            analysis-output/polyline-finish-command-trace-${GITHUB_RUN_ID}.txt
+            analysis-output/polyline-finish-command-${GITHUB_RUN_ID}.log
+            analysis-output/polyline-finish-command-script-${GITHUB_RUN_ID}.log
           retention-days: 14
