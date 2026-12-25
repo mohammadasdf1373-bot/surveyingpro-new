@@ -138,6 +138,15 @@ jobs:
               targets.put("0x273fb94","LineJig cleanup helper");
               targets.put("0x2744de0","PlineJig command option/helper");
               targets.put("0x2744a80","McEdPlineCmd helper/cleanup candidate");
+              targets.put("0x2740ca8","PlineJig caller of OdDbPolyline virtual slot 35");
+              targets.put("0x278b258","Pline/command caller of OdDbPolyline virtual slot 35");
+              targets.put("0x2795b50","Pline/command caller of OdDbPolyline virtual slot 35");
+              targets.put("0x27c8470","Pline/command caller of OdDbPolyline virtual slot 35");
+              targets.put("0x28dcca4","Pline/command caller of OdDbPolyline virtual slot 35");
+              targets.put("0x2722860","Command/entity caller of OdDbPolyline virtual slot 35");
+              targets.put("0x26eb050","Command/entity caller of OdDbPolyline virtual slot 35");
+              targets.put("0x23e0030","Entity helper caller of OdDbPolyline virtual slot 35");
+
 
               for(Map.Entry<Long,String> e:seeds.entrySet())
                 if(e.getValue().equals("PlineJig") || e.getValue().equals("McEdPlineCmd") || e.getValue().equals("LineJig") || e.getValue().startsWith("OdDb"))
@@ -291,7 +300,7 @@ jobs:
                     long slot=Long.parseUnsignedLong(sm.group(1),16);
                     long fnaddr=Long.parseUnsignedLong(sm.group(2),16);
                     long index=(slot-activeVptr)/8;
-                    if(index>=24 && index<96) {
+                    if(index>=32 && index<=40) {
                       long off=index*8;
                       String label=polyClass+"#"+index+" target=0x"+Long.toHexString(fnaddr);
                       String prev=polySlots.get(off);
@@ -323,7 +332,7 @@ jobs:
                           int w3=currentProgram.getMemory().getInt(at.add(m*4));
                           if((w3 & 0xfffffc1f)==0xd63f0000 && ((w3>>>5)&31)==callReg) {
                             Address callAt=at.add(m*4);
-                            if(!seenSlotCalls.add(callAt.getOffset())) continue;
+                            if(callAt.getOffset()<0x2600000L || callAt.getOffset()>0x2900000L) continue;\n                            if(!seenSlotCalls.add(callAt.getOffset())) continue;
                             slotCallCount++;
                             Function owner=fn(callAt);
                             Address start=null;
