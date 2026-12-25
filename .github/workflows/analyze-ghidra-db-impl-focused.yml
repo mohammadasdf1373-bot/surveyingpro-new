@@ -127,7 +127,7 @@ jobs:
       - name: Run focused database implementation trace
         run: |
           mkdir -p /tmp/ghidra-project
-          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project DbImplFocused             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript DbImplFocused.java "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" "$GITHUB_WORKSPACE/analysis-output/db-impl-focused-trace.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/db-impl-focused.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/db-impl-focused-script.log"
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project DbImplFocused             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript DbImplFocused.java "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" "$GITHUB_WORKSPACE/analysis-output/db-impl-focused-trace-${GITHUB_RUN_ID}.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/db-impl-focused-${GITHUB_RUN_ID}.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/db-impl-focused-script-${GITHUB_RUN_ID}.log"
           test -s analysis-output/db-impl-focused-trace.txt
       - name: Publish focused report
         run: |
