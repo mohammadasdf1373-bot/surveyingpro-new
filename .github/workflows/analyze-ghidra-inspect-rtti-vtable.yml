@@ -1,0 +1,111 @@
+name: Inspect RTTI for Temporary Geometry Vtable
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-inspect-rtti-vtable.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inspect-rtti-vtable
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Read RTTI names behind geometry vtables
+        run: |
+          cat > ghidra_scripts/InspectGeometryVtableRtti.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.program.model.address.*;
+          import java.io.*;
+          import java.util.*;
+          public class InspectGeometryVtableRtti extends GhidraScript {
+            private String hx(long v){return "0x"+Long.toHexString(v);}
+            private String cstr(Address a)throws Exception{
+              StringBuilder b=new StringBuilder();
+              for(int i=0;i<256;i++){byte x=currentProgram.getMemory().getByte(a.add(i));if(x==0)break;b.append((char)(x&255));}
+              return b.toString();
+            }
+            public void run()throws Exception{
+              long[] vtables={0x3527460L,0x3522b50L,0x3522cc8L};
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("RTTI identification for vtable pointers stored by FUN_01f80a80.");
+                for(long v:vtables){
+                  out.println("\n===== VTABLE_ADDRESS_POINT "+hx(v)+" =====");
+                  try{
+                    long offset=currentProgram.getMemory().getLong(toAddr(v-0x10));
+                    long ti=currentProgram.getMemory().getLong(toAddr(v-8));
+                    out.println("offset_to_top="+hx(offset)+" typeinfo_ptr="+hx(ti));
+                    long namePtr=currentProgram.getMemory().getLong(toAddr(ti+8));
+                    out.println("typeinfo_name_ptr="+hx(namePtr)+" mangled_name="+cstr(toAddr(namePtr)));
+                    for(int i=0;i<12;i++){
+                      long fn=currentProgram.getMemory().getLong(toAddr(v+(long)i*8));
+                      out.println("[VTABLE_SLOT] offset="+hx((long)i*8)+" target="+hx(fn));
+                    }
+                  }catch(Exception e){out.println("[READ_ERROR] "+e);}
+                }
+                out.println("[END]");
+              }
+            }
+          }
+          JAVA
+      - name: Run RTTI identification
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project InspectGeometryVtableRtti \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript InspectGeometryVtableRtti.java "$GITHUB_WORKSPACE/analysis-output/temporary-geometry-vtable-rtti.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/temporary-geometry-vtable-rtti.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/temporary-geometry-vtable-rtti-script.log"
+          test -s analysis-output/temporary-geometry-vtable-rtti.txt
+      - name: Publish RTTI identification
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/temporary-geometry-vtable-rtti.txt analysis-output/temporary-geometry-vtable-rtti.log analysis-output/temporary-geometry-vtable-rtti-script.log
+          git commit -m "Identify temporary geometry wrapper vtable RTTI" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort || true; sleep $((attempt*3)); continue; fi
+            if git push; then exit 0; fi
+            sleep $((attempt*3))
+          done
+          exit 1
+      - name: Upload RTTI report
+        uses: actions/upload-artifact@v4
+        with:
+          name: temporary-geometry-vtable-rtti
+          path: |
+            analysis-output/temporary-geometry-vtable-rtti.txt
+            analysis-output/temporary-geometry-vtable-rtti.log
+            analysis-output/temporary-geometry-vtable-rtti-script.log
+          retention-days: 14
