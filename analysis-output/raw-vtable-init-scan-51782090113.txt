@@ -1,0 +1,182 @@
+Raw ARM64 executable-code scan for RTTI vptr initializers using ADRP+ADD, ADRP+LDR pointer loads, and LDR-literal; prioritize OdDbBlockTableRecordImpl.
+executable_bytes_scanned=52965476 adrp_instructions=259977 literal_vptr_refs=0
+\n===== RAW DATA WORDS AROUND ADAPTER TABLE 0x3619050 =====
+[RAW_WORD] at=0x3619000 value=0x2993234 targetBlock=.text
+[RAW_WORD] at=0x3619008 value=0x27df734 targetBlock=.text
+[RAW_WORD] at=0x3619010 value=0x27e03ec targetBlock=.text
+[RAW_WORD] at=0x3619018 value=0x2997284 targetBlock=.text
+[RAW_WORD] at=0x3619020 value=0x299728c targetBlock=.text
+[RAW_WORD] at=0x3619028 value=0x2997294 targetBlock=.text
+[RAW_WORD] at=0x3619030 value=0x27df4ac targetBlock=.text
+[RAW_WORD] at=0x3619038 value=0x27df4b4 targetBlock=.text
+[RAW_WORD] at=0x3619040 value=0x27df9c8 targetBlock=.text
+[RAW_WORD] at=0x3619048 value=0x27df5ac targetBlock=.text
+[RAW_WORD] at=0x3619050 value=0x27df6ac targetBlock=.text
+[RAW_WORD] at=0x3619058 value=0x27df6f0 targetBlock=.text
+[RAW_WORD] at=0x3619060 value=0x27dfe18 targetBlock=.text
+[RAW_WORD] at=0x3619068 value=0x29972d4 targetBlock=.text
+[RAW_WORD] at=0x3619070 value=0x29972dc targetBlock=.text
+[RAW_WORD] at=0x3619078 value=0x29972e4 targetBlock=.text
+[RAW_WORD] at=0x3619080 value=0x27df498 targetBlock=.text
+[RAW_WORD] at=0x3619088 value=0x0 targetBlock=none
+[RAW_WORD] at=0x3619090 value=0x362cee0 targetBlock=.data.rel.ro
+[RAW_WORD] at=0x3619098 value=0x2c2a400 targetBlock=.rodata
+[RAW_WORD] at=0x36190a0 value=0x3628c30 targetBlock=.data.rel.ro
+[RAW_WORD] at=0x36190a8 value=0x362cee0 targetBlock=.data.rel.ro
+[RAW_WORD] at=0x36190b0 value=0x2c2a410 targetBlock=.rodata
+[RAW_WORD] at=0x36190b8 value=0x3619090 targetBlock=.data.rel.ro
+[RAW_WORD] at=0x36190c0 value=0x0 targetBlock=none
+[RAW_WORD] at=0x36190c8 value=0x36190a8 targetBlock=.data.rel.ro
+[RAW_WORD] at=0x36190d0 value=0x27e1a58 targetBlock=.text
+[RAW_WORD] at=0x36190d8 value=0x27e1a88 targetBlock=.text
+[RAW_WORD] at=0x36190e0 value=0x29c08f0 targetBlock=.text
+[RAW_WORD] at=0x36190e8 value=0x29c08f4 targetBlock=.text
+[RAW_WORD] at=0x36190f0 value=0x27e3a28 targetBlock=.text
+[RAW_WORD] at=0x36190f8 value=0x29c0910 targetBlock=.text
+[RAW_WORD] at=0x3619100 value=0x27e1df8 targetBlock=.text
+[RAW_WORD] at=0x3619108 value=0x27e1ac0 targetBlock=.text
+[RAW_WORD] at=0x3619110 value=0x27e1cd8 targetBlock=.text
+[RAW_WORD] at=0x3619118 value=0x29c0918 targetBlock=.text
+[RAW_WORD] at=0x3619120 value=0x362cee0 targetBlock=.data.rel.ro
+[RAW_WORD] at=0x3619128 value=0x2c2a420 targetBlock=.rodata
+[RAW_WORD] at=0x3619130 value=0x3619090 targetBlock=.data.rel.ro
+[RAW_WORD] at=0x3619138 value=0x0 targetBlock=none
+
+===== VTABLE 0x351df90 hits=0 =====
+
+===== VTABLE 0x351df98 hits=0 =====
+
+===== VTABLE 0x351dfa0 hits=0 =====
+
+===== VTABLE 0x351e088 hits=0 =====
+
+===== VTABLE 0x351e090 hits=0 =====
+
+===== VTABLE 0x351e098 hits=0 =====
+
+===== VTABLE 0x351dee0 hits=0 =====
+
+===== VTABLE 0x351dee8 hits=0 =====
+
+===== VTABLE 0x351def0 hits=0 =====
+
+===== VTABLE 0x351df38 hits=0 =====
+
+===== VTABLE 0x351df40 hits=0 =====
+
+===== VTABLE 0x351df48 hits=0 =====
+
+===== VTABLE 0x351dca0 hits=0 =====
+
+===== VTABLE 0x351dca8 hits=0 =====
+
+===== VTABLE 0x351dcb0 hits=0 =====
+
+===== VTABLE 0x351dcf8 hits=0 =====
+
+===== VTABLE 0x351dd00 hits=0 =====
+
+===== VTABLE 0x351dd08 hits=0 =====
+
+===== VTABLE 0x342dbf0 hits=0 =====
+
+===== VTABLE 0x342dbf8 hits=0 =====
+
+===== VTABLE 0x342dc00 hits=0 =====
+
+===== VTABLE 0x342f280 hits=0 =====
+
+===== VTABLE 0x342f288 hits=0 =====
+
+===== VTABLE 0x342f290 hits=0 =====
+
+===== VTABLE 0x3411128 hits=0 =====
+
+===== VTABLE 0x3411130 hits=0 =====
+
+===== VTABLE 0x3411138 hits=0 =====
+
+===== VTABLE 0x341c7c0 hits=0 =====
+
+===== VTABLE 0x341c7c8 hits=0 =====
+
+===== VTABLE 0x341c7d0 hits=0 =====
+
+===== VTABLE 0x343f230 hits=0 =====
+
+===== VTABLE 0x343f238 hits=0 =====
+
+===== VTABLE 0x343f240 hits=0 =====
+
+===== VTABLE 0x34e20c0 hits=0 =====
+
+===== VTABLE 0x34e20c8 hits=0 =====
+
+===== VTABLE 0x34e20d0 hits=0 =====
+
+===== VTABLE 0x3443020 hits=0 =====
+
+===== VTABLE 0x3443028 hits=0 =====
+
+===== VTABLE 0x3443030 hits=0 =====
+
+===== VTABLE 0x3443050 hits=0 =====
+
+===== VTABLE 0x3443058 hits=0 =====
+
+===== VTABLE 0x3443060 hits=0 =====
+
+===== VTABLE 0x3495240 hits=0 =====
+
+===== VTABLE 0x3495248 hits=0 =====
+
+===== VTABLE 0x3495250 hits=0 =====
+
+===== VTABLE 0x34953b0 hits=0 =====
+
+===== VTABLE 0x34953b8 hits=0 =====
+
+===== VTABLE 0x34953c0 hits=0 =====
+
+===== VTABLE 0x33eb870 hits=0 =====
+
+===== VTABLE 0x33eb878 hits=0 =====
+
+===== VTABLE 0x33eb880 hits=0 =====
+
+===== VTABLE 0x33eb9d0 hits=0 =====
+
+===== VTABLE 0x33eb9d8 hits=0 =====
+
+===== VTABLE 0x33eb9e0 hits=0 =====
+
+===== VTABLE 0x341ca30 hits=0 =====
+
+===== VTABLE 0x341ca38 hits=0 =====
+
+===== VTABLE 0x341ca40 hits=0 =====
+
+===== VTABLE 0x342f7d0 hits=0 =====
+
+===== VTABLE 0x342f7d8 hits=0 =====
+
+===== VTABLE 0x342f7e0 hits=0 =====
+
+===== VTABLE 0x3619048 hits=0 =====
+
+===== VTABLE 0x3619050 hits=0 =====
+
+===== VTABLE 0x3619058 hits=0 =====
+
+===== VTABLE 0x3619050 hits=0 =====
+
+===== VTABLE 0x3619058 hits=0 =====
+
+===== VTABLE 0x3619060 hits=0 =====
+
+===== VTABLE 0x3619058 hits=0 =====
+
+===== VTABLE 0x3619060 hits=0 =====
+
+===== VTABLE 0x3619068 hits=0 =====
+[END]
