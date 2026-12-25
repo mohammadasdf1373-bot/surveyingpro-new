@@ -1,0 +1,180 @@
+name: Ghidra Polyline Vertex Storage and Finish Trace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-storage-finish.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-storage-finish
+  cancel-in-progress: true
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Java and archive tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          GHIDRA_DIR="$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)"
+          echo "GHIDRA_DIR=$GHIDRA_DIR" >> "$GITHUB_ENV"
+      - name: Create xref and field-provenance script
+        run: |
+          cat > ghidra_scripts/StorageFinishTrace.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import ghidra.program.model.lang.*;
+          import java.io.*;
+          import java.util.*;
+          import java.util.regex.*;
+
+          public class StorageFinishTrace extends GhidraScript {
+            private String hx(Address a) { return "0x" + a.toString().replaceFirst("^0+","").toLowerCase(); }
+            private String safe(String s) { return s==null?"":s.replace('\n',' ').replace('\r',' '); }
+            private Function fn(Address a) { Function f=getFunctionAt(a); return f==null?getFunctionContaining(a):f; }
+            private String fname(Address a) { Function f=fn(a); return f==null?"<no-function>":f.getName()+" @ "+hx(f.getEntryPoint()); }
+            private void dumpFunction(PrintWriter out, Function f, DecompInterface dc, String reason) throws Exception {
+              if (f==null) return;
+              out.println("\n######## FUNCTION "+hx(f.getEntryPoint())+" "+f.getName()+" reason="+reason+" bytes="+f.getBody().getNumAddresses()+" ########");
+              DecompileResults dr=dc.decompileFunction(f,35,monitor);
+              if (dr==null || !dr.decompileCompleted() || dr.getHighFunction()==null) {
+                out.println("[DECOMPILE ERROR] "+(dr==null?"null":safe(dr.getErrorMessage()))); return;
+              }
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              HighFunction hf=dr.getHighFunction();
+              Iterator<PcodeOpAST> it=hf.getPcodeOps();
+              while(it.hasNext()) {
+                PcodeOp op=it.next(); int oc=op.getOpcode();
+                if (oc==PcodeOp.CALL || oc==PcodeOp.CALLIND || oc==PcodeOp.STORE || oc==PcodeOp.LOAD ||
+                    oc==PcodeOp.PTRADD || oc==PcodeOp.PTRSUB || oc==PcodeOp.INT_ADD ||
+                    oc==PcodeOp.MULTIEQUAL || oc==PcodeOp.COPY) {
+                  out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op.toString());
+                }
+              }
+              InstructionIterator ins=f.getProgram().getListing().getInstructions(f.getBody(),true);
+              while(ins.hasNext()) {
+                Instruction x=ins.next();
+                if(x.getFlowType()!=null && x.getFlowType().isCall()) {
+                  Address[] flows=x.getFlows();
+                  if(flows!=null) for(Address a:flows) out.println("[CALLREF] "+hx(x.getAddress())+" -> "+hx(a)+" "+fname(a));
+                }
+              }
+            }
+
+            public void run() throws Exception {
+              String mapPath=getScriptArgs()[0], outPath=getScriptArgs()[1];
+              String map=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(mapPath)),"UTF-8");
+              LinkedHashMap<Long,String> seeds=new LinkedHashMap<>(); String active="";
+              Pattern p=Pattern.compile("slot 0x[0-9a-fA-F]+ -> code 0x([0-9a-fA-F]+)");
+              for(String line:map.split("\\r?\\n")) {
+                if(line.startsWith("### ")) {
+                  if(line.contains("PlineJig")) active="PlineJig";
+                  else if(line.contains("McEdPlineCmd")) active="McEdPlineCmd";
+                  else if(line.contains("LineJig")) active="LineJig"; else active="";
+                }
+                Matcher m=p.matcher(line);
+                if(!active.isEmpty() && m.find()) seeds.put(Long.parseUnsignedLong(m.group(1),16),active);
+              }
+              LinkedHashMap<String,String> targets=new LinkedHashMap<>();
+              targets.put("0x273ff90","LineJig vertex-array append candidate");
+              targets.put("0x273f084","LineJig array erase candidate");
+              targets.put("0x273f6b0","LineJig array compaction candidate");
+              targets.put("0x273f3fc","LineJig array copy/reset candidate");
+              for(Map.Entry<Long,String> e:seeds.entrySet())
+                if(e.getValue().equals("PlineJig") || e.getValue().equals("McEdPlineCmd") || e.getValue().equals("LineJig"))
+                  targets.putIfAbsent("0x"+Long.toHexString(e.getKey()),e.getValue()+" vtable target");
+
+              DecompInterface dc=new DecompInterface(); dc.setOptions(new DecompileOptions());
+              dc.toggleCCode(true); dc.toggleSyntaxTree(true); dc.openProgram(currentProgram);
+              LinkedHashMap<String,Function> selected=new LinkedHashMap<>();
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))) {
+                out.println("Polyline vertex storage / finish / cancel trace");
+                out.println("Library="+currentProgram.getName()+"; targeted disassembly, no whole-program auto-analysis");
+                out.println("Targets include append/erase/compact/copy candidates and RTTI/vtable entries for PlineJig, McEdPlineCmd, LineJig.");
+                for(Map.Entry<String,String> t:targets.entrySet()) {
+                  Address a=toAddr(Long.parseUnsignedLong(t.getKey().substring(2),16));
+                  try { if(getInstructionAt(a)==null) disassemble(a); } catch(Exception ex) { out.println("[DISASSEMBLE] "+t.getKey()+" "+safe(ex.toString())); }
+                  Function f=fn(a);
+                  out.println("\n===== TARGET "+t.getKey()+" label="+t.getValue()+" function="+fname(a)+" =====");
+                  if(f!=null) selected.put(hx(f.getEntryPoint()),f);
+                  ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(a);
+                  int n=0;
+                  while(refs.hasNext() && n<120) {
+                    Reference r=refs.next(); n++;
+                    Function caller=fn(r.getFromAddress());
+                    out.println("[XREF-TO-TARGET] "+hx(r.getFromAddress())+" type="+r.getReferenceType()+" caller="+(caller==null?"<unknown>":caller.getName()+" @ "+hx(caller.getEntryPoint())));
+                    if(caller!=null) selected.put(hx(caller.getEntryPoint()),caller);
+                  }
+                  out.println("[XREF-COUNT-CAPPED] "+n);
+                }
+                // Direct references to important command/jig functions, then callers one hop outward.
+                out.println("\n===== FUNCTION DECOMPILES AND MEMORY-FIELD/P-CODE =====");
+                int count=0;
+                for(Function f:selected.values()) {
+                  monitor.checkCancelled(); if(count++>=115) { out.println("[LIMIT] selected functions capped at 115"); break; }
+                  dumpFunction(out,f,dc,"target-or-direct-caller");
+                }
+                out.println("\n===== SUMMARY =====");
+                out.println("target_addresses="+targets.size()+" selected_functions="+selected.size()+" decompiled_attempts="+Math.min(count,115));
+                out.println("NOTE: CALLIND and unresolved indirect dispatch must not be treated as a proven call edge. Struct field offsets are reported only when visible in decompile/P-code.");
+              } finally { dc.dispose(); }
+            }
+          }
+          JAVA
+      - name: Run targeted storage and finish trace
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project HOKStorageTrace \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript StorageFinishTrace.java \
+              "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" \
+              "$GITHUB_WORKSPACE/analysis-output/polyline-storage-finish-trace.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/storage-finish-analysis.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/storage-finish-script.log"
+          test -s analysis-output/polyline-storage-finish-trace.txt
+          grep -E "target_addresses=|selected_functions=" analysis-output/polyline-storage-finish-trace.txt
+      - name: Publish reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/polyline-storage-finish-trace.txt analysis-output/storage-finish-analysis.log analysis-output/storage-finish-script.log
+          git commit -m "Trace polyline vertex storage and finish path" || echo "No report changes"
+          git push
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: polyline-storage-finish-trace
+          path: |
+            analysis-output/polyline-storage-finish-trace.txt
+            analysis-output/storage-finish-analysis.log
+            analysis-output/storage-finish-script.log
+          if-no-files-found: error
+          retention-days: 14
