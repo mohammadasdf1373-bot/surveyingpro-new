@@ -1,0 +1,127 @@
+name: Ghidra CAD Command String Xrefs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-command-string-xrefs.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-command-string-xrefs
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create CAD command string xref scanner
+        run: |
+          cat > ghidra_scripts/CommandStringXrefs.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.mem.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class CommandStringXrefs extends GhidraScript {
+            private String hx(long v){return "0x"+Long.toHexString(v);}
+            private long word(byte[] b,int i){return (b[i]&255L)|((b[i+1]&255L)<<8)|((b[i+2]&255L)<<16)|((b[i+3]&255L)<<24);}
+            private long sign(long v,int n){long m=1L<<(n-1);return (v^m)-m;}
+            private boolean adrp(long w){return (w&0x9f000000L)==0x90000000L;}
+            private long adrpTarget(long pc,long w){long imm=((w>>>29)&3)|(((w>>>5)&0x7ffffL)<<2);return (pc&~0xfffL)+(sign(imm,21)<<12);}
+            private boolean addImm(long w){return (w&0xff000000L)==0x91000000L;}
+            private long addValue(long w){long v=(w>>>10)&0xfffL;return ((w>>>22)&1)==1?v<<12:v;}
+            private int rd(long w){return (int)(w&31);}
+            private int rn(long w){return (int)((w>>>5)&31);}
+            private boolean ldrLiteral(long w){return (w&0x3b000000L)==0x18000000L;}
+            private long litTarget(long pc,long w){return pc+(sign((w>>>5)&0x7ffffL,19)<<2);}
+            private boolean contains(byte[] b,int i,byte[] q){if(i+q.length>b.length)return false;for(int k=0;k<q.length;k++)if(b[i+k]!=q[k])return false;return true;}
+            public void run()throws Exception{
+              String[] keys={"Cancel","Close","Finish","Undo","Accept","Enter","Specify next point","next point","polyline"};
+              Map<Long,String> found=new LinkedHashMap<>();
+              long readBytes=0;
+              for(MemoryBlock block:currentProgram.getMemory().getBlocks()){
+                if(block.isExecute())continue;long sz=block.getSize();if(sz<4||sz>Integer.MAX_VALUE)continue;
+                byte[] b=new byte[(int)sz];currentProgram.getMemory().getBytes(block.getStart(),b);readBytes+=sz;long base=block.getStart().getOffset();
+                for(int i=0;i<b.length;i++){
+                  for(String key:keys){byte[] q=key.getBytes("UTF-8");if(contains(b,i,q)){
+                    long a=base+i;found.put(a,key);
+                  }}
+                }
+              }
+              Map<Long,List<String>> refs=new LinkedHashMap<>();for(long a:found.keySet())refs.put(a,new ArrayList<>());
+              long execBytes=0,adrpCount=0,literalCount=0;
+              for(MemoryBlock block:currentProgram.getMemory().getBlocks()){
+                if(!block.isExecute())continue;long sz=block.getSize();if(sz<4||sz>Integer.MAX_VALUE)continue;
+                byte[] b=new byte[(int)sz];currentProgram.getMemory().getBytes(block.getStart(),b);long base=block.getStart().getOffset();execBytes+=sz;
+                for(int i=0;i+4<=b.length;i+=4){long w=word(b,i),pc=base+i;
+                  if(adrp(w)){adrpCount++;long page=adrpTarget(pc,w);int reg=rd(w);
+                    for(int j=1;j<=4&&i+j*4+4<=b.length;j++){long a=word(b,i+j*4);
+                      if(addImm(a)&&rd(a)==reg&&rn(a)==reg){long target=page+addValue(a);if(refs.containsKey(target))refs.get(target).add("[ADRP_ADD] callsite="+hx(pc)+" add="+hx(pc+j*4)+" string="+hx(target));}
+                    }
+                  }
+                  if(ldrLiteral(w)){long target=litTarget(pc,w);if(refs.containsKey(target)){literalCount++;refs.get(target).add("[LDR_LITERAL] callsite="+hx(pc)+" literal="+hx(target));}}
+                }
+              }
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("CAD command string search and raw code-reference scan.");
+                out.println("nonexec_bytes_scanned="+readBytes+" exec_bytes_scanned="+execBytes+" adrp_instructions="+adrpCount+" literal_refs="+literalCount);
+                for(Map.Entry<Long,String> e:found.entrySet()){out.println("\n===== STRING "+hx(e.getKey())+" value="+e.getValue()+" =====");for(String x:refs.get(e.getKey()))out.println(x);}
+                out.println("[END]");
+              }
+            }
+          }
+          JAVA
+      - name: Run CAD command string scan
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project CommandStringXrefs             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript CommandStringXrefs.java "$GITHUB_WORKSPACE/analysis-output/command-string-xrefs.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/command-string-xrefs.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/command-string-xrefs-script.log"
+          test -s analysis-output/command-string-xrefs.txt
+      - name: Publish command string xrefs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/command-string-xrefs.txt analysis-output/command-string-xrefs.log analysis-output/command-string-xrefs-script.log
+          git commit -m "Scan CAD command strings and code references" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 3))
+          done
+      - name: Upload command string xrefs
+        uses: actions/upload-artifact@v4
+        with:
+          name: command-string-xrefs
+          path: |
+            analysis-output/command-string-xrefs.txt
+            analysis-output/command-string-xrefs.log
+            analysis-output/command-string-xrefs-script.log
+          retention-days: 14
