@@ -58,7 +58,7 @@ jobs:
             private int blrRn(long w){return (int)((w>>>5)&31);}
             private String hx(long v){return "0x"+Long.toHexString(v);}
             public void run() throws Exception {
-              long[] wanted={0x38L,0x48L,0x68L,0x80L,0x108L,0x110L,0x118L,0x128L,0x198L,0x1c0L,0x258L,0x260L,0x268L,0x308L,0x310L,0x318L};
+              long[] wanted={0x38L,0x48L,0x68L,0x80L,0xa0L,0x108L,0x110L,0x118L,0x128L,0x198L,0x1c0L,0x258L,0x260L,0x268L,0x308L,0x310L,0x318L};
               long bytes=0,blrCount=0,slotLoadCount=0,pairCount=0;
               List<String> hits=new ArrayList<>();
               for(MemoryBlock block:currentProgram.getMemory().getBlocks()){
