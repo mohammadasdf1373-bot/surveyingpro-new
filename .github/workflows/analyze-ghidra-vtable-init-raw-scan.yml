@@ -113,6 +113,20 @@ jobs:
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
                 out.println("Raw ARM64 executable-code scan for RTTI vptr initializers using ADRP+ADD, ADRP+LDR pointer loads, and LDR-literal; prioritize OdDbBlockTableRecordImpl.");
                 out.println("executable_bytes_scanned="+scanned+" adrp_instructions="+adrpCount+" literal_vptr_refs="+literalCount);
+                out.println("\\n===== RAW DATA WORDS AROUND ADAPTER TABLE 0x3619050 =====");
+                for(long a=0x3619000L;a<0x3619140L;a+=8){
+                  try{
+                    long val=currentProgram.getMemory().getLong(toAddr(a));
+                    MemoryBlock vb=currentProgram.getMemory().getBlock(toAddr(val));
+                    out.println("[RAW_WORD] at="+hx(a)+" value="+hx(val)+" targetBlock="+(vb==null?"none":vb.getName()));
+                    if(vb!=null&&!vb.isExecute()){
+                      byte[] sb=new byte[80];currentProgram.getMemory().getBytes(toAddr(val),sb);
+                      StringBuilder st=new StringBuilder();int printable=0;
+                      for(byte z:sb){if(z==0)break;if((z&255)>=32&&(z&255)<=126){st.append((char)(z&255));printable++;}else st.append('.');}
+                      if(printable>=4)out.println("[RAW_STRING] at="+hx(val)+" text="+st);
+                    }
+                  }catch(Exception ex){out.println("[RAW_WORD_ERR] at="+hx(a)+" "+ex.getMessage());}
+                }
                 for(long v:vt){List<String> l=hits.get(v);out.println("\n===== VTABLE "+hx(v)+" hits="+l.size()+" =====");for(String x:l)out.println(x);}
                 out.println("[END]");
               }
