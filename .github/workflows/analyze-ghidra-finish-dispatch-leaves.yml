@@ -84,7 +84,7 @@ jobs:
                 // McEdPlineCmd vtable leaves reached by the polyline command path
                 0x2897160L,0x2893240L,0x28908acL,0x28951c0L,0x2892b28L,
                 // McEdPlineCmd vtable slots; +0x40 is the callback used by the command's final handoff
-                0x26df488L,0x26df490L,0x289329cL,0x2893224L,0x2893234L,0x289727cL,0x2740e50L,
+                0x26df490L,0x289329cL,0x2893224L,0x2893234L,0x289727cL,0x2740e50L,
                 // Immediate callee of the command's entity/property finalization helper
                 0x288b4fcL,0x1f07cecL,0x1f00470L,0x1f7fcb4L,0x1f7fc80L,
                 // Context lookup and final entity operation called by 0x288b4fc
@@ -114,6 +114,8 @@ jobs:
                 0x2037f7cL,0x1f38150L,0x1e6f504L,0x184ef74L,
                 0x1a3cba0L,0x1a3ca88L,0x1a3caccL,0x1a3c660L,0x1a3c670L,0x1e11e34L,0x1e17790L,0x1e12a34L
               };
+              Function overlap=fn(toAddr(0x26df490L));
+              if(overlap!=null){println("[SPLIT] remove containing entry "+hx(overlap.getEntryPoint())+" to expose vtable entry 0x26df490");currentProgram.getFunctionManager().removeFunction(overlap.getEntryPoint());}
               DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
                 out.println("Finish dispatch leaf trace; focus on 0x2743178 -> 0x27495ac / 0x273875c and block-record append candidate 0x2037f7c.");
