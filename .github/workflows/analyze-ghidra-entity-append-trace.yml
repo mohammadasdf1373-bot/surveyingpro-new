@@ -164,17 +164,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add analysis-output/entity-append-xref-trace.txt analysis-output/entity-append-xref.log analysis-output/entity-append-xref-script.log
-          git commit -m "Publish focused polyline entity append xref trace" || echo "No report changes"
-          git pull --rebase origin main
-          git push
-      - name: Publish focused trace
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/entity-append-xref-trace.txt analysis-output/entity-append-xref.log analysis-output/entity-append-xref-script.log
-          git commit -m "Publish focused polyline entity append trace" || echo "No report changes"
-          git pull --rebase origin main
-          git push
+          git commit -m "Publish focused entity append trace" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then
+              echo "Report publication succeeded on attempt $attempt"
+              break
+            fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 3))
+          done
       - name: Upload focused trace
         uses: actions/upload-artifact@v4
         with:
