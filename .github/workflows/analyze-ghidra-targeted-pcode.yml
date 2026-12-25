@@ -83,6 +83,16 @@ jobs:
                       if (!active.isEmpty() && m.find()) seeds.put(Long.parseUnsignedLong(m.group(1),16),active);
                   }
 
+                  long[] lifecycleSeeds = {
+                      0x2742140L, 0x2743178L, 0x2740af4L, 0x2744518L,
+                      0x2745494L, 0x2740570L, 0x274495acL, 0x273875cL,
+                      0x272a4e4L, 0x27453fcL, 0x27349fcL, 0x273695cL,
+                      0x2745608L, 0x27348b8L, 0x2735978L, 0x2730688L,
+                      0x2735e30L, 0x2744d58L, 0x274583cL, 0x27418fcL,
+                      0x27419b8L, 0x273ff90L, 0x2740374L
+                  };
+                  for (long value : lifecycleSeeds) seeds.put(value, "FinishCloseCancelLifecycle");
+
                   DecompInterface decomp = new DecompInterface();
                   DecompileOptions opts = new DecompileOptions();
                   decomp.setOptions(opts);
@@ -109,7 +119,7 @@ jobs:
                   LinkedHashSet<String> indirectOps = new LinkedHashSet<>();
                   LinkedHashSet<String> failures = new LinkedHashSet<>();
                   int processed = 0;
-                  final int MAX_FUNCTIONS = 180;
+                  final int MAX_FUNCTIONS = 220;
                   final int MAX_DEPTH = 2;
 
                   try (PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))) {
@@ -212,6 +222,23 @@ jobs:
                               }
                           }
                           out.println("[INSTRUCTION COUNT] " + instructionCount);
+                      }
+
+                      out.println("\n===== INCOMING REFERENCES TO SEEDS =====");
+                      for (String seedKey : seedKeys) {
+                          Address target = toAddr(Long.parseUnsignedLong(seedKey.substring(2), 16));
+                          Function targetFunction = resolve(target);
+                          if (targetFunction != null) target = targetFunction.getEntryPoint();
+                          ReferenceIterator refs = currentProgram.getReferenceManager().getReferencesTo(target);
+                          int refCount = 0;
+                          while (refs.hasNext() && refCount < 80) {
+                              Reference ref = refs.next();
+                              Function caller = getFunctionContaining(ref.getFromAddress());
+                              out.println("[INREF] " + seedKey + " <- " + hx(ref.getFromAddress()) +
+                                  " type=" + ref.getReferenceType() + " caller=" +
+                                  (caller == null ? "<no-function>" : safe(caller.getName()) + " @ " + hx(caller.getEntryPoint())));
+                              refCount++;
+                          }
                       }
 
                       out.println("\n===== DIRECT CALL EDGES =====");
