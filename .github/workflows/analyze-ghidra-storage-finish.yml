@@ -102,7 +102,8 @@ jobs:
                 if(!active.isEmpty() && m.find()) seeds.put(Long.parseUnsignedLong(m.group(1),16),active);
               }
               LinkedHashMap<String,String> targets=new LinkedHashMap<>();
-              targets.put("0x273ff90","LineJig vertex-array append candidate");\n              targets.put("0x2740374","Direct caller of 0x273FF90 from prior instruction-flow graph");
+              targets.put("0x273ff90","LineJig vertex-array append candidate");
+              targets.put("0x2740374","Direct caller of 0x273FF90 from prior instruction-flow graph");
               targets.put("0x273f084","LineJig array erase candidate");
               targets.put("0x273f6b0","LineJig array compaction candidate");
               targets.put("0x273f3fc","LineJig array copy/reset candidate");
@@ -129,7 +130,8 @@ jobs:
                   int n=0;
                   while(refs.hasNext() && n<120) {
                     Reference r=refs.next(); n++;
-                    Function caller=fn(r.getFromAddress());\n                    if(caller==null) { try { Address ca=r.getFromAddress(); if(getInstructionAt(ca)==null) disassemble(ca); caller=fn(ca); } catch(Exception ignored) {} }
+                    Function caller=fn(r.getFromAddress());
+                    if(caller==null) { try { Address ca=r.getFromAddress(); if(getInstructionAt(ca)==null) disassemble(ca); caller=fn(ca); } catch(Exception ignored) {} }
                     out.println("[XREF-TO-TARGET] "+hx(r.getFromAddress())+" type="+r.getReferenceType()+" caller="+(caller==null?"<unknown>":caller.getName()+" @ "+hx(caller.getEntryPoint())));
                     if(caller!=null) selected.put(hx(caller.getEntryPoint()),caller);
                   }
