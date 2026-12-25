@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-polyline-db-callgraph
+  group: ghidra-polyline-db-callgraph-v2
   cancel-in-progress: false
 
 jobs:
@@ -108,7 +108,10 @@ jobs:
                 0x18452fcL,0x1845ca4L,0x1848bf0L,0x184b410L,0x184efe8L,
                 0x18972bcL,0x1897440L,0x1897670L,0x1897a5cL,0x18981e8L,0x189ba10L,
                 0x1a3cba0L,0x1a3ca88L,0x1a3caccL,0x1b9a464L,0x1b9e120L,
-                0x207b468L,0x207b4d4L,0x207b504L,0x1f3aa30L
+                0x207b468L,0x207b4d4L,0x207b504L,0x1f3aa30L,
+                0x2750504L,0x1f386e0L,0x289727cL,0x28951c0L,0x288b4fcL,0x29a3d1cL,
+                0x19498ccL,0x213c300L,0x213b56cL,0x27df6acL,0x27df4acL,0x27df4b4L,
+                0x27df9c8L,0x27df5acL,0x27df6f0L,0x27dfe18L,0x29972d4L,0x29972dcL
               };
               DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
