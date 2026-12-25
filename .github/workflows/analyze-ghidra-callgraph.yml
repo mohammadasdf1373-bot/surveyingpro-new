@@ -181,6 +181,83 @@ jobs:
               }
           }
           JAVA
+      - name: Create full-analysis target decompiler
+        run: |
+          cat > ghidra_scripts/CallGraphTargetDecompile.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.symbol.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class CallGraphTargetDecompile extends GhidraScript {
+              private String hex(Address a) { return "0x" + a.toString().replaceFirst("^0+", "").toLowerCase(); }
+              public void run() throws Exception {
+                  long[] targets = {
+                      0x26df488L,0x26df490L,0x274096cL,0x2740af4L,0x2740b20L,
+                      0x27419b8L,0x27418a4L,0x273ff90L,0x273f6b0L,0x2897270L,
+                      0x2893240L,0x28951c0L,0x288b4fcL,0x29a3d1cL,0x19498ccL,
+                      0x213c300L,0x2701378L,0x2701510L,0x1d8b3e4L,0x1b6b7b8L,
+                      0x1b43aa0L,0x1b435c8L,0x277d248L,0x29efac8L,0x188fa2cL,
+                      0x2037f7cL,0x1f38150L
+                  };
+                  DecompInterface dc = new DecompInterface();
+                  dc.setOptions(new DecompileOptions());
+                  dc.toggleCCode(true);
+                  dc.toggleSyntaxTree(true);
+                  dc.openProgram(currentProgram);
+                  LinkedHashMap<String,Function> funcs = new LinkedHashMap<>();
+                  LinkedHashMap<String,LinkedHashSet<String>> aliases = new LinkedHashMap<>();
+                  try (PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))) {
+                      for (long value : targets) {
+                          Address a = toAddr(value);
+                          Function f = getFunctionContaining(a);
+                          if (f == null) f = getFunctionAt(a);
+                          out.println("[TARGET] " + hex(a) + " -> " + (f == null ? "<no-function>" : f.getName()+" entry="+hex(f.getEntryPoint())+" offset=0x"+Long.toHexString(a.subtract(f.getEntryPoint()))));
+                          if (f != null) {
+                              String key = hex(f.getEntryPoint());
+                              funcs.put(key,f);
+                              aliases.computeIfAbsent(key,k->new LinkedHashSet<>()).add(hex(a));
+                          }
+                      }
+                      out.println("\n[FUNCTION DECOMPILATIONS] unique_functions="+funcs.size());
+                      for (Map.Entry<String,Function> entry : funcs.entrySet()) {
+                          monitor.checkCancelled();
+                          Function f = entry.getValue();
+                          out.println("\n===== FUNCTION " + entry.getKey() + " " + f.getName() + " =====");
+                          out.println("[ALIASES] " + String.join(",",aliases.get(entry.getKey())));
+                          out.println("[SIZE] " + f.getBody().getNumAddresses());
+                          ReferenceIterator ri = currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());
+                          int n=0;
+                          while (ri.hasNext() && n<120) {
+                              Reference ref=ri.next();
+                              Function caller=getFunctionContaining(ref.getFromAddress());
+                              out.println("[XREF] "+hex(ref.getFromAddress())+" "+ref.getReferenceType()+" caller="+(caller==null?"<no-function>":caller.getName()+"@"+hex(caller.getEntryPoint())));
+                              n++;
+                          }
+                          DecompileResults dr=dc.decompileFunction(f,120,monitor);
+                          if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null) {
+                              out.println("[DECOMPILE-ERROR] "+(dr==null?"null":dr.getErrorMessage()));
+                              continue;
+                          }
+                          out.println("[C]\n"+dr.getDecompiledFunction().getC());
+                          InstructionIterator it=currentProgram.getListing().getInstructions(f.getBody(),true);
+                          while(it.hasNext()) {
+                              Instruction ins=it.next();
+                              for(Reference ref:currentProgram.getReferenceManager().getReferencesFrom(ins.getAddress())) {
+                                  if(ref.getReferenceType().isCall()) out.println("[CALLREF] "+hex(ins.getAddress())+" -> "+hex(ref.getToAddress())+" "+ref.getReferenceType());
+                              }
+                          }
+                      }
+                      out.println("\n[END]");
+                  } finally {
+                      dc.dispose();
+                  }
+              }
+          }
+          JAVA
       - name: Run targeted call graph analysis
         run: |
           mkdir -p /tmp/ghidra-project
@@ -192,6 +269,8 @@ jobs:
             -postScript PolylineLineCallGraph.java \
               "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" \
               "$GITHUB_WORKSPACE/analysis-output/polyline-line-callgraph.txt" \
+            -postScript CallGraphTargetDecompile.java \
+              "$GITHUB_WORKSPACE/analysis-output/polyline-callgraph-target-decomp.txt" \
             -deleteProject \
             -log "$GITHUB_WORKSPACE/analysis-output/callgraph-analysis.log" \
             -scriptlog "$GITHUB_WORKSPACE/analysis-output/callgraph-script.log"
@@ -201,7 +280,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/polyline-line-callgraph.txt analysis-output/callgraph-analysis.log analysis-output/callgraph-script.log
+          git add analysis-output/polyline-line-callgraph.txt analysis-output/polyline-callgraph-target-decomp.txt analysis-output/callgraph-analysis.log analysis-output/callgraph-script.log
           git commit -m "Add Polyline, Line and Database call graph analysis" || echo "No report changes"
           for attempt in 1 2 3; do
             git fetch origin main
@@ -223,6 +302,7 @@ jobs:
           name: polyline-line-callgraph
           path: |
             analysis-output/polyline-line-callgraph.txt
+            analysis-output/polyline-callgraph-target-decomp.txt
             analysis-output/callgraph-analysis.log
             analysis-output/callgraph-script.log
           if-no-files-found: error
