@@ -1,5 +1,5 @@
 Global raw AArch64 virtual-call scan for selected vtable slots
-Verified Itanium ABI address-point offsets (subtract the two header words): OdDbBlockTableRecordImpl address point 0x33eb880, slot 0x33eba18 => +0x198 target 0x2037f7c; OdDbPolyline address point 0x342f290, slot 0x342f3a8 => +0x118 target 0x1f38150; OdDbDatabaseImpl address point 0x3443030, slot 0x3443140 => +0x110 target 0x207b468.
+Verified Itanium ABI address-point offsets (subtract the two header words): OdDbBlockTableRecordImpl address point 0x33eb880, slot 0x33eba18 => +0x198 target 0x2037f7c; OdDbPolyline address point 0x342f290, slot 0x342f3a8 => +0x118 target 0x1f38150; OdDbDatabaseImpl address point 0x3443030, slot 0x3443140 => +0x110 target 0x207b468; OdDbBlockTableRecord address point 0x3411138, slot 0x34113f0 => +0x2b8 target 0x1e0a92c.
 [BLOCK] segment_0.1 start=00100000 size=456
 [BLOCK] .note.gnu.build-id start=001001c8 size=36
 [BLOCK] .hash start=001001f0 size=10676
@@ -63,8 +63,12 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf90013f5 0xaa0003f4 0xf9408842 0xaa0103f5 0xd63f0040 0x2a0003f3
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x2 load=0x9b7b34 call=0x9b7b38 caller=<function-not-defined>
 [WORDS] 0xb40001e0 0xf9400002 0xf9408842 0xd63f0040 0x2a0003f4
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x9b7c3c call=0x9b7c40 caller=<function-not-defined>
+[WORDS] 0xb40001e0 0xf9400002 0xf9415c42 0xd63f0040 0x2a0003f4
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x9bc38c call=0x9bc390 caller=<function-not-defined>
 [WORDS] 0xb4000120 0xf9400002 0xf9408c42 0xd63f0040 0xf9401bf7
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x9d526c call=0x9d5278 caller=<function-not-defined>
+[WORDS] 0xaa1603e1 0xaa1503e0 0xf9415c42 0xfd002ba0 0xfd002fa0 0xd63f0040 0xaa1303e0
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x4 load=0x9f3028 call=0x9f302c caller=<function-not-defined>
 [WORDS] 0xf9400004 0xb943d403 0xf9408c84 0xd63f0080 0xf9002660
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x4 load=0x9f3048 call=0x9f304c caller=<function-not-defined>
@@ -223,12 +227,26 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xfd4002c0 0xaa1303e1 0xf9408c42 0xd63f0040 0xf940f3a2
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x10e22f8 call=0x10e2300 caller=<function-not-defined>
 [WORDS] 0xf94002c1 0xaa1603e0 0xf9408c22 0xf9406c35 0xd63f0040 0x90012a80
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x11dc060 call=0x11dc06c caller=<function-not-defined>
+[WORDS] 0xaa1603e1 0xaa1503e0 0xf9415c42 0xfd002ba0 0xfd002fa0 0xd63f0040 0xaa1303e0
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x12148f0 call=0x12148f4 caller=<function-not-defined>
+[WORDS] 0xf9400042 0xaa0103f3 0xf9415c42 0xd63f0040 0x39404281
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x121f4e4 call=0x121f4ec caller=<function-not-defined>
 [WORDS] 0xb4fff1c0 0xf9400001 0xf9408c22 0xf9406c36 0xd63f0040 0xf0012080
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x1230000 call=0x1230004 caller=<function-not-defined>
 [WORDS] 0xf9400261 0xaa1303e0 0xf9408821 0xd63f0020 0x53001c00
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x14b947c call=0x14b9480 caller=<function-not-defined>
+[WORDS] 0xa8c27bfd 0xd65f03c0 0xf9415c01 0xd63f0020 0xf9408a62
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x3 load=0x14ba2c0 call=0x14ba2c8 caller=<function-not-defined>
 [WORDS] 0xaa1403e0 0x2a1603e1 0xf9408883 0x9100c3a2 0xd63f0060 0xa94153f3
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x14c94d8 call=0x14c94e0 caller=<function-not-defined>
+[WORDS] 0x12800000 0x17ffffec 0xf9415e61 0xaa1303e0 0xd63f0020 0x34fffce0
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x14c96a8 call=0x14c96b0 caller=<function-not-defined>
+[WORDS] 0xb9027a60 0x372ffa41 0xf9415e61 0xaa1303e0 0xd63f0020 0x34000500
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x14c98ec call=0x14c98f4 caller=<function-not-defined>
+[WORDS] 0xa8c47bfd 0xd65f03c0 0xf9415e61 0xaa1303e0 0xd63f0020 0x340005a0
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x14c9df8 call=0x14c9dfc caller=<function-not-defined>
+[WORDS] 0x7100083f 0x54000060 0xf9415c01 0xd63f0020 0xf941a282
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x4 load=0x167f914 call=0x167f920 caller=<function-not-defined>
 [WORDS] 0x91004062 0x910003fd 0xf9408c24 0xaa0303e1 0xf9401063 0xd63f0080 0xa8c17bfd
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x168dfc8 call=0x168dfcc caller=<function-not-defined>
@@ -237,6 +255,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf9401002 0xaa0003f3 0xf9408c42 0xd63f0040 0x2a0003e1
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x1 load=0x168e250 call=0x168e254 caller=<function-not-defined>
 [WORDS] 0xf9401001 0xaa0003f3 0xf940cc21 0xd63f0020 0x2a0003e1
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x168efa4 call=0x168efa8 caller=<function-not-defined>
+[WORDS] 0xf9401002 0xaa0003f3 0xf9415c42 0xd63f0040 0x2a0003e1
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x17aa4c4 call=0x17aa4c8 caller=<function-not-defined>
 [WORDS] 0xf9400001 0x910483a8 0xf9408c21 0xd63f0020 0xf94063a0
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x17d57a8 call=0x17d57ac caller=<function-not-defined>
@@ -255,6 +275,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408c21 0xd63f0020 0xa8c17bfd
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1819314 call=0x1819318 caller=<function-not-defined>
 [WORDS] 0xaa0203e0 0xf9400042 0xf940cc42 0xd63f0040 0xa8c17bfd
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x181cb88 call=0x181cb90 caller=<function-not-defined>
+[WORDS] 0xf9400283 0xaa1503e1 0xf9415c42 0xf9416077 0xd63f0040 0x2a0003e2
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x18278a0 call=0x18278a4 caller=<function-not-defined>
 [WORDS] 0xf9400281 0xaa1403e0 0xf9408c21 0xd63f0020 0x7101927f
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1827908 call=0x182790c caller=<function-not-defined>
@@ -351,6 +373,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408c21 0xd63f0020 0xaa1503e8
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x187ea7c call=0x187ea80 caller=<function-not-defined>
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408c21 0xd63f0020 0x17ffff96
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x18890c0 call=0x18890c4 caller=<function-not-defined>
+[WORDS] 0xaa0103e0 0xf9400021 0xf9415c21 0xd63f0020 0x53001c03
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x1 load=0x18934ac call=0x18934b0 caller=<function-not-defined>
 [WORDS] 0x940c8a24 0xf9400001 0xf940cc21 0xd63f0020 0xaa0003f5
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x1 load=0x1895c34 call=0x1895c38 caller=<function-not-defined>
@@ -379,6 +403,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa1303e0 0xaa1403e1 0xf940cc42 0xd63f0040 0x1e604008
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x18cf484 call=0x18cf488 caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0xaa1403e1 0xf9408c42 0xd63f0040 0x1e604008
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x18cffc8 call=0x18cffcc caller=<function-not-defined>
+[WORDS] 0xaa1303e0 0xaa1403e1 0xf9415c42 0xd63f0040 0x53001c14
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x18e7e90 call=0x18e7e94 caller=<function-not-defined>
 [WORDS] 0xf9006e80 0xaa1303e0 0xf9408c21 0xd63f0020 0xf9007280
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x18e7f78 call=0x18e7f7c caller=<function-not-defined>
@@ -391,6 +417,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa1403e0 0x2a1603e1 0xf9408c42 0xd63f0040 0xf94002e2
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x190eb5c call=0x190eb64 caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0xf9400282 0xf9408821 0xf9415c53 0xd63f0020 0xaa0003e1
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x3 load=0x191b0b4 call=0x191b0c0 caller=<function-not-defined>
+[WORDS] 0xaa1403e0 0xf94057a2 0xf9415c63 0x8b020021 0x52800002 0xd63f0060 0xf94022a1
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x2 load=0x1923bc0 call=0x1923bc4 caller=<function-not-defined>
 [WORDS] 0xf9400042 0xaa0803f3 0xf9408842 0xd63f0040 0xf9000260
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x3 load=0x1923c08 call=0x1923c0c caller=<function-not-defined>
@@ -587,6 +615,10 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf9400002 0xf9000fa1 0xf9408842 0xd63f0040 0xf9400fa1
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x19bdcf8 call=0x19bdcfc caller=<function-not-defined>
 [WORDS] 0xf9400002 0xf9000fa1 0xf9408c42 0xd63f0040 0xf9400fa1
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x19be670 call=0x19be674 caller=<function-not-defined>
+[WORDS] 0x910003fd 0xf9400002 0xf9415c42 0xd63f0040 0xa8c17bfd
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x3 load=0x19be980 call=0x19be984 caller=<function-not-defined>
+[WORDS] 0x910003fd 0xf9400003 0xf9415c63 0xd63f0060 0xa8c17bfd
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x19f6aac call=0x19f6ab0 caller=<function-not-defined>
 [WORDS] 0xaa1503e0 0x52800001 0xf9408c42 0xd63f0040 0xf94006b4
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x19fcb08 call=0x19fcb0c caller=<function-not-defined>
@@ -749,6 +781,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf9400002 0xf9400a61 0xf940cc42 0xd63f0040 0xf9400282
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1b106e8 call=0x1b106ec caller=<function-not-defined>
 [WORDS] 0xaa1403e0 0xaa1703e1 0xf940cc42 0xd63f0040 0xaa1703e0
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x1b13594 call=0x1b13598 caller=<function-not-defined>
+[WORDS] 0xaa1303e0 0xaa1703e1 0xf9415c42 0xd63f0040 0xaa1303e0
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x1b18f28 call=0x1b18f2c caller=<function-not-defined>
 [WORDS] 0x8b17001c 0xaa1403e0 0xf9408821 0xd63f0020 0xf9000780
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1b1aadc call=0x1b1aae0 caller=<function-not-defined>
@@ -809,6 +843,10 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa0403e0 0xf9400084 0xf9408c84 0xd63f0080 0xf940029b
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x3 load=0x1b81ba0 call=0x1b81ba4 caller=<function-not-defined>
 [WORDS] 0xaa0303e0 0xf9400063 0xf9408863 0xd63f0060 0xf940029b
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1ba0944 call=0x1ba0948 caller=<function-not-defined>
+[WORDS] 0xf9400281 0xaa1403e0 0xf9415c21 0xd63f0020 0xf9401bb4
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x1bb2bb4 call=0x1bb2bb8 caller=<function-not-defined>
+[WORDS] 0xf9400002 0x2a1703e1 0xf9415c42 0xd63f0040 0x910143a8
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1bb5470 call=0x1bb547c caller=<function-not-defined>
 [WORDS] 0xb4000200 0xf9400001 0xf940cc22 0x9000d601 0xf941d021 0xd63f0040 0xf9400262
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1bbe0c0 call=0x1bbe0cc caller=<function-not-defined>
@@ -981,6 +1019,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xb4000200 0xf9400001 0xf940cc22 0xb000d401 0xf941d021 0xd63f0040 0xf9400282
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1bf5318 call=0x1bf5324 caller=<function-not-defined>
 [WORDS] 0xb4000200 0xf9400001 0xf940cc22 0x9000d401 0xf941d021 0xd63f0040 0xf9400282
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x1bf5508 call=0x1bf550c caller=<function-not-defined>
+[WORDS] 0xaa0203e0 0xf9400042 0xf9415c42 0xd63f0040 0xf9400263
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1bf5920 call=0x1bf592c caller=<function-not-defined>
 [WORDS] 0xb40002c0 0xf9400001 0xf940cc22 0x9000d401 0xf941d021 0xd63f0040 0xf9400382
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1bf5ea8 call=0x1bf5eb4 caller=<function-not-defined>
@@ -1771,12 +1811,26 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa1303e0 0xaa1603e1 0xf940cc42 0xd63f0040 0xf9400281
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1dbdc8c call=0x1dbdc90 caller=<function-not-defined>
 [WORDS] 0xf94002e1 0xaa1703e0 0xf9408c21 0xd63f0020 0xf94002e1
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1dc1ad4 call=0x1dc1ad8 caller=<function-not-defined>
+[WORDS] 0xaa1903e8 0xaa1303e0 0xf9415c21 0xd63f0020 0xf9402ba0
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1dd4288 call=0x1dd428c caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0x54000acd 0xf9408c21 0xd63f0020 0xf9008280
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x1def668 call=0x1def66c caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0x39433681 0xf9408c42 0xd63f0040 0xf9400263
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1def718 call=0x1def71c caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0x39440281 0xf940cc42 0xd63f0040 0xf9400262
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1def968 call=0x1def96c caller=<function-not-defined>
+[WORDS] 0xaa1303e0 0x1e6e1000 0xf9415c21 0xd63f0020 0x17ffffc9
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1def980 call=0x1def984 caller=<function-not-defined>
+[WORDS] 0xaa1303e0 0x1e6c1000 0xf9415c21 0xd63f0020 0x17ffffc3
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1def998 call=0x1def99c caller=<function-not-defined>
+[WORDS] 0xaa1303e0 0x1e6a1000 0xf9415c21 0xd63f0020 0x17ffffbd
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1def9b0 call=0x1def9b4 caller=<function-not-defined>
+[WORDS] 0xaa1303e0 0x1e681000 0xf9415c21 0xd63f0020 0x17ffffb7
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1def9c8 call=0x1def9cc caller=<function-not-defined>
+[WORDS] 0xaa1303e0 0x9e6703e0 0xf9415c21 0xd63f0020 0x17ffffb1
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1def9e0 call=0x1def9e4 caller=<function-not-defined>
+[WORDS] 0xaa1303e0 0x1e601000 0xf9415c21 0xd63f0020 0x17ffffab
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1e13748 call=0x1e1374c caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0x9101e2e1 0xf940cc42 0xd63f0040 0x17ffffc4
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1e139c8 call=0x1e139cc caller=<function-not-defined>
@@ -1911,14 +1965,28 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa1303e0 0xaa1703e1 0xf940cc42 0xd63f0040 0x17ffffad
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1e9759c call=0x1e975a0 caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0x9107e281 0xf940cc42 0xd63f0040 0x17ffffa7
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1e98838 call=0x1e9883c caller=<function-not-defined>
+[WORDS] 0xaa1403e0 0x910123a8 0xf9415c21 0xd63f0020 0xf940d2c0
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1e98864 call=0x1e9886c caller=<function-not-defined>
+[WORDS] 0xaa1503e0 0xf94002c2 0xf9415c21 0xf9405055 0xd63f0020 0xf9402ba3
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1e98b50 call=0x1e98b54 caller=<function-not-defined>
+[WORDS] 0x910183a8 0xaa1303e0 0xf9415c21 0xd63f0020 0xf94033a0
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x1e991c8 call=0x1e991cc caller=<function-not-defined>
 [WORDS] 0xaa0203e0 0xf9400042 0xf9408c42 0xd63f0040 0xf9400281
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1e999cc call=0x1e999d0 caller=<function-not-defined>
+[WORDS] 0xaa1303e8 0xaa1403e0 0xf9415c21 0xd63f0020 0xf9400261
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1e9a688 call=0x1e9a68c caller=<function-not-defined>
+[WORDS] 0x910103a8 0xaa1703e0 0xf9415c21 0xd63f0020 0xf94023b4
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x3 load=0x1e9c6d0 call=0x1e9c6d4 caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0xf9400263 0xf9408c63 0xd63f0060 0xf940d354
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1e9c8d4 call=0x1e9c8d8 caller=<function-not-defined>
+[WORDS] 0xaa1403e8 0xaa1303e0 0xf9415c21 0xd63f0020 0xf9400280
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x2 load=0x1ea2430 call=0x1ea2434 caller=<function-not-defined>
 [WORDS] 0xaa0203e0 0xf9400042 0xf9408842 0xd63f0040 0xf940d2a2
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1ea24cc call=0x1ea24d0 caller=<function-not-defined>
 [WORDS] 0xf9400261 0xaa1303e0 0xf9408c21 0xd63f0020 0xf9400261
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1ea31a8 call=0x1ea31ac caller=<function-not-defined>
+[WORDS] 0xaa1c03e8 0xf9400001 0xf9415c21 0xd63f0020 0xf9400382
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x3 load=0x1ea4970 call=0x1ea4974 caller=<function-not-defined>
 [WORDS] 0xaa0303e0 0xf9400063 0xf9408c63 0xd63f0060 0xf940d280
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1ea8828 call=0x1ea882c caller=<function-not-defined>
@@ -1941,6 +2009,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa1603e0 0xf9400321 0xf9408c42 0xd63f0040 0xf94002c1
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x1eb5258 call=0x1eb5260 caller=<function-not-defined>
 [WORDS] 0xaa1603e0 0xf9400443 0xf9408ca2 0x39074864 0xd63f0040 0xf9400283
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1ebbaa0 call=0x1ebbaa4 caller=<function-not-defined>
+[WORDS] 0xaa1803e8 0xaa1303e0 0xf9415c21 0xd63f0020 0xf9400316
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x1ec8224 call=0x1ec8228 caller=<function-not-defined>
 [WORDS] 0xaa0203e0 0xf9400042 0xf9408c42 0xd63f0040 0xf94023a0
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x2 load=0x1ec8510 call=0x1ec8514 caller=<function-not-defined>
@@ -1967,10 +2037,14 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa1303e0 0x91044281 0xf940cc42 0xd63f0040 0x17fffe5b
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1ed0554 call=0x1ed0558 caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0xaa1703e1 0xf940cc42 0xd63f0040 0x17ffffd5
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1ed0aa4 call=0x1ed0aa8 caller=<function-not-defined>
+[WORDS] 0xf9400261 0xaa1303e0 0xf9415c21 0xd63f0020 0x2a0003e1
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1ed0c94 call=0x1ed0c9c caller=<function-not-defined>
 [WORDS] 0xa94016a4 0xaa1303e0 0xf9408c21 0xa9001444 0xd63f0020 0xf9400261
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1ed0cac call=0x1ed0cb0 caller=<function-not-defined>
 [WORDS] 0xf9008280 0xaa1303e0 0xf9408c21 0xd63f0020 0xf9008680
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1ed5b48 call=0x1ed5b4c caller=<function-not-defined>
+[WORDS] 0xf9400261 0xaa1303e0 0xf9415c21 0xd63f0020 0x53001c15
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1ed904c call=0x1ed9050 caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0xf9403fa1 0xf940cc42 0xd63f0040 0xf9400261
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1ed9194 call=0x1ed9198 caller=<function-not-defined>
@@ -2071,6 +2145,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0x52800003 0xf9400004 0xf9408884 0xd63f0080 0xaa1503e0
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1f50bf0 call=0x1f50bf4 caller=<function-not-defined>
 [WORDS] 0x9105e3b6 0xaa1603e8 0xf9408c21 0xd63f0020 0xaa1703e0
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1f51564 call=0x1f51568 caller=<function-not-defined>
+[WORDS] 0xb40023a0 0xf9400001 0xf9415c21 0xd63f0020 0x53001c00
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x3 load=0x1f5b5d0 call=0x1f5b5d8 caller=<function-not-defined>
 [WORDS] 0xf94002a1 0x52800022 0xf9408c63 0xf9400421 0xd63f0060 0xf9400280
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1f62624 call=0x1f62628 caller=<function-not-defined>
@@ -2085,6 +2161,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf9009300 0xaa1303e0 0xf9408c21 0xd63f0020 0xf9008300
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x1f71dc4 call=0x1f71dc8 caller=<function-not-defined>
 [WORDS] 0xaa1803e0 0xaa1703e1 0xf9408c42 0xd63f0040 0xf94002e1
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1f71f38 call=0x1f71f3c caller=<function-not-defined>
+[WORDS] 0xd63f0020 0xf9400001 0xf9415c21 0xd63f0020 0x53001c00
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1f76508 call=0x1f7650c caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0xaa1b03e1 0xf940cc42 0xd63f0040 0xf9400301
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1f78af4 call=0x1f78af8 caller=<function-not-defined>
@@ -2159,6 +2237,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa1603e8 0xf9400001 0xf9408c21 0xd63f0020 0xb94002c1
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x1fac5a4 call=0x1fac5a8 caller=<function-not-defined>
 [WORDS] 0xaa1903e0 0xf9400381 0xf9408c42 0xd63f0040 0xaa1403e0
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1fac8c0 call=0x1fac8c4 caller=<function-not-defined>
+[WORDS] 0xd63f0020 0xf9400001 0xf9415c21 0xd63f0020 0x53001c00
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1facb70 call=0x1facb74 caller=<function-not-defined>
 [WORDS] 0xf9400001 0xaa0003f3 0xf9408c21 0xd63f0020 0x79423780
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x1fadb98 call=0x1fadb9c caller=<function-not-defined>
@@ -2199,6 +2279,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa0203e0 0xf9400042 0xf9408842 0xd63f0040 0x2a0003f4
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x1 load=0x1fcb744 call=0x1fcb748 caller=<function-not-defined>
 [WORDS] 0xaa0103e0 0xf9400021 0xf940cc21 0xd63f0020 0x2a0003f5
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x6 load=0x1fcc248 call=0x1fcc24c caller=<function-not-defined>
+[WORDS] 0xf9402ba4 0xf9402fa5 0xf9415cc6 0xd63f00c0 0x2a0003f4
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1fcfad8 call=0x1fcfadc caller=<function-not-defined>
 [WORDS] 0xb90006e0 0xaa1403e0 0xf9408c21 0xd63f0020 0x110006d6
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1fd0a10 call=0x1fd0a14 caller=<function-not-defined>
@@ -2219,10 +2301,16 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf9400261 0xaa1303e0 0xf9408c21 0xd63f0020 0xf9400262
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1fea3e8 call=0x1fea3ec caller=<function-not-defined>
 [WORDS] 0x390a8a80 0xaa1303e0 0xf9408c21 0xd63f0020 0xf9400261
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1feb570 call=0x1feb574 caller=<function-not-defined>
+[WORDS] 0xb40044c0 0xf9400001 0xf9415c21 0xd63f0020 0x53001c00
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x1fecf24 call=0x1fecf28 caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0xaa1903e1 0xf940cc42 0xd63f0040 0x17ffff9f
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1fee960 call=0x1fee964 caller=<function-not-defined>
+[WORDS] 0xb40004c0 0xf9400001 0xf9415c21 0xd63f0020 0x53001c00
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x1ffea28 call=0x1ffea2c caller=<function-not-defined>
 [WORDS] 0xf90077a2 0xaa0203f7 0xf9408c21 0xd63f0020 0xfd400a60
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x1fff484 call=0x1fff488 caller=<function-not-defined>
+[WORDS] 0xb40000c0 0xf9400001 0xf9415c21 0xd63f0020 0x53001c00
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x200205c call=0x2002060 caller=<function-not-defined>
 [WORDS] 0x910203b3 0xaa1303e8 0xf9408c21 0xd63f0020 0xfd408ea1
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x20079c8 call=0x20079cc caller=<function-not-defined>
@@ -2261,6 +2349,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa1303e0 0xaa1703e1 0xf940cc42 0xd63f0040 0x17ffff9c
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x202f828 call=0x202f82c caller=<function-not-defined>
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408821 0xd63f0020 0xf9400bf3
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x202ff90 call=0x202ff94 caller=<function-not-defined>
+[WORDS] 0xb4001200 0xf9400001 0xf9415c21 0xd63f0020 0x53001c00
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x20 load=0x2035b24 call=0x2035b30 caller=<function-not-defined>
 [WORDS] 0xfd00a740 0x9e6703e0 0xf9408814 0x370823f5 0xaa1a03e0 0xd63f0280 0x36001415
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x2043ebc call=0x2043ec0 caller=<function-not-defined>
@@ -2357,6 +2447,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf9400261 0xaa1303e0 0xf9408c21 0xd63f0020 0x910942fb
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x208c750 call=0x208c754 caller=<function-not-defined>
 [WORDS] 0xf9400261 0xaa1303e0 0xf9408c21 0xd63f0020 0xf94116e0
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x4 load=0x2098c3c call=0x2098c40 caller=<function-not-defined>
+[WORDS] 0xaa1303e0 0x2a1403e3 0xf9415c84 0xd63f0080 0xf9400261
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x20be260 call=0x20be264 caller=<function-not-defined>
 [WORDS] 0xf94002a1 0xaa1503e0 0xf9408c21 0xd63f0020 0xf9003fa0
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x20c8a7c call=0x20c8a80 caller=<function-not-defined>
@@ -2415,6 +2507,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf9400001 0xaa0003f7 0xf9408c21 0xd63f0020 0xf94002e2
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x20e78a8 call=0x20e78ac caller=<function-not-defined>
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408821 0xd63f0020 0xf9400bf3
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x20e7b24 call=0x20e7b28 caller=<function-not-defined>
+[WORDS] 0xf9400301 0xaa1803e0 0xf9415c21 0xd63f0020 0x53001c00
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x20e9230 call=0x20e9234 caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0x91050281 0xf940cc42 0xd63f0040 0xf9409e80
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x20e9250 call=0x20e9254 caller=<function-not-defined>
@@ -2467,6 +2561,10 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf9400261 0xaa1303e0 0xf9408c21 0xd63f0020 0xf9011f20
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x2110340 call=0x2110344 caller=<function-not-defined>
 [WORDS] 0xaa1303e0 0xaa1703e1 0xf940cc42 0xd63f0040 0x17ffffd8
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x3 load=0x2138dfc call=0x2138e00 caller=<function-not-defined>
+[WORDS] 0xaa1503e1 0x52800002 0xf9415c63 0xd63f0060 0xf9400263
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x3 load=0x2138f58 call=0x2138f5c caller=<function-not-defined>
+[WORDS] 0xaa1603e1 0x52800002 0xf9415c63 0xd63f0060 0xf9400281
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x213a4ec call=0x213a4f0 caller=<function-not-defined>
 [WORDS] 0xaa1503e0 0x8b374f17 0xf9408821 0xd63f0020 0xf8376b20
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x213a900 call=0x213a904 caller=<function-not-defined>
@@ -2481,6 +2579,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf9400001 0x3dc00ba0 0xf9408c21 0xd63f0020 0xf9401ba1
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x1 load=0x214eb18 call=0x214eb1c caller=<function-not-defined>
 [WORDS] 0xb4000260 0xf9400001 0xf940cc21 0xd63f0020 0x2a0003f4
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x6 load=0x2150630 call=0x2150638 caller=<function-not-defined>
+[WORDS] 0xf9401fa3 0xf94023a4 0xf9415cc6 0xf94027a5 0xd63f00c0 0x2a0003f4
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x2152ec0 call=0x2152ec4 caller=<function-not-defined>
 [WORDS] 0xf9400261 0xaa1303e0 0xf9408c21 0xd63f0020 0xf94002c1
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x2 load=0x2154604 call=0x2154608 caller=<function-not-defined>
@@ -2501,6 +2601,10 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf9400261 0xaa1303e0 0xf9408c21 0xd63f0020 0xaa1903e0
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x21724d4 call=0x21724d8 caller=<function-not-defined>
 [WORDS] 0xaa1403e0 0x54fffa60 0xf9408c21 0xd63f0020 0x17ffff8d
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x2183448 call=0x218344c caller=<function-not-defined>
+[WORDS] 0xaa0203e0 0xf9400042 0xf9415c42 0xd63f0040 0xaa1303e0
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x4 load=0x2197d5c call=0x2197d60 caller=<function-not-defined>
+[WORDS] 0xaa0403e0 0xf9400084 0xf9415c84 0xd63f0080 0xaa1303e0
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x4 load=0x2198c80 call=0x2198c8c caller=<function-not-defined>
 [WORDS] 0x910083a2 0xf9463673 0xf9408884 0xf9400265 0xf90017a5 0xd63f0080 0xf94017a2
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x4 load=0x219cbac call=0x219cbb0 caller=<function-not-defined>
@@ -2539,6 +2643,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa0203e0 0xf9400042 0xf9408842 0xd63f0040 0xa8c17bfd
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x2 load=0x21dac14 call=0x21dac18 caller=<function-not-defined>
 [WORDS] 0x910003fd 0xf9400002 0xf9408842 0xd63f0040 0xa8c17bfd
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x4 load=0x21e207c call=0x21e2080 caller=<function-not-defined>
+[WORDS] 0xaa0403e0 0xf9400084 0xf9415c84 0xd63f0080 0xaa1303e0
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x21f2ec8 call=0x21f2ecc caller=<function-not-defined>
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408821 0xd63f0020 0xa8c17bfd
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x21f2ef8 call=0x21f2efc caller=<function-not-defined>
@@ -2555,6 +2661,14 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408821 0xd63f0020 0xa8c17bfd
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x21fb530 call=0x21fb534 caller=<function-not-defined>
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408c21 0xd63f0020 0xa8c17bfd
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x5 load=0x2227114 call=0x2227118 caller=<function-not-defined>
+[WORDS] 0xaa0503e0 0xf94000a5 0xf9415ca5 0xd63f00a0 0xaa1303e0
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x222ec20 call=0x222ec24 caller=<function-not-defined>
+[WORDS] 0xaa0203e0 0xf9400042 0xf9415c42 0xd63f0040 0xa8c17bfd
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x6 load=0x2244eec call=0x2244ef0 caller=<function-not-defined>
+[WORDS] 0xaa0603e0 0xf94000c6 0xf9415cc6 0xd63f00c0 0xa8c17bfd
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x6 load=0x2247390 call=0x2247394 caller=<function-not-defined>
+[WORDS] 0x910003fd 0xf9400006 0xf9415cc6 0xd63f00c0 0xa8c17bfd
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x225da14 call=0x225da18 caller=<function-not-defined>
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408821 0xd63f0020 0xa8c17bfd
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x225da44 call=0x225da48 caller=<function-not-defined>
@@ -2617,6 +2731,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408821 0xd63f0020 0xa8c17bfd
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x22f1bac call=0x22f1bb0 caller=<function-not-defined>
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408c21 0xd63f0020 0xa8c17bfd
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x22f2018 call=0x22f201c caller=<function-not-defined>
+[WORDS] 0xaa0103e0 0xf9400021 0xf9415c21 0xd63f0020 0xa8c17bfd
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x22f2c78 call=0x22f2c84 caller=<function-not-defined>
 [WORDS] 0xaa1403e8 0xf9463673 0xf9408c21 0xf9400262 0xf90017a2 0xd63f0020 0xaa1403e0
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x22f4200 call=0x22f4204 caller=<function-not-defined>
@@ -2825,6 +2941,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xf9400002 0x52800061 0xf940cc42 0xd63f0040 0xf9400261
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x2 load=0x2577bc4 call=0x2577bc8 caller=<function-not-defined>
 [WORDS] 0xaa1703e0 0xf9400281 0xf9408842 0xd63f0040 0xf9400280
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x269ae18 call=0x269ae1c caller=<function-not-defined>
+[WORDS] 0xf9400261 0xaa1303e0 0xf9415c21 0xd63f0020 0x2a0003e1
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x1 load=0x26eb23c call=0x26eb240 caller=<function-not-defined>
 [WORDS] 0xaa0103e0 0xf9400021 0xf9408821 0xd63f0020 0xf9401e81
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x1 load=0x26eb254 call=0x26eb258 caller=<function-not-defined>
@@ -2857,6 +2975,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa0103e0 0xf9400021 0xf940cc21 0xd63f0020 0xaa1803e0
 [VIRTUAL_SLOT_CALL] target=0x2037f7c slot=0x198 reg=x1 load=0x275e514 call=0x275e518 caller=<function-not-defined>
 [WORDS] 0xf9400002 0x39079403 0xf940cc41 0xd63f0020 0xa8c17bfd
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x2 load=0x2763940 call=0x2763944 caller=<function-not-defined>
+[WORDS] 0xb9400261 0xf9400002 0xf9415c42 0xd63f0040 0xaa1403e0
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x278b460 call=0x278b464 caller=<function-not-defined>
 [WORDS] 0xaa0203e0 0xf9400042 0xf9408c42 0xd63f0040 0xf9400262
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x278b6a4 call=0x278b6a8 caller=<function-not-defined>
@@ -2899,6 +3019,8 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [WORDS] 0xaa0203e0 0xf9400042 0xf9408842 0xd63f0040 0x97fa595a
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x2 load=0x28e5eec call=0x28e5ef0 caller=<function-not-defined>
 [WORDS] 0xaa0203e0 0xf9400042 0xf9408842 0xd63f0040 0x97fa5721
+[VIRTUAL_SLOT_CALL] target=0x1e0a92c slot=0x2b8 reg=x1 load=0x29012b0 call=0x29012b4 caller=<function-not-defined>
+[WORDS] 0xb4000080 0xf9400001 0xf9415c21 0xd63f0020 0xaa1403e0
 [VIRTUAL_SLOT_CALL] target=0x1f38150 slot=0x118 reg=x2 load=0x291ed54 call=0x291ed58 caller=<function-not-defined>
 [WORDS] 0xf9400002 0xf9400a61 0xf9408c42 0xd63f0040 0x52800020
 [VIRTUAL_SLOT_CALL] target=0x207b468 slot=0x110 reg=x2 load=0x297b92c call=0x297b930 caller=<function-not-defined>
@@ -3095,5 +3217,5 @@ Verified Itanium ABI address-point offsets (subtract the two header words): OdDb
 [BLOCK] .eh_frame_hdr start=02c3ee70 size=861380
 [BLOCK] .eh_frame start=02d11338 size=5197832
 [BLOCK] .gcc_except_table start=03206340 size=1559860
-[SUMMARY] executable_ldr_candidates=8233 BTRImpl_0x198_calls=596 OdDbPolyline_0x118_calls=613 OdDbDatabaseImpl_0x110_calls=331 total_virtual_calls=1540
+[SUMMARY] executable_ldr_candidates=8625 BTRImpl_0x198_calls=596 OdDbPolyline_0x118_calls=613 OdDbDatabaseImpl_0x110_calls=331 BTR_0x2b8_calls=61 total_virtual_calls=1601
 [END]
