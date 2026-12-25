@@ -128,12 +128,12 @@ jobs:
         run: |
           mkdir -p /tmp/ghidra-project
           "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project DbImplFocused             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript DbImplFocused.java "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" "$GITHUB_WORKSPACE/analysis-output/db-impl-focused-trace-${GITHUB_RUN_ID}.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/db-impl-focused-${GITHUB_RUN_ID}.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/db-impl-focused-script-${GITHUB_RUN_ID}.log"
-          test -s analysis-output/db-impl-focused-trace.txt
+          test -s analysis-output/db-impl-focused-trace-${GITHUB_RUN_ID}.txt
       - name: Publish focused report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/db-impl-focused-trace.txt analysis-output/db-impl-focused.log analysis-output/db-impl-focused-script.log
+          git add analysis-output/db-impl-focused-trace-${GITHUB_RUN_ID}.txt analysis-output/db-impl-focused-${GITHUB_RUN_ID}.log analysis-output/db-impl-focused-script-${GITHUB_RUN_ID}.log
           git commit -m "Trace focused database implementation vtables" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
@@ -142,11 +142,12 @@ jobs:
             sleep $((attempt * 3))
           done
       - name: Upload focused report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: db-impl-focused-trace
           path: |
-            analysis-output/db-impl-focused-trace.txt
-            analysis-output/db-impl-focused.log
-            analysis-output/db-impl-focused-script.log
+            analysis-output/db-impl-focused-trace-${GITHUB_RUN_ID}.txt
+            analysis-output/db-impl-focused-${GITHUB_RUN_ID}.log
+            analysis-output/db-impl-focused-script-${GITHUB_RUN_ID}.log
           retention-days: 14
