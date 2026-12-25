@@ -389,7 +389,7 @@ jobs:
                     long slot=Long.parseUnsignedLong(sm.group(1),16);
                     long fnaddr=Long.parseUnsignedLong(sm.group(2),16);
                     long index=(slot-activeVptr)/8;
-                    if(((polyClass.startsWith("Ic") || polyClass.startsWith("OdDbDatabase") || polyClass.startsWith("OdDbBlockTableRecord") || polyClass.startsWith("OdDbPolylineImpl") || polyClass.startsWith("OdDbDxfPolyline") || polyClass.startsWith("OdGiPolyline")) && index>=0 && index<96) || ((!polyClass.startsWith("Ic") && !polyClass.startsWith("OdDbDatabase") && !polyClass.startsWith("OdDbBlockTableRecord") && !polyClass.startsWith("OdDbPolylineImpl") && !polyClass.startsWith("OdDbDxfPolyline") && !polyClass.startsWith("OdGiPolyline")) && index>=32 && index<=40)) {
+                    if(((polyClass.startsWith("Ic") || polyClass.startsWith("OdDbDatabase") || polyClass.startsWith("OdDbBlockTableRecord") || polyClass.startsWith("OdDbPolyline") || polyClass.equals("OdDb2dPolyline") || polyClass.equals("OdDb3dPolyline") || polyClass.equals("OdDb2dVertex") || polyClass.equals("OdDb3dPolylineVertex") || polyClass.startsWith("OdGiPolyline")) && index>=0 && index<96) || ((!polyClass.startsWith("Ic") && !polyClass.startsWith("OdDbDatabase") && !polyClass.startsWith("OdDbBlockTableRecord") && !polyClass.startsWith("OdDbPolyline") && !polyClass.equals("OdDb2dPolyline") && !polyClass.equals("OdDb3dPolyline") && !polyClass.equals("OdDb2dVertex") && !polyClass.equals("OdDb3dPolylineVertex") && !polyClass.startsWith("OdGiPolyline")) && index>=32 && index<=40)) {
                       long off=index*8;
                       String label=polyClass+"#"+index+" target=0x"+Long.toHexString(fnaddr);
                       String prev=polySlots.get(off);
