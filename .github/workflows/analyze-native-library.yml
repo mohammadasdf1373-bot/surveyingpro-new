@@ -173,7 +173,8 @@ jobs:
             echo "No compact report changes."
           else
             git commit -m "Publish compact RTTI and JNI analysis reports"
-            git push
+            git pull --rebase origin main
+          git push
           fi
 
       - name: Upload complete focused analysis artifact
