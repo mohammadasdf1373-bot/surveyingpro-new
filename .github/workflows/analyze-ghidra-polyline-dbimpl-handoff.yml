@@ -1,0 +1,150 @@
+name: Ghidra Polyline to DatabaseImpl Handoff Trace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-polyline-dbimpl-handoff.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-polyline-dbimpl-handoff
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create focused polyline database handoff decompiler
+        run: |
+          cat > ghidra_scripts/PolylineDbImplHandoff.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class PolylineDbImplHandoff extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private long word(byte[] b,int i){return (b[i]&255L)|((b[i+1]&255L)<<8)|((b[i+2]&255L)<<16)|((b[i+3]&255L)<<24);}
+            private boolean stpSp(long w){return (w&0xffc00000L)==0xa9800000L && ((w>>>5)&31)==31;}
+            private boolean subSp(long w){return (w&0xffc003ffL)==0xd10003ffL;}
+            private Function find(Address a){Function f=getFunctionAt(a);return f==null?getFunctionContaining(a):f;}
+            private Function ensure(Address a,PrintWriter out)throws Exception{
+              Function f=find(a);
+              if(f==null){try{disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+hx(a)+" "+e);}f=find(a);}
+              if(f==null){try{f=createFunction(a,null);}catch(Exception e){out.println("[CREATE-ERR] "+hx(a)+" "+e);}f=find(a);}
+              return f;
+            }
+            private void dump(long value,String label,DecompInterface dc,PrintWriter out,Set<String> seen)throws Exception{
+              Address a=toAddr(value);Function f=ensure(a,out);
+              out.println("\n===== "+label+" "+hx(a)+" =====");
+              if(f==null){out.println("[NO-FUNCTION] "+getInstructionAt(a));return;}
+              out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" bytes="+f.getBody().getNumAddresses());
+              if(!seen.add(f.getEntryPoint().toString())){out.println("[ALREADY-DUMPED]");return;}
+              DecompileResults dr=dc.decompileFunction(f,90,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to));}
+              Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+              while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
+            }
+            public void run()throws Exception{
+              long call=0x2750de0L;
+              Address ca=toAddr(call);MemoryBlock block=currentProgram.getMemory().getBlock(ca);
+              if(block==null)throw new Exception("callsite outside memory");
+              long lo=Math.max(block.getStart().getOffset(),call-0x3000);
+              byte[] data=new byte[(int)(call-lo+4)];currentProgram.getMemory().getBytes(toAddr(lo),data);
+              List<Long> stps=new ArrayList<>(),subs=new ArrayList<>();
+              for(int i=0;i+4<=data.length;i+=4){long w=word(data,i);if(stpSp(w))stps.add(lo+i);else if(subSp(w))subs.add(lo+i);}
+              Collections.sort(stps,Collections.reverseOrder());Collections.sort(subs,Collections.reverseOrder());
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("Trace of the adjacent OdDbPolyline vtable +0x118 and OdDbDatabaseImpl vtable +0x110 calls near 0x2750dcc/0x2750de0.");
+                out.println("RTTI mapping: OdDbPolyline address point 0x342f290 +0x118 => 0x1f38150; OdDbDatabaseImpl address point 0x3443030 +0x110 => 0x207b468.");
+                out.println("callsite="+hx(ca)+" stp_prologue_candidates="+stps.size()+" sub_sp_candidates="+subs.size());
+                for(int i=0;i<Math.min(16,stps.size());i++)out.println("[STP_PROLOGUE] "+hx(toAddr(stps.get(i)))+" distance="+(call-stps.get(i)));
+                for(int i=0;i<Math.min(16,subs.size());i++)out.println("[SUB_SP_CANDIDATE] "+hx(toAddr(subs.get(i)))+" distance="+(call-subs.get(i)));
+                Function containing=find(ca);
+                if(containing!=null){out.println("[EXISTING_CONTAINING] "+containing.getName()+" entry="+hx(containing.getEntryPoint()));dump(containing.getEntryPoint().getOffset(),"CALLER",dc,out,new LinkedHashSet<>());}
+                else if(!stps.isEmpty()){dump(stps.get(0),"NEAREST_STP_FUNCTION",dc,out,new LinkedHashSet<>());}
+                else if(!subs.isEmpty()){dump(subs.get(0),"NEAREST_SUB_FUNCTION",dc,out,new LinkedHashSet<>());}
+                out.println("\n===== EXACT CALLSITE CONTEXT =====");
+                Address start=toAddr(Math.max(block.getStart().getOffset(),call-0x100));
+                Address end=toAddr(Math.min(block.getEnd().getOffset(),call+0x100));
+                disassemble(start);
+                InstructionIterator it=currentProgram.getListing().getInstructions(start,true);
+                while(it.hasNext()){Instruction ins=it.next();if(ins.getAddress().compareTo(end)>0)break;out.println(hx(ins.getAddress())+" "+ins);}
+                Set<String> seen=new LinkedHashSet<>();
+                dump(0x1f38150L,"ODDBPOLYLINE_SLOT_118_TARGET",dc,out,seen);
+                dump(0x207b468L,"ODDBDATABASEIMPL_SLOT_110_TARGET",dc,out,seen);
+                out.println("[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run focused handoff trace
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project PolylineDbImplHandoff \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript PolylineDbImplHandoff.java "$GITHUB_WORKSPACE/analysis-output/polyline-dbimpl-handoff-trace.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/polyline-dbimpl-handoff.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-dbimpl-handoff-script.log"
+          test -s analysis-output/polyline-dbimpl-handoff-trace.txt
+      - name: Publish focused handoff trace
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/polyline-dbimpl-handoff-trace.txt analysis-output/polyline-dbimpl-handoff.log analysis-output/polyline-dbimpl-handoff-script.log
+          git commit -m "Trace adjacent polyline and database implementation handoff" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              sleep $((attempt * 3))
+              continue
+            fi
+            if git push; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          echo "Could not publish handoff trace after 5 attempts"
+          exit 1
+      - name: Upload handoff trace
+        uses: actions/upload-artifact@v4
+        with:
+          name: polyline-dbimpl-handoff-trace
+          path: |
+            analysis-output/polyline-dbimpl-handoff-trace.txt
+            analysis-output/polyline-dbimpl-handoff.log
+            analysis-output/polyline-dbimpl-handoff-script.log
+          retention-days: 14
