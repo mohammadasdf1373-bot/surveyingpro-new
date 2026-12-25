@@ -134,7 +134,11 @@ jobs:
                 0x20387b8L,0x2038a94L,0x2038d70L,0x203902cL,0x20392f8L,
                 0x20395a4L,0x2039860L,0x2039b0cL,0x2039e48L,
                 // OdDbPolyline implementation targets at matching slots
-                0x2462a70L,0x1c8a1a0L,0x207b4d4L,0x207b504L};
+                0x2462a70L,0x1c8a1a0L,0x207b4d4L,0x207b504L,
+                // Finish -> object factory -> OdDbDatabase virtual +0x198 candidate and its internal helpers
+                0x29a3d1cL,0x2701378L,0x19498ccL,0x1d8b3e4L,0x1778138L,
+                0x17276d4L,0x1724a60L,0x172467cL,0x17018d8L,0x213c300L,
+                0x1b43aa0L,0x1b435c8L,0x1856ca0L};
               DecompInterface dc=new DecompInterface();
               dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))){
