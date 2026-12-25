@@ -51,7 +51,7 @@ jobs:
           while read -r addr; do
             value=${addr#0x}
             start=$((0x${value} - 0x30))
-            stop=$((0x${value} + 0xA0))
+            stop=$((0x${value} + 0x500))
             {
               echo
               echo "===== TARGET $addr ====="
