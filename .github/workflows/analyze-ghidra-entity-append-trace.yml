@@ -51,6 +51,15 @@ jobs:
           public class EntityAppendTrace extends GhidraScript {
             private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
             private Function containing(Address a){return getFunctionAt(a)!=null?getFunctionAt(a):getFunctionContaining(a);}
+            private Function ensure(Address a, PrintWriter out)throws Exception{
+              Function f=containing(a);
+              if(f==null){
+                try{disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+hx(a)+" "+e);}
+                f=containing(a);
+                if(f==null)try{f=createFunction(a,null);}catch(Exception e){out.println("[CREATE-ERR] "+hx(a)+" "+e);}
+              }
+              return f;
+            }
             private void dump(Function f, DecompInterface dc, PrintWriter out, Set<String> seen)throws Exception{
               if(f==null)return;
               String key=f.getEntryPoint().toString();
@@ -108,7 +117,7 @@ jobs:
                 LinkedHashSet<Function> queue=new LinkedHashSet<>();
                 for(long v:seeds){Address a=toAddr(v);Function f=containing(a);out.println("\n[SEED] "+hx(a)+" function="+(f==null?"NONE":f.getName()+"@"+hx(f.getEntryPoint())));if(f!=null)queue.add(f);}
                 int count=0;
-                for(long v:targets){if(count++>=260)break;Address a=toAddr(v);Function f=containing(a);if(f!=null)queue.add(f);}
+                for(long v:targets){if(count++>=260)break;Address a=toAddr(v);Function f=ensure(a,out);if(f!=null)queue.add(f);}
                 ArrayList<Function> first=new ArrayList<>(queue);
                 for(Function f:first){
                   monitor.checkCancelled();
