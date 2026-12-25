@@ -87,6 +87,9 @@ jobs:
                 0x288b4fcL,0x1f07cecL,0x1f00470L,0x1f7fcb4L,0x1f7fc80L,
                 // Context lookup and final entity operation called by 0x288b4fc
                 0x277bb78L,0x277bbd0L,0x29a3d1cL,
+                // Candidate block-record acquisition and entity-append path below 0x29a3d1c
+                0x19498ccL,0x2701378L,0x2701510L,0x277d248L,0x1d8907cL,
+                0x1b6b7b8L,0x29efac8L,
                 // Trace the global manager dispatch and object-registration handoff
                 0x2701510L,0x2701378L,0x19498ccL,0x277d248L,0x1b6b7b8L,0x1d8907cL,
                 0x19499f0L,0x19499f8L,0x1949a0cL,0x0193b08cL,
