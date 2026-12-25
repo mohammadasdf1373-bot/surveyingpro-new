@@ -2053,6 +2053,34 @@ void FUN_02745494(void)
 [INDIRECT-CALL @0x27454e0]  ---  CALLIND (register, 0x4008, 8) , (register, 0x4008, 8) DATAFLOW= {LOAD@0x27454dc: const=0x1b1 {CAST@0x27454dc: {INT_ADD@0x27454dc: {LOAD@0x27454d4: const=0x1b1} const=0x30}}}
 [INDIRECT-CALL @0x27455c0]  ---  CALLIND (register, 0x4008, 8) , (register, 0x4008, 8) DATAFLOW= {LOAD@0x27455bc: const=0x1b1 {CAST@0x27455bc: {INT_ADD@0x27455bc: {LOAD@0x27455b4: const=0x1b1} const=0x30}}}
 [OFFSET-INSN] 0x2745448 ldr x1,[x29, #0x48] operand=1 offset=0x48
+[DISASM] 0x2745cc4 ok=true instruction=stp x29,x30,[sp, #-0x20]!
+
+===== SEED 0x2745cc4 function=FUN_02745cc4@0x2745cc4 =====
+[C]
+
+long FUN_02745cc4(long *param_1,int param_2)
+
+{
+  long lVar1;
+  
+  if (param_1[(long)param_2 + 0x25] == 0) {
+    lVar1 = (**(code **)(*param_1 + 0x188))();
+    param_1[(long)param_2 + 0x25] = lVar1;
+    return lVar1;
+  }
+  return param_1[(long)param_2 + 0x25];
+}
+
+
+[INDIRECT-CALL @0x2745cf4] (register, 0x4000, 8) CALLIND (register, 0x4010, 8) DATAFLOW= {LOAD@0x2745cf0: const=0x1b1 {CAST@0x2745cf0: {INT_ADD@0x2745cf0: const=0x188}}}
+[OFFSET-INSN] 0x2745cd4 ldr x2,[x19, #0x128] operand=1 offset=0x128
+[OFFSET-INSN] 0x2745cf8 str x0,[x19, #0x128] operand=1 offset=0x128
+
+===== SEED 0x2745cd4 function=FUN_02745cc4@0x2745cc4 =====
+
+===== SEED 0x2745cf4 function=FUN_02745cc4@0x2745cc4 =====
+
+===== SEED 0x2745d00 function=FUN_02745cc4@0x2745cc4 =====
 [DISASM] 0x2744de0 ok=true instruction=stp x29,x30,[sp, #-0x20]!
 
 ===== SEED 0x2744de0 function=FUN_02744de0@0x2744de0 =====
@@ -11863,18 +11891,8 @@ LAB_027455cc:
 
 [INDIRECT-CALL @0x2745578]  ---  CALLIND (register, 0x40b0, 8) DATAFLOW= {LOAD@0x2745558: const=0x1b1 {CAST@0x2745558: {INT_ADD@0x2745558: {LOAD@0x274554c: const=0x1b1} const=0x3f0}}}
 [INDIRECT-CALL @0x27455c0]  ---  CALLIND (register, 0x4008, 8) , (register, 0x4008, 8) DATAFLOW= {LOAD@0x27455bc: const=0x1b1 {CAST@0x27455bc: {INT_ADD@0x27455bc: {LOAD@0x27455b4: const=0x1b1} const=0x30}}}
-[DISASM] 0x2745d0c ok=true instruction=ret
 
-===== SEED 0x2745d0c function=FUN_02745d0c@0x2745d0c =====
-[C]
-
-void FUN_02745d0c(void)
-
-{
-  return;
-}
-
-
+===== SEED 0x2745d0c function=FUN_02745cc4@0x2745cc4 =====
 
 ===== SEED 0x2745540 function=FUN_02745514@0x2745514 =====
 
