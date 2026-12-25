@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-btr-list-insert-callers-v5
+  group: ghidra-btr-list-insert-callers-v6
   cancel-in-progress: false
 
 jobs:
@@ -54,6 +54,7 @@ jobs:
 
           public class BtrListInsertCallers extends GhidraScript {
             private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private String hx(long v){return "0x"+Long.toHexString(v);}
             private long word(byte[] b,int i){return (b[i]&255L)|((b[i+1]&255L)<<8)|((b[i+2]&255L)<<16)|((b[i+3]&255L)<<24);}
             private void dumpFunction(Address start,DecompInterface dc,PrintWriter out)throws Exception{
               Function f=getFunctionAt(start);if(f==null){try{disassemble(start);}catch(Exception e){out.println("[DISASM-ERR] "+e);}f=getFunctionAt(start);if(f==null)try{f=createFunction(start,null);}catch(Exception e){out.println("[CREATE-ERR] "+e);}}
