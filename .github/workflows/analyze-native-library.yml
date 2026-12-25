@@ -45,13 +45,13 @@ jobs:
           aarch64-linux-gnu-nm -D -C --defined-only "$LIB" > analysis-output/exported-symbols-demangled.txt 2>&1 || true
           aarch64-linux-gnu-objdump -T -C "$LIB" > analysis-output/dynamic-symbol-table.txt 2>&1 || true
           c++filt < analysis-output/exported-symbols-raw.txt > analysis-output/exported-symbols-demangled.txt
-          grep -Ei 'GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig|JNI_OnLoad|JNI_OnUnload|RegisterNatives' analysis-output/exported-symbols-demangled.txt > analysis-output/target-symbols.txt || true
+          grep -Ei 'GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig|OdDbPolyline|OdDb2dPolyline|OdDb3dPolyline|OdDbBlockTableRecord|OdDbDatabase|OdDbBlockTable|OdDbEntity|JNI_OnLoad|JNI_OnUnload|RegisterNatives' analysis-output/exported-symbols-demangled.txt > analysis-output/target-symbols.txt || true
 
       - name: Extract offset-aware strings and class RTTI candidates
         run: |
           LIB="extracted/libgstarcadmc.so"
           strings -a -t x -n 4 "$LIB" > analysis-output/strings-with-offsets.txt
-          grep -Ei 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|Java_|native[A-Z_]|GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig|polyline|vertex|grip|snap|cursor|touch|gesture|render|entity|geometry|area|angle' analysis-output/strings-with-offsets.txt > analysis-output/target-strings.txt || true
+          grep -Ei 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|Java_|native[A-Z_]|GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig|polyline|vertex|grip|snap|cursor|touch|gesture|render|entity|geometry|area|angle|OdDbPolyline|OdDb2dPolyline|OdDb3dPolyline|OdDbBlockTableRecord|OdDbDatabase|OdDbBlockTable|OdDbEntity|OdDbObject' analysis-output/strings-with-offsets.txt > analysis-output/target-strings.txt || true
           grep -Ei -C 5 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig' analysis-output/strings-with-offsets.txt > analysis-output/target-strings-context.txt || true
           grep -Ei 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|Java_|native[A-Z_]' analysis-output/strings-with-offsets.txt > analysis-output/jni-candidates.txt || true
           grep -E 'N3ocs[0-9]+(GripMgrImpl|McEdPlineCmd|PlineJig|LineJig|GripEntity|GripMgrListener|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig)' analysis-output/strings-with-offsets.txt > analysis-output/target-rtti-raw.txt || true
@@ -69,7 +69,10 @@ jobs:
               "N3ocs8PlineJigE", "N3ocs7LineJigE",
               "N3ocs10GripEntityE", "N3ocs15GripMgrListenerE",
               "N3ocs8OsnapMgrE", "N3ocs11OsnapRecordE",
-              "N3ocs14MeasureAreaJigE", "N3ocs15MeasureAngleJigE"
+              "N3ocs14MeasureAreaJigE", "N3ocs15MeasureAngleJigE",
+              "12OdDbPolyline", "14OdDb2dPolyline", "14OdDb3dPolyline",
+              "19OdDbBlockTableRecord", "11OdDbDatabase", "14OdDbBlockTable",
+              "10OdDbEntity", "10OdDbObject"
           ]
           out = []
           with open(path, "rb") as f:
