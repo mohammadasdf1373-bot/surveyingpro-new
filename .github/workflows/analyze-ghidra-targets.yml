@@ -1,4 +1,4 @@
-name: Ghidra decompile RTTI targets
+name: Ghidra targeted decompile RTTI targets
 
 on:
   workflow_dispatch:
@@ -123,12 +123,12 @@ jobs:
           }
           JAVA
 
-      - name: Run Ghidra headless analysis and decompiler
+      - name: Import ELF without whole-program auto-analysis; decompile RTTI targets
         run: |
           mkdir -p /tmp/ghidra-project
           "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project HOKNativeAnalysis \
             -import extracted/libgstarcadmc.so \
-            -analysisTimeoutPerFile 1800 \
+            -noanalysis \
             -max-cpu 2 \
             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
             -postScript DecompileRttiTargets.java \
