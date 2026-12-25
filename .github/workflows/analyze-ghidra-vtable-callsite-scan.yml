@@ -147,14 +147,14 @@ jobs:
       - name: Run vtable callsite scan
         run: |
           mkdir -p /tmp/ghidra-project
-          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project VtableCallsiteScan             -import extracted/libgstarcadmc.so -analysisTimeoutPerFile 1800             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript VtableCallsiteScan.java "$GITHUB_WORKSPACE/analysis-output/vtable-callsite-scan.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/vtable-callsite-scan.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/vtable-callsite-scan-script.log"
-          test -s analysis-output/vtable-callsite-scan.txt
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project VtableCallsiteScan             -import extracted/libgstarcadmc.so -analysisTimeoutPerFile 1800             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript VtableCallsiteScan.java "$GITHUB_WORKSPACE/analysis-output/vtable-callsite-scan-${GITHUB_RUN_ID}.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/vtable-callsite-scan-${GITHUB_RUN_ID}.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/vtable-callsite-scan-script-${GITHUB_RUN_ID}.log"
+          test -s analysis-output/vtable-callsite-scan-${GITHUB_RUN_ID}.txt
       - name: Publish vtable callsite scan
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/vtable-callsite-scan.txt analysis-output/vtable-callsite-scan.log analysis-output/vtable-callsite-scan-script.log
-          git commit -m "Publish polyline block record vtable callsite scan" || echo "No report changes"
+          git add analysis-output/vtable-callsite-scan-${GITHUB_RUN_ID}.txt analysis-output/vtable-callsite-scan-${GITHUB_RUN_ID}.log analysis-output/vtable-callsite-scan-script-${GITHUB_RUN_ID}.log
+          git commit -m "Publish polyline block record vtable callsite scan ${GITHUB_RUN_ID}" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
             if git push; then
@@ -165,11 +165,13 @@ jobs:
             sleep $((attempt * 3))
           done
       - name: Upload scan artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: polyline-blockrecord-vtable-callsite-scan
+          name: polyline-blockrecord-vtable-callsite-scan-${GITHUB_RUN_ID}
           path: |
-            analysis-output/vtable-callsite-scan.txt
-            analysis-output/vtable-callsite-scan.log
-            analysis-output/vtable-callsite-scan-script.log
+            analysis-output/vtable-callsite-scan-${GITHUB_RUN_ID}.txt
+            analysis-output/vtable-callsite-scan-${GITHUB_RUN_ID}.log
+            analysis-output/vtable-callsite-scan-script-${GITHUB_RUN_ID}.log
+          if-no-files-found: warn
           retention-days: 14
