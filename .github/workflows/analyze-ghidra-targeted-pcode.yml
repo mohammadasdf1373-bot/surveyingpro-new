@@ -13,12 +13,12 @@ permissions:
 
 concurrency:
   group: ghidra-targeted-pcode
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   targeted-pcode:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Install tools and Java
@@ -89,7 +89,10 @@ jobs:
                       0x272a4e4L, 0x27453fcL, 0x27349fcL, 0x273695cL,
                       0x2745608L, 0x27348b8L, 0x2735978L, 0x2730688L,
                       0x2735e30L, 0x2744d58L, 0x274583cL, 0x27418fcL,
-                      0x27419b8L, 0x273ff90L, 0x2740374L
+                      0x27419b8L, 0x2748f48L, 0x2748fbcL, 0x2037f7cL,
+                      0x1f38150L, 0x1a3cba0L, 0x1a3ca88L, 0x1a3caccL,
+                      0x2400030L, 0x2400088L, 0x2400224L,
+                      0x273ff90L, 0x2740374L
                   };
                   for (long value : lifecycleSeeds) seeds.put(value, "FinishCloseCancelLifecycle");
 
@@ -125,7 +128,7 @@ jobs:
                   try (PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))) {
                       out.println("Ghidra targeted Polyline/Line P-code analysis");
                       out.println("Program: " + currentProgram.getName());
-                      out.println("Mode: -noanalysis plus explicit disassembly of RTTI/vtable targets");
+                      out.println("Mode: Ghidra auto-analysis enabled; explicit seed tracing follows analysis.");
                       out.println("Seed addresses: " + seedKeys.size());
 
                       while (!queue.isEmpty() && processed < MAX_FUNCTIONS) {
@@ -261,7 +264,7 @@ jobs:
           mkdir -p /tmp/ghidra-project
           "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project HOKTargetedPcode \
             -import extracted/libgstarcadmc.so \
-            -noanalysis \
+            -analysisTimeoutPerFile 1800 \
             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
             -postScript TargetedPolylinePcode.java \
               "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" \
