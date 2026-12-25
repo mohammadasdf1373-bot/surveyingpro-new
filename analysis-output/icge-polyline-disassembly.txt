@@ -31586,6 +31586,67 @@ Disassembly of section .text:
  242e9a8:	f9400064 	ldr	x4, [x3]
  242e9ac:	f9400465 	ldr	x5, [x3, #8]
 
+===== TARGET 0x245ab34 =====
+
+extracted/libgstarcadmc.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000245ab04 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4c544>:
+ 245ab04:	d10042b4 	sub	x20, x21, #0x10
+ 245ab08:	f9404fa0 	ldr	x0, [x29, #152]
+ 245ab0c:	51000673 	sub	w19, w19, #0x1
+ 245ab10:	b81f02b3 	stur	w19, [x21, #-16]
+ 245ab14:	f9401000 	ldr	x0, [x0, #32]
+ 245ab18:	eb00029f 	cmp	x20, x0
+ 245ab1c:	540000c0 	b.eq	245ab34 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4c574>  // b.none
+ 245ab20:	350000b3 	cbnz	w19, 245ab34 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4c574>
+ 245ab24:	510006d3 	sub	w19, w22, #0x1
+ 245ab28:	35001636 	cbnz	w22, 245adec <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4c82c>
+ 245ab2c:	aa1403e0 	mov	x0, x20
+ 245ab30:	94130a5d 	bl	291d4a4 <std::pair<std::_Rb_tree_iterator<std::pair<long long const, long long> >, bool> std::_Rb_tree<long long, std::pair<long long const, long long>, std::_Select1st<std::pair<long long const, long long> >, std::less<long long>, std::allocator<std::pair<long long const, long long> > >::_M_insert_unique<std::pair<long long const, long long> >(std::pair<long long const, long long>&&)@@Base+0x6c8>
+ 245ab34:	f94043a0 	ldr	x0, [x29, #128]
+ 245ab38:	97ffd457 	bl	244fc94 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x416d4>
+ 245ab3c:	f94047b3 	ldr	x19, [x29, #136]
+ 245ab40:	aa1303e0 	mov	x0, x19
+ 245ab44:	f9400261 	ldr	x1, [x19]
+ 245ab48:	f9403421 	ldr	x1, [x1, #104]
+ 245ab4c:	d63f0020 	blr	x1
+ 245ab50:	b4002540 	cbz	x0, 245aff8 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4ca38>
+ 245ab54:	9400140d 	bl	245fb88 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x515c8>
+ 245ab58:	f9400002 	ldr	x2, [x0]
+ 245ab5c:	aa1303e1 	mov	x1, x19
+ 245ab60:	f9405c42 	ldr	x2, [x2, #184]
+ 245ab64:	d63f0040 	blr	x2
+ 245ab68:	52800033 	mov	w19, #0x1                   	// #1
+ 245ab6c:	17ffff04 	b	245a77c <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4c1bc>
+ 245ab70:	d37d7f7a 	ubfiz	x26, x27, #3, #32
+ 245ab74:	b85fc2b6 	ldur	w22, [x21, #-4]
+ 245ab78:	8b1a02a1 	add	x1, x21, x26
+ 245ab7c:	aa1503f9 	mov	x25, x21
+ 245ab80:	f9400024 	ldr	x4, [x1]
+ 245ab84:	f9400001 	ldr	x1, [x0]
+ 245ab88:	eb01009f 	cmp	x4, x1
+ 245ab8c:	54000400 	b.eq	245ac0c <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4c64c>  // b.none
+ 245ab90:	91002000 	add	x0, x0, #0x8
+ 245ab94:	52800001 	mov	w1, #0x0                   	// #0
+ 245ab98:	14000004 	b	245aba8 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4c5e8>
+ 245ab9c:	f8408403 	ldr	x3, [x0], #8
+ 245aba0:	eb04007f 	cmp	x3, x4
+ 245aba4:	54000340 	b.eq	245ac0c <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4c64c>  // b.none
+ 245aba8:	11000421 	add	w1, w1, #0x1
+ 245abac:	6b02003f 	cmp	w1, w2
+ 245abb0:	54ffff63 	b.cc	245ab9c <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4c5dc>  // b.lo, b.ul, b.last
+ 245abb4:	aa1903f5 	mov	x21, x25
+ 245abb8:	17ffff61 	b	245a93c <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4c37c>
+ 245abbc:	2a0003f4 	mov	w20, w0
+ 245abc0:	f8745aa0 	ldr	x0, [x21, w20, uxtw #3]
+ 245abc4:	b4000080 	cbz	x0, 245abd4 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x4c614>
+ 245abc8:	f9400001 	ldr	x1, [x0]
+ 245abcc:	f9401821 	ldr	x1, [x1, #48]
+ 245abd0:	d63f0020 	blr	x1
+
 ===== TARGET 0x24628ac =====
 
 extracted/libgstarcadmc.so:     file format elf64-littleaarch64
@@ -31951,6 +32012,67 @@ Disassembly of section .text:
  246aaac:	aa1303e0 	mov	x0, x19
  246aab0:	f9401821 	ldr	x1, [x1, #48]
  246aab4:	d63f0020 	blr	x1
+
+===== TARGET 0x24875a4 =====
+
+extracted/libgstarcadmc.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000002487574 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78fb4>:
+ 2487574:	7100241f 	cmp	w0, #0x9
+ 2487578:	54ffd900 	b.eq	2487098 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78ad8>  // b.none
+ 248757c:	aa1303e0 	mov	x0, x19
+ 2487580:	97e95ec2 	bl	1edf088 <std::_Rb_tree<int, std::pair<int const, bool>, std::_Select1st<std::pair<int const, bool> >, std::less<int>, std::allocator<std::pair<int const, bool> > >::_M_get_insert_unique_pos(int const&)@@Base+0x1268d0>
+ 2487584:	7100141f 	cmp	w0, #0x5
+ 2487588:	1a9f17e2 	cset	w2, eq	// eq = none
+ 248758c:	7100081f 	cmp	w0, #0x2
+ 2487590:	1a9f17e1 	cset	w1, eq	// eq = none
+ 2487594:	2a010041 	orr	w1, w2, w1
+ 2487598:	35000061 	cbnz	w1, 24875a4 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78fe4>
+ 248759c:	7100201f 	cmp	w0, #0x8
+ 24875a0:	54ffd7e1 	b.ne	248709c <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78adc>  // b.any
+ 24875a4:	1e6c1000 	fmov	d0, #5.000000000000000000e-01
+ 24875a8:	1e60096b 	fmul	d11, d11, d0
+ 24875ac:	17fffebb 	b	2487098 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78ad8>
+ 24875b0:	51000ab5 	sub	w21, w21, #0x2
+ 24875b4:	710006bf 	cmp	w21, #0x1
+ 24875b8:	54ffe188 	b.hi	24871e8 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78c28>  // b.pmore
+ 24875bc:	17fffe4d 	b	2486ef0 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78930>
+ 24875c0:	1e61416e 	fneg	d14, d11
+ 24875c4:	17fffe8d 	b	2486ff8 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78a38>
+ 24875c8:	52800080 	mov	w0, #0x4                   	// #4
+ 24875cc:	17fffe7e 	b	2486fc4 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78a04>
+ 24875d0:	1e604160 	fmov	d0, d11
+ 24875d4:	aa1303e0 	mov	x0, x19
+ 24875d8:	2a1703e1 	mov	w1, w23
+ 24875dc:	97ea0c15 	bl	1f0a630 <std::_Rb_tree<int, std::pair<int const, bool>, std::_Select1st<std::pair<int const, bool> >, std::less<int>, std::allocator<std::pair<int const, bool> > >::_M_get_insert_unique_pos(int const&)@@Base+0x151e78>
+ 24875e0:	6b1702bf 	cmp	w21, w23
+ 24875e4:	54ffefed 	b.le	24873e0 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78e20>
+ 24875e8:	1e682170 	fcmpe	d11, d8
+ 24875ec:	54ffefac 	b.gt	24873e0 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78e20>
+ 24875f0:	1e692170 	fcmpe	d11, d9
+ 24875f4:	54ffef05 	b.pl	24873d4 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78e14>  // b.nfrst
+ 24875f8:	17ffff7a 	b	24873e0 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78e20>
+ 24875fc:	1e61414a 	fneg	d10, d10
+ 2487600:	17ffff96 	b	2487458 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x78e98>
+ 2487604:	aa1303e0 	mov	x0, x19
+ 2487608:	97e96b8a 	bl	1ee2430 <std::_Rb_tree<int, std::pair<int const, bool>, std::_Select1st<std::pair<int const, bool> >, std::less<int>, std::allocator<std::pair<int const, bool> > >::_M_get_insert_unique_pos(int const&)@@Base+0x129c78>
+ 248760c:	aa1303e0 	mov	x0, x19
+ 2487610:	3d8027a0 	str	q0, [x29, #144]
+ 2487614:	97e95e9d 	bl	1edf088 <std::_Rb_tree<int, std::pair<int const, bool>, std::_Select1st<std::pair<int const, bool> >, std::less<int>, std::allocator<std::pair<int const, bool> > >::_M_get_insert_unique_pos(int const&)@@Base+0x1268d0>
+ 2487618:	7100181f 	cmp	w0, #0x6
+ 248761c:	1a9f17e2 	cset	w2, eq	// eq = none
+ 2487620:	71000c1f 	cmp	w0, #0x3
+ 2487624:	1a9f17e1 	cset	w1, eq	// eq = none
+ 2487628:	2a010041 	orr	w1, w2, w1
+ 248762c:	3dc027a0 	ldr	q0, [x29, #144]
+ 2487630:	35000281 	cbnz	w1, 2487680 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x790c0>
+ 2487634:	7100241f 	cmp	w0, #0x9
+ 2487638:	54000240 	b.eq	2487680 <void std::deque<unsigned int, std::allocator<unsigned int> >::_M_push_back_aux<unsigned int>(unsigned int&&)@@Base+0x790c0>  // b.none
+ 248763c:	1e6a280a 	fadd	d10, d0, d10
+ 2487640:	aa1303e0 	mov	x0, x19
 
 ===== TARGET 0x273e494 =====
 
