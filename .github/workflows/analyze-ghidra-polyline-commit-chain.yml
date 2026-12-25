@@ -110,7 +110,20 @@ jobs:
                 0x1a3cba0L,0x1a3ca88L,0x1a3caccL,0x1a93c70L,0x1727700L,0x23e0030L,
                 0x2795b50L,0x27c8470L,0x1f3aa30L,0x1f3c82cL,
                 // Trace the BTR slot +0x258 insertion caller and compare PlineJig path
-                0x2762ab4L,0x188fa2cL,0x275f8ecL,0x275faccL,0x27621a0L,0x2740ca8L
+                0x2762ab4L,0x188fa2cL,0x275f8ecL,0x275faccL,0x27621a0L,0x2740ca8L,
+                // OdDbPolyline vtable methods: primary and secondary vtable candidates
+                0x1a582b4L,0x1a58334L,0x1dfc74cL,0x1c8f5b8L,0x1c86344L,0x1837058L,0x1837060L,
+                0x1a3bdb8L,0x1837068L,0x183706cL,0x1e0a92cL,0x1c971c8L,0x1c90834L,0x1c9bafcL,
+                0x1e11e34L,0x1e17790L,0x1e12a34L,0x1837074L,0x1c86360L,0x1a3bdf4L,0x1837080L,
+                0x1a3bddcL,0x1dfc574L,0x1a3cba0L,0x1a3ca88L,0x1a3caccL,0x1dfc6d0L,0x1e1111cL,
+                0x1dfdbc0L,0x1a411f0L,0x1a3bdc8L,0x1e0bc0cL,0x1dfc1c4L,0x1a3bde4L,0x1a3bdecL,
+                0x1dfbd44L,0x1dfbe14L,0x1dfc5d8L,0x1dfc790L,0x1dfc62cL,0x1a3bdf0L,0x1dfc244L,
+                0x1e0a2a4L,0x1dfbeecL,0x1d7d95cL,0x1d7da10L,0x1a59024L,0x1a59128L,
+                // BTR/DB append candidates and polymorphic insertion path
+                0x1c895acL,0x1c895d0L,0x1c8cb38L,0x1c8cb68L,0x1e08bccL,0x1e1754cL,
+                0x1f2ff18L,0x1f302c8L,0x242e900L,0x242e910L,0x246aa18L,0x1c8b150L,
+                0x1c895f8L,0x1c89600L,0x1c89498L,0x1e09518L,0x1e091f8L,0x1c89264L,
+                0x1e11b30L,0x1e11b98L,0x1f38834L,0x1f36800L
               };
               DecompInterface dc=new DecompInterface(); dc.setOptions(new DecompileOptions()); dc.toggleCCode(true); dc.toggleSyntaxTree(true); dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))) {
