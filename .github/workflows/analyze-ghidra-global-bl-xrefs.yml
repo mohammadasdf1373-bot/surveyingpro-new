@@ -73,7 +73,8 @@ jobs:
               long[] extra={0x1a3c660L,0x1a3c670L,0x1a582b4L,0x1a58334L,
                 0x1f38150L,0x1f387bcL,0x1f386e0L,0x1f36800L,
                 0x2740ca8L,0x278b258L,0x2795b50L,0x27c8470L,
-                0x2740570L,0x2743178L,0x2742140L,0x2744518L,0x2745494L};
+                0x2740570L,0x2743178L,0x2742140L,0x2744518L,0x2745494L,
+                0x28951c0L,0x288b4fcL,0x29a3d1cL,0x277bb78L,0x277bbd0L};
               for(long v:extra)targets.add(v);
               var blocks=currentProgram.getMemory().getBlocks();
               long bytesScanned=0, blCount=0;
