@@ -72,7 +72,10 @@ jobs:
               "N3ocs14MeasureAreaJigE", "N3ocs15MeasureAngleJigE",
               "12OdDbPolyline", "14OdDb2dPolyline", "14OdDb3dPolyline",
               "19OdDbBlockTableRecord", "11OdDbDatabase", "14OdDbBlockTable",
-              "10OdDbEntity", "10OdDbObject", "12OdDb2dVertex", "20OdDb3dPolylineVertex",\n              "16OdObjectWithImplI12OdDbPolyline16OdDbPolylineImplE",\n              "16OdObjectWithImplI14OdDb2dPolyline18OdDb2dPolylineImplE",\n              "16OdObjectWithImplI14OdDb3dPolyline18OdDb3dPolylineImplE"\n          ]
+              "10OdDbEntity", "10OdDbObject", "12OdDb2dVertex", "20OdDb3dPolylineVertex",
+              "16OdObjectWithImplI12OdDbPolyline16OdDbPolylineImplE",
+              "16OdObjectWithImplI14OdDb2dPolyline18OdDb2dPolylineImplE",
+              "16OdObjectWithImplI14OdDb3dPolyline18OdDb3dPolylineImplE"\n          ]
           out = []
           with open(path, "rb") as f:
               elf = ELFFile(f)
