@@ -1,0 +1,142 @@
+name: Ghidra Global Virtual Slot Callsite Scan
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-global-vtable-slots.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          GHIDRA_DIR="$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)"
+          echo "GHIDRA_DIR=$GHIDRA_DIR" >> "$GITHUB_ENV"
+      - name: Create global virtual slot scanner
+        run: |
+          cat > ghidra_scripts/GlobalVtableSlotScan.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.program.model.mem.MemoryBlock;
+          import ghidra.program.model.address.Address;
+          import ghidra.program.model.listing.Function;
+          import java.io.*;
+          import java.util.*;
+
+          public class GlobalVtableSlotScan extends GhidraScript {
+            private String hx(long v){return "0x"+Long.toHexString(v);}
+            private int word(byte[] b,int p){
+              return (b[p]&0xff)|((b[p+1]&0xff)<<8)|((b[p+2]&0xff)<<16)|((b[p+3]&0xff)<<24);
+            }
+            private boolean ldr64u(int v){return (v&0xffc00000)==0xf9400000;}
+            private boolean blr(int v){return (v&0xfffffc1f)==0xd63f0000;}
+            public void run() throws Exception {
+              String outPath=getScriptArgs()[0];
+              long[] offsets={0x48L,0x128L};
+              long[] counts={0,0};
+              long scanned=0, matched=0;
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))){
+                out.println("Global raw AArch64 virtual-call scan for selected vtable slots");
+                out.println("OdDbBlockTableRecordImpl secondary vtable candidate: slot offset +0x48 -> 0x2037f7c");
+                out.println("OdDbPolyline secondary vtable candidate: slot offset +0x128 -> 0x1f38150");
+                MemoryBlock[] blocks=currentProgram.getMemory().getBlocks();
+                for(MemoryBlock block:blocks){
+                  if(!block.isExecute())continue;
+                  long sz=block.getSize();
+                  if(sz<4||sz>Integer.MAX_VALUE)continue;
+                  byte[] data=new byte[(int)sz];
+                  currentProgram.getMemory().getBytes(block.getStart(),data);
+                  out.println("[BLOCK] "+block.getName()+" start="+block.getStart()+" size="+sz);
+                  for(int p=0;p+4<=data.length;p+=4){
+                    int ins=word(data,p);
+                    if(!ldr64u(ins))continue;
+                    long off=((long)(ins>>>10)&0xfffL)*8L;
+                    int rt=ins&31;
+                    int which=off==offsets[0]?0:(off==offsets[1]?1:-1);
+                    if(which<0)continue;
+                    for(int k=1;k<=8&&p+4*k+4<=data.length;k++){
+                      int next=word(data,p+4*k);
+                      if(blr(next)&&(((next>>>5)&31)==rt)){
+                        long load=block.getStart().getOffset()+p;
+                        long call=load+4L*k;
+                        Address ca=toAddr(call);
+                        Function fn=getFunctionContaining(ca);
+                        out.println("[VIRTUAL_SLOT_CALL] slot="+hx(off)+" reg=x"+rt+
+                          " load="+hx(load)+" call="+hx(call)+
+                          " caller="+(fn==null?"<function-not-defined>":fn.getName()+"@"+hx(fn.getEntryPoint().getOffset())));
+                        int from=Math.max(0,p-8),to=Math.min(data.length,p+4*k+8);
+                        StringBuilder ctx=new StringBuilder();
+                        for(int q=from;q+4<=to;q+=4){if(ctx.length()>0)ctx.append(" ");ctx.append(hx(Integer.toUnsignedLong(word(data,q))));}
+                        out.println("[WORDS] "+ctx);
+                        counts[which]++;matched++;
+                        break;
+                      }
+                    }
+                    scanned++;
+                  }
+                }
+                out.println("[SUMMARY] executable_ldr_candidates="+scanned+
+                  " slot_0x48_calls="+counts[0]+" slot_0x128_calls="+counts[1]+
+                  " total_virtual_calls="+matched);
+                out.println("[END]");
+              }
+            }
+          }
+          JAVA
+      - name: Run global virtual slot scan
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project GlobalVtableSlotScan \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript GlobalVtableSlotScan.java "$GITHUB_WORKSPACE/analysis-output/global-vtable-slot-calls.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/global-vtable-slot-calls.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/global-vtable-slot-calls-script.log"
+          test -s analysis-output/global-vtable-slot-calls.txt
+      - name: Publish global virtual slot scan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/global-vtable-slot-calls.txt analysis-output/global-vtable-slot-calls.log analysis-output/global-vtable-slot-calls-script.log
+          git commit -m "Scan global callsites for polyline and block record vtable slots" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main && break
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            git rebase --abort || true
+            git fetch origin main
+            sleep $((attempt * 2))
+          done
+          git push
+      - name: Upload scan artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-vtable-slot-callscan
+          path: |
+            analysis-output/global-vtable-slot-calls.txt
+            analysis-output/global-vtable-slot-calls.log
+            analysis-output/global-vtable-slot-calls-script.log
+          retention-days: 14
