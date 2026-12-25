@@ -1,0 +1,76 @@
+name: Disassemble IcGePolyline2d and Vertex Containers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/disassemble-icge-polyline.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  disassemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive and AArch64 disassembly tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full binutils-aarch64-linux-gnu python3
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Extract IcGePolyline2d and container vtable targets
+        run: |
+          python3 - <<'PY'
+          import re
+          src="analysis-output/rtti-vtable-function-map.txt"
+          out="analysis-output/icge-polyline-targets.txt"
+          active=False
+          targets=set()
+          for line in open(src,encoding="utf-8",errors="replace"):
+              if line.startswith("### "):
+                  active=("14IcGePolyline2d" in line or "14IcDynArrayBaseIP14IcGePolyline2dE" in line)
+              if active:
+                  m=re.search(r"slot 0x[0-9a-fA-F]+ -> code 0x([0-9a-fA-F]+)",line)
+                  if m: targets.add(int(m.group(1),16))
+          fixed=[0x27409f0,0x2740af4,0x27418a4,0x27419b8,0x2744518,0x2744d58,0x2745494,0x273ff90,0x273e494,0x1f38150]
+          targets.update(fixed)
+          with open(out,"w") as f:
+              for a in sorted(targets): f.write(f"0x{a:x}\n")
+          print("unique_targets=",len(targets))
+          PY
+      - name: Disassemble each vtable target with surrounding context
+        run: |
+          : > analysis-output/icge-polyline-disassembly.txt
+          while read -r addr; do
+            value=${addr#0x}
+            start=$((0x${value} - 0x30))
+            stop=$((0x${value} + 0xA0))
+            {
+              echo
+              echo "===== TARGET $addr ====="
+              aarch64-linux-gnu-objdump -d -C --start-address=$start --stop-address=$stop extracted/libgstarcadmc.so
+            } >> analysis-output/icge-polyline-disassembly.txt
+          done < analysis-output/icge-polyline-targets.txt
+          test -s analysis-output/icge-polyline-disassembly.txt
+      - name: Publish disassembly report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/icge-polyline-targets.txt analysis-output/icge-polyline-disassembly.txt
+          git commit -m "Disassemble IcGePolyline2d vertex storage methods" || echo "No report changes"
+          git push
+      - name: Upload disassembly artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: icge-polyline-disassembly
+          path: |
+            analysis-output/icge-polyline-targets.txt
+            analysis-output/icge-polyline-disassembly.txt
+          retention-days: 14
