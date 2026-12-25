@@ -1,0 +1,147 @@
+name: Ghidra Focused BlockRecord and Database Impl Trace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-db-impl-focused.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-db-impl-focused
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create focused database implementation trace
+        run: |
+          cat > ghidra_scripts/DbImplFocused.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+          import java.util.regex.*;
+
+          public class DbImplFocused extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function locate(Address a,PrintWriter out)throws Exception{
+              Function f=getFunctionAt(a); if(f==null)f=getFunctionContaining(a);
+              if(f==null){try{disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+hx(a)+" "+e);}
+                f=getFunctionAt(a);if(f==null)f=getFunctionContaining(a);
+                if(f==null)try{f=createFunction(a,null);}catch(Exception e){out.println("[CREATE-ERR] "+hx(a)+" "+e);}
+              }
+              return f;
+            }
+            private void dump(long v,String reason,DecompInterface dc,PrintWriter out,Set<String> seen)throws Exception{
+              Address a=toAddr(v); Function f=locate(a,out);
+              out.println("\n===== TARGET "+hx(a)+" reason="+reason+" =====");
+              if(f==null){out.println("[NO-FUNCTION]");return;}
+              String key=f.getEntryPoint().toString();
+              if(!seen.add(key)){out.println("[ALREADY-DUMPED] "+f.getName()+" entry="+hx(f.getEntryPoint()));return;}
+              out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" bytes="+f.getBody().getNumAddresses());
+              ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());
+              int rc=0;while(refs.hasNext()&&rc<100){Reference r=refs.next();Address from=r.getFromAddress();
+                Function caller=getFunctionAt(from);if(caller==null)caller=getFunctionContaining(from);
+                out.println("[XREF] "+hx(from)+" type="+r.getReferenceType()+" caller="+(caller==null?"NONE":caller.getName()+"@"+hx(caller.getEntryPoint())));rc++;}
+              out.println("[XREF_COUNT] "+rc);
+              DecompileResults dr=dc.decompileFunction(f,45,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())
+                for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to));}
+              Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+              while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)
+                out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
+            }
+            public void run()throws Exception{
+              String mapPath=getScriptArgs()[0],outPath=getScriptArgs()[1];
+              String map=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(mapPath)),"UTF-8");
+              Set<Long> implTargets=new LinkedHashSet<>();String active="";
+              Pattern p=Pattern.compile("slot 0x([0-9a-fA-F]+) -> code 0x([0-9a-fA-F]+)");
+              Set<String> wanted=new HashSet<>(Arrays.asList(
+                "24OdDbBlockTableRecordImpl","16OdDbDatabaseImpl",
+                "16OdDbPolylineImpl","29OdGiPolylineImplForDbPolyline",
+                "20OdDbBlockTableRecord","12OdDbDatabase"));
+              for(String line:map.split("\\r?\\n")){
+                if(line.startsWith("### "))active=line.substring(4).split(" ")[0];
+                if(!wanted.contains(active))continue;
+                Matcher m=p.matcher(line);if(m.find()){long v=Long.parseUnsignedLong(m.group(2),16);if(v!=0)implTargets.add(v);}
+              }
+              long[] seeds={0x18452fcL,0x1844ec0L,0x184efe8L,0x1848bf0L,0x184b410L,0x1845ca4L,
+                0x18972bcL,0x1897670L,0x1897a5cL,0x1897440L,0x18981e8L,0x189ba10L,
+                0x1b9a464L,0x1b9e120L,0x1b9a45cL,0x1b9a488L,
+                0x207c51cL,0x207b468L,0x207cb34L,0x207bd70L,0x207c9d4L,0x207b488L,
+                0x1a3c660L,0x1a3c670L,0x1a3c538L,0x1a3c5f0L,0x1a3c620L,0x1a3c630L,
+                0x274096cL,0x2740af4L,0x27418a4L,0x27419b8L,0x2740570L,0x2743178L,
+                0x273ff90L,0x2740374L,0x273f6b0L,0x273f3fcL};
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))){
+                out.println("Focused BlockTableRecord/Database implementation trace; Ghidra auto-analysis disabled.");
+                out.println("vtable_impl_targets="+implTargets.size()+" explicit_seeds="+seeds.length);
+                Set<String> seen=new LinkedHashSet<>();
+                for(long v:seeds){monitor.checkCancelled();dump(v,"explicit-seed",dc,out,seen);}
+                int n=0;for(long v:implTargets){monitor.checkCancelled();if(n++>=320)break;dump(v,"db-implementation-vtable",dc,out,seen);}
+                out.println("\nUNIQUE_FUNCTIONS_DECOMPILED="+seen.size());
+                out.println("IMPL_TARGETS_SCANNED="+Math.min(n,320));
+                out.println("[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run focused database implementation trace
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project DbImplFocused             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript DbImplFocused.java "$GITHUB_WORKSPACE/analysis-output/db-impl-focused-trace.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/db-impl-focused.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/db-impl-focused-script.log"
+          test -s analysis-output/db-impl-focused-trace.txt
+      - name: Publish focused report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/db-impl-focused-trace.txt analysis-output/db-impl-focused.log analysis-output/db-impl-focused-script.log
+          git commit -m "Trace focused database implementation vtables" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 3))
+          done
+      - name: Upload focused report
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-impl-focused-trace
+          path: |
+            analysis-output/db-impl-focused-trace.txt
+            analysis-output/db-impl-focused.log
+            analysis-output/db-impl-focused-script.log
+          retention-days: 14
