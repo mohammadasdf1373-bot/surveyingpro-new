@@ -1,0 +1,56 @@
+name: Extract and inspect GstarCAD native library
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-native-library.yml"
+      - "New WinRAR archive.rar"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install extraction and ELF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full binutils file
+
+      - name: Extract RAR5 archive
+        run: |
+          mkdir -p analysis-output extracted
+          7z l "New WinRAR archive.rar" | tee analysis-output/archive-list.txt
+          7z x -y "New WinRAR archive.rar" -oextracted
+          find extracted -type f -printf '%p %s bytes\\n' | tee analysis-output/extracted-files.txt
+          test -s extracted/libgstarcadmc.so
+
+      - name: Inspect ELF header and exported symbols
+        run: |
+          LIB="extracted/libgstarcadmc.so"
+          file "$LIB" | tee analysis-output/file-type.txt
+          readelf -h "$LIB" | tee analysis-output/elf-header.txt
+          readelf -Ws "$LIB" | tee analysis-output/symbols-all.txt
+          nm -D --defined-only "$LIB" 2>&1 | tee analysis-output/exported-symbols.txt
+          readelf -d "$LIB" | tee analysis-output/dynamic-section.txt
+
+      - name: Extract searchable strings
+        run: |
+          strings -a -n 4 extracted/libgstarcadmc.so > analysis-output/strings-all.txt
+          grep -Ei 'JNI_OnLoad|Java_|RegisterNatives|DWG|DXF|Gstar|CAD|polyline|vertex|grip|snap|cursor|touch|gesture|render|entity|geometry|area|angle|line' analysis-output/strings-all.txt > analysis-output/strings-relevant.txt || true
+
+      - name: Package binary and reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: gstarcadmc-native-analysis
+          path: |
+            extracted/libgstarcadmc.so
+            analysis-output/
+          if-no-files-found: error
+          retention-days: 7
