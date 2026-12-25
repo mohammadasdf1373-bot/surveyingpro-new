@@ -1,0 +1,3414 @@
+[TARGET] 0x26df488 -> FUN_026df110 entry=0x26df110 offset=0x378
+[TARGET] 0x26df490 -> FUN_026df110 entry=0x26df110 offset=0x380
+[TARGET] 0x274096c -> FUN_02740968 entry=0x2740968 offset=0x4
+[TARGET] 0x2740af4 -> FUN_02740994 entry=0x2740994 offset=0x160
+[TARGET] 0x2740b20 -> FUN_02740994 entry=0x2740994 offset=0x18c
+[TARGET] 0x27419b8 -> FUN_027419b8 entry=0x27419b8 offset=0x0
+[TARGET] 0x27418a4 -> FUN_027418a4 entry=0x27418a4 offset=0x0
+[TARGET] 0x273ff90 -> FUN_0273fc1c entry=0x273fc1c offset=0x374
+[TARGET] 0x273f6b0 -> FUN_0273f5a0 entry=0x273f5a0 offset=0x110
+[TARGET] 0x2897270 -> FUN_02897010 entry=0x2897010 offset=0x260
+[TARGET] 0x2893240 -> FUN_028931ac entry=0x28931ac offset=0x94
+[TARGET] 0x28951c0 -> FUN_028951c0 entry=0x28951c0 offset=0x0
+[TARGET] 0x288b4fc -> FUN_0288b4fc entry=0x288b4fc offset=0x0
+[TARGET] 0x29a3d1c -> FUN_029a3d1c entry=0x29a3d1c offset=0x0
+[TARGET] 0x19498cc -> FUN_019498cc entry=0x19498cc offset=0x0
+[TARGET] 0x213c300 -> FUN_0213c300 entry=0x213c300 offset=0x0
+[TARGET] 0x2701378 -> FUN_02701378 entry=0x2701378 offset=0x0
+[TARGET] 0x2701510 -> FUN_02701510 entry=0x2701510 offset=0x0
+[TARGET] 0x1d8b3e4 -> FUN_01d8b3e4 entry=0x1d8b3e4 offset=0x0
+[TARGET] 0x1b6b7b8 -> FUN_01b6b7b8 entry=0x1b6b7b8 offset=0x0
+[TARGET] 0x1b43aa0 -> FUN_01b43aa0 entry=0x1b43aa0 offset=0x0
+[TARGET] 0x1b435c8 -> FUN_01b435c8 entry=0x1b435c8 offset=0x0
+[TARGET] 0x277d248 -> FUN_0277d248 entry=0x277d248 offset=0x0
+[TARGET] 0x29efac8 -> thunk_FUN_0277de58 entry=0x29efac8 offset=0x0
+[TARGET] 0x188fa2c -> FUN_0188f940 entry=0x188f940 offset=0xec
+[TARGET] 0x2037f7c -> FUN_02037f7c entry=0x2037f7c offset=0x0
+[TARGET] 0x1f38150 -> FUN_01f38110 entry=0x1f38110 offset=0x40
+
+[FUNCTION DECOMPILATIONS] unique_functions=25
+
+===== FUNCTION 0x26df110 FUN_026df110 =====
+[ALIASES] 0x26df488,0x26df490
+[SIZE] 1872
+[XREF] 0x2cf6db4 INDIRECTION caller=<no-function>
+[XREF] 0x3169050 DATA caller=<no-function>
+[XREF] 0x3353c22 DATA caller=<no-function>
+[XREF] 0x3353c28 DATA caller=<no-function>
+[XREF] 0x3353c64 DATA caller=<no-function>
+[XREF] 0x26df6ac UNCONDITIONAL_CALL caller=FUN_026df110@0x26df110
+[XREF] 0x26df80c UNCONDITIONAL_CALL caller=FUN_026df110@0x26df110
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_026df110(long *param_1)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  bool bVar4;
+  undefined8 **ppuVar5;
+  char cVar6;
+  int iVar7;
+  long lVar8;
+  undefined8 uVar9;
+  long *plVar10;
+  undefined4 *puVar11;
+  long *plVar12;
+  uint uVar13;
+  code *pcVar14;
+  uint uVar15;
+  long lVar16;
+  int iVar17;
+  undefined8 **local_68;
+  long *local_38;
+  undefined8 **local_30;
+  long *local_28;
+  undefined8 *local_20;
+  long local_18;
+  undefined8 **local_10;
+  long local_8;
+  
+  lVar8 = *param_1;
+  local_8 = ___stack_chk_guard;
+  if (*(int *)(lVar8 + -4) == 0) {
+LAB_026df248:
+    if (local_8 != ___stack_chk_guard) {
+                    /* WARNING: Subroutine does not return */
+      __stack_chk_fail(0);
+    }
+    return;
+  }
+  lVar16 = 0;
+  iVar17 = 0;
+  do {
+    local_38 = (long *)0x0;
+    iVar7 = FUN_02701378(&local_38,*(undefined8 *)(lVar8 + lVar16),0,0);
+    plVar12 = local_38;
+    if (iVar7 == 0) {
+      if (local_38 != (long *)0x0) {
+        pcVar14 = *(code **)(*local_38 + 0x10);
+        uVar9 = FUN_01b5d6b8();
+        plVar10 = (long *)(*pcVar14)(plVar12,uVar9);
+        plVar12 = local_38;
+        if (plVar10 != (long *)0x0) {
+          (**(code **)(*plVar10 + 0x30))();
+          FUN_01d896a8(local_38);
+          (**(code **)(*plVar10 + 0x450))(plVar10,0);
+          FUN_01d8973c(local_38);
+          (**(code **)(*local_38 + 0xc0))(local_38);
+          goto LAB_026df1dc;
+        }
+        if (local_38 != (long *)0x0) {
+          pcVar14 = *(code **)(*local_38 + 0x10);
+          uVar9 = FUN_01b43aa0();
+          plVar10 = (long *)(*pcVar14)(plVar12,uVar9);
+          plVar12 = local_38;
+          if (plVar10 != (long *)0x0) {
+            (**(code **)(*plVar10 + 0x30))();
+            local_28 = (long *)0x0;
+            local_30 = (undefined8 **)&DAT_036487e0;
+            DAT_036487d0 = DAT_036487d0 + 1;
+                    /* try { // try from 026df2ec to 026df323 has its CatchHandler @ 026df72c */
+            iVar7 = FUN_02701904(plVar10,&local_28,1,1);
+            if (iVar7 == 0) {
+              while ((long *)local_28[2] != (long *)0x0) {
+                cVar6 = (**(code **)(*(long *)local_28[2] + 0x70))();
+                if (cVar6 != '\0') {
+                  if (local_28 == (long *)0x0) goto LAB_026df498;
+                  break;
+                }
+                local_20 = (undefined8 *)0x0;
+                FUN_027018b8(local_28,&local_20);
+                ppuVar5 = local_30;
+                uVar2 = *(uint *)((long)local_30 + -4);
+                if ((&local_20 < local_30) || (local_30 + uVar2 < &local_20)) {
+                  local_18 = CONCAT71(local_18._1_7_,1);
+                  bVar4 = true;
+                  local_10 = (undefined8 **)0x0;
+                  if (*(int *)(local_30 + -2) < 2) goto LAB_026df504;
+LAB_026df370:
+                  uVar15 = uVar2 + 1;
+                  uVar13 = *(uint *)((long)local_30 + -0xc);
+                  local_68 = local_30 + -2;
+                  if ((int)uVar13 < 1) {
+                    uVar3 = -(uVar13 * *(int *)((long)local_30 + -4)) / 100 +
+                            *(int *)((long)local_30 + -4);
+                    if (uVar3 < uVar15) {
+                      uVar3 = uVar15;
+                    }
+                  }
+                  else {
+                    uVar3 = 0;
+                    if (uVar13 != 0) {
+                      uVar3 = ((uVar15 + uVar13) - 1) / uVar13;
+                    }
+                    uVar3 = uVar3 * uVar13;
+                  }
+                  uVar1 = uVar3 * 8 + 0x10;
+                    /* try { // try from 026df3b4 to 026df437 has its CatchHandler @ 026df880 */
+                  if ((uVar1 <= uVar3) ||
+                     (puVar11 = (undefined4 *)thunk_FUN_02a18778(uVar1),
+                     puVar11 == (undefined4 *)0x0)) {
+                    uVar9 = __cxa_allocate_exception(8);
+                    /* try { // try from 026df8a4 to 026df8a7 has its CatchHandler @ 026df8ec */
+                    FUN_0254b350(uVar9,9);
+                    /* WARNING: Subroutine does not return */
+                    /* try { // try from 026df8bc to 026df8bf has its CatchHandler @ 026df880 */
+                    __cxa_throw(uVar9,&PTR_PTR_033e45b0,FUN_0254b54c);
+                  }
+                  puVar11[3] = 0;
+                  *puVar11 = 1;
+                  uVar1 = *(uint *)((long)ppuVar5 + -4);
+                  puVar11[1] = uVar13;
+                  if (uVar1 < uVar15) {
+                    uVar15 = uVar1;
+                  }
+                  puVar11[2] = uVar3;
+                  local_30 = memcpy(puVar11 + 4,ppuVar5,(ulong)uVar15 << 3);
+                  iVar7 = *(int *)(ppuVar5 + -2);
+                  puVar11[3] = uVar15;
+                  *(int *)(ppuVar5 + -2) = iVar7 + -1;
+                  if ((iVar7 + -1 == 0) && (local_68 != (undefined8 **)&DAT_036487d0)) {
+LAB_026df430:
+                    FUN_02a1d4a4(local_68);
+                  }
+                }
+                else {
+                  local_18 = (ulong)local_18._1_7_ << 8;
+                  local_10 = (undefined8 **)&DAT_036487d0;
+                  DAT_036487d0 = DAT_036487d0 + 1;
+                  bVar4 = false;
+                  if (1 < *(int *)(local_30 + -2)) goto LAB_026df370;
+LAB_026df504:
+                  uVar15 = uVar2 + 1;
+                  if (*(uint *)(local_30 + -1) < uVar15) {
+                    if (bVar4) {
+                      local_68 = local_30 + -2;
+                      uVar13 = *(uint *)((long)local_30 + -0xc);
+                      if ((int)uVar13 < 1) goto LAB_026df6d4;
+LAB_026df568:
+                      uVar3 = 0;
+                      if (uVar13 != 0) {
+                        uVar3 = ((uVar15 + uVar13) - 1) / uVar13;
+                      }
+                      uVar3 = uVar3 * uVar13;
+                      cVar6 = (char)local_18;
+                    }
+                    else {
+                      iVar7 = *(int *)local_10;
+                      *(int *)local_10 = iVar7 + -1;
+                      if ((iVar7 + -1 == 0) && (local_10 != (undefined8 **)&DAT_036487d0)) {
+                    /* try { // try from 026df538 to 026df5a3 has its CatchHandler @ 026df880 */
+                        FUN_02a1d4a4();
+                      }
+                      local_68 = local_30 + -2;
+                      uVar13 = *(uint *)((long)local_30 + -0xc);
+                      *(int *)(local_30 + -2) = *(int *)(local_30 + -2) + 1;
+                      local_10 = local_68;
+                      if (0 < (int)uVar13) goto LAB_026df568;
+LAB_026df6d4:
+                      uVar3 = -(uVar13 * *(int *)((long)local_30 + -4)) / 100 +
+                              *(int *)((long)local_30 + -4);
+                      cVar6 = (char)local_18;
+                      if (uVar3 < uVar15) {
+                        uVar3 = uVar15;
+                      }
+                    }
+                    ppuVar5 = local_30;
+                    if ((cVar6 != '\0') && (*(int *)((long)local_30 + -4) != 0)) {
+                      lVar8 = FUN_02a1d440(local_68,(ulong)uVar3 * 8 + 0x10,
+                                           (ulong)*(uint *)(local_30 + -1) * 8 + 0x10);
+                      if (lVar8 == 0) {
+                        uVar9 = __cxa_allocate_exception(8);
+                    /* try { // try from 026df710 to 026df713 has its CatchHandler @ 026df764 */
+                        FUN_0254b350(uVar9,9);
+                    /* WARNING: Subroutine does not return */
+                    /* try { // try from 026df728 to 026df72b has its CatchHandler @ 026df880 */
+                        __cxa_throw(uVar9,&PTR_PTR_033e45b0,FUN_0254b54c);
+                      }
+                      local_30 = (undefined8 **)(lVar8 + 0x10);
+                      *(uint *)(lVar8 + 8) = uVar3;
+                      if (*(uint *)(lVar8 + 0xc) < uVar15) {
+                        uVar15 = *(uint *)(lVar8 + 0xc);
+                      }
+                      *(uint *)(lVar8 + 0xc) = uVar15;
+                      goto LAB_026df43c;
+                    }
+                    uVar1 = uVar3 * 8 + 0x10;
+                    /* try { // try from 026df5fc to 026df5ff has its CatchHandler @ 026df880 */
+                    if ((uVar1 <= uVar3) ||
+                       (puVar11 = (undefined4 *)thunk_FUN_02a18778(uVar1),
+                       puVar11 == (undefined4 *)0x0)) {
+                      uVar9 = __cxa_allocate_exception(8);
+                    /* try { // try from 026df8d0 to 026df8d3 has its CatchHandler @ 026df8f0 */
+                      FUN_0254b350(uVar9,9);
+                    /* WARNING: Subroutine does not return */
+                    /* try { // try from 026df8e8 to 026df8eb has its CatchHandler @ 026df880 */
+                      __cxa_throw(uVar9,&PTR_PTR_033e45b0,FUN_0254b54c);
+                    }
+                    puVar11[3] = 0;
+                    *puVar11 = 1;
+                    uVar1 = *(uint *)((long)ppuVar5 + -4);
+                    puVar11[1] = uVar13;
+                    if (uVar1 < uVar15) {
+                      uVar15 = uVar1;
+                    }
+                    puVar11[2] = uVar3;
+                    local_30 = memcpy(puVar11 + 4,ppuVar5,(ulong)uVar15 << 3);
+                    iVar7 = *(int *)(ppuVar5 + -2);
+                    puVar11[3] = uVar15;
+                    *(int *)(ppuVar5 + -2) = iVar7 + -1;
+                    if ((local_68 == (undefined8 **)&DAT_036487d0) || (iVar7 + -1 != 0))
+                    goto LAB_026df43c;
+                    goto LAB_026df430;
+                  }
+                }
+LAB_026df43c:
+                local_30[uVar2] = local_20;
+                if ((((char)local_18 == '\0') &&
+                    (iVar7 = *(int *)local_10, *(int *)local_10 = iVar7 + -1, iVar7 + -1 == 0)) &&
+                   (local_10 != (undefined8 **)&DAT_036487d0)) {
+                  FUN_02a1d4a4();
+                }
+                *(uint *)((long)local_30 + -4) = uVar2 + 1;
+                plVar12 = (long *)local_28[2];
+                if (plVar12 == (long *)0x0) break;
+                    /* try { // try from 026df5dc to 026df5df has its CatchHandler @ 026df72c */
+                (**(code **)(*plVar12 + 0x88))(plVar12,1,1);
+              }
+              (**(code **)(*local_28 + 8))(local_28);
+            }
+LAB_026df498:
+                    /* try { // try from 026df4a8 to 026df4ab has its CatchHandler @ 026df72c */
+            (**(code **)(*local_38 + 0xc0))(local_38);
+            if (*(int *)((long)local_30 + -4) != 0) {
+                    /* try { // try from 026df6ac to 026df6af has its CatchHandler @ 026df72c */
+              FUN_026df110(&local_30);
+            }
+            iVar7 = *(int *)(local_30 + -2);
+            *(int *)(local_30 + -2) = iVar7 + -1;
+            if ((local_30 != (undefined8 **)&DAT_036487e0) && (iVar7 + -1 == 0)) {
+              FUN_02a1d4a4();
+            }
+            goto LAB_026df1dc;
+          }
+          if (local_38 != (long *)0x0) {
+            pcVar14 = *(code **)(*local_38 + 0x10);
+            uVar9 = FUN_01b438b0();
+            plVar12 = (long *)(*pcVar14)(plVar12,uVar9);
+            if (plVar12 != (long *)0x0) {
+              (**(code **)(*plVar12 + 0x30))();
+              local_20 = &DAT_036487e0;
+              DAT_036487d0 = DAT_036487d0 + 1;
+                    /* try { // try from 026df7d8 to 026df80f has its CatchHandler @ 026df844 */
+              local_18 = FUN_01ead9fc(plVar12);
+              FUN_009ac550(&local_20,*(undefined4 *)((long)local_20 + -4));
+              (**(code **)(*local_38 + 0xc0))(local_38);
+              FUN_026df110(&local_20);
+              iVar7 = *(int *)(local_20 + -2);
+              *(int *)(local_20 + -2) = iVar7 + -1;
+              if ((iVar7 + -1 == 0) && (local_20 != &DAT_036487e0)) {
+                FUN_02a1d4a4();
+              }
+              goto LAB_026df1dc;
+            }
+          }
+        }
+      }
+      (**(code **)(*local_38 + 0xc0))(local_38);
+      lVar8 = *param_1;
+      if (*(uint *)(lVar8 + -4) <= iVar17 + 1U) goto LAB_026df248;
+    }
+    else {
+LAB_026df1dc:
+      lVar8 = *param_1;
+      if (*(uint *)(lVar8 + -4) <= iVar17 + 1U) goto LAB_026df248;
+    }
+    iVar17 = iVar17 + 1;
+    lVar16 = lVar16 + 8;
+  } while( true );
+}
+
+
+[CALLREF] 0x26df180 -> 0x1b5d6b8 UNCONDITIONAL_CALL
+[CALLREF] 0x26df1a8 -> 0x1d896a8 UNCONDITIONAL_CALL
+[CALLREF] 0x26df1c4 -> 0x1d8973c UNCONDITIONAL_CALL
+[CALLREF] 0x26df20c -> 0x2701378 UNCONDITIONAL_CALL
+[CALLREF] 0x26df290 -> 0x1b43aa0 UNCONDITIONAL_CALL
+[CALLREF] 0x26df2ec -> 0x2701904 UNCONDITIONAL_CALL
+[CALLREF] 0x26df320 -> 0x27018b8 UNCONDITIONAL_CALL
+[CALLREF] 0x26df3b4 -> 0x2a1d43c UNCONDITIONAL_CALL
+[CALLREF] 0x26df3f8 -> 0x8a2580 UNCONDITIONAL_CALL
+[CALLREF] 0x26df434 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x26df470 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x26df4dc -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x26df538 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x26df5a0 -> 0x2a1d440 UNCONDITIONAL_CALL
+[CALLREF] 0x26df5fc -> 0x2a1d43c UNCONDITIONAL_CALL
+[CALLREF] 0x26df640 -> 0x8a2580 UNCONDITIONAL_CALL
+[CALLREF] 0x26df6ac -> 0x26df110 UNCONDITIONAL_CALL
+[CALLREF] 0x26df704 -> 0x2a3f8fc UNCONDITIONAL_CALL
+[CALLREF] 0x26df710 -> 0x254b350 UNCONDITIONAL_CALL
+[CALLREF] 0x26df728 -> 0x2a40c24 UNCONDITIONAL_CALL
+[CALLREF] 0x26df78c -> 0x1b438b0 UNCONDITIONAL_CALL
+[CALLREF] 0x26df7d8 -> 0x1ead9fc UNCONDITIONAL_CALL
+[CALLREF] 0x26df7f0 -> 0x9ac550 UNCONDITIONAL_CALL
+[CALLREF] 0x26df80c -> 0x26df110 UNCONDITIONAL_CALL
+[CALLREF] 0x26df838 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x26df840 -> 0x8a12b0 UNCONDITIONAL_CALL
+[CALLREF] 0x26df898 -> 0x2a3f8fc UNCONDITIONAL_CALL
+[CALLREF] 0x26df8a4 -> 0x254b350 UNCONDITIONAL_CALL
+[CALLREF] 0x26df8bc -> 0x2a40c24 UNCONDITIONAL_CALL
+[CALLREF] 0x26df8c4 -> 0x2a3f8fc UNCONDITIONAL_CALL
+[CALLREF] 0x26df8d0 -> 0x254b350 UNCONDITIONAL_CALL
+[CALLREF] 0x26df8e8 -> 0x2a40c24 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x2740968 FUN_02740968 =====
+[ALIASES] 0x274096c
+[SIZE] 44
+[XREF] 0x2cf98cc INDIRECTION caller=<no-function>
+[XREF] 0x3178f50 DATA caller=<no-function>
+[XREF] 0x275f2fc UNCONDITIONAL_CALL caller=FUN_0275f2d0@0x275f2d0
+[XREF] 0x275f364 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x3603e60 DATA caller=<no-function>
+[XREF] 0x360c2e0 DATA caller=<no-function>
+[XREF] 0x360c730 DATA caller=<no-function>
+[XREF] 0x360e4a0 DATA caller=<no-function>
+[XREF] 0x3610470 DATA caller=<no-function>
+[XREF] 0x3610900 DATA caller=<no-function>
+[C]
+
+void FUN_02740968(long param_1)
+
+{
+  FUN_0273e614();
+  FUN_0273e104(param_1 + 0x1b8);
+  FUN_02743854(param_1);
+  return;
+}
+
+
+[CALLREF] 0x2740978 -> 0x273e614 UNCONDITIONAL_CALL
+[CALLREF] 0x2740980 -> 0x273e104 UNCONDITIONAL_CALL
+[CALLREF] 0x2740990 -> 0x2743854 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x2740994 FUN_02740994 =====
+[ALIASES] 0x2740af4,0x2740b20
+[SIZE] 468
+[XREF] 0x2cf98d4 INDIRECTION caller=<no-function>
+[XREF] 0x3178f78 DATA caller=<no-function>
+[XREF] 0x2740b6c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2740b74 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2740b7c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x3604488 DATA caller=<no-function>
+[XREF] 0x360d018 DATA caller=<no-function>
+[XREF] 0x360ef08 DATA caller=<no-function>
+[XREF] 0x3610f78 DATA caller=<no-function>
+[C]
+
+void FUN_02740994(long *param_1,undefined4 param_2,undefined8 param_3,undefined4 param_4,
+                 undefined8 param_5,undefined8 param_6,long param_7,long *param_8)
+
+{
+  long *plVar1;
+  int iVar2;
+  long *plVar3;
+  long lVar4;
+  
+  if (param_1[0x302] == 0) {
+    (**(code **)(*param_1 + 0x490))();
+  }
+  plVar1 = param_1 + 0x39a;
+  plVar3 = (long *)(**(code **)(param_1[0x39a] + 8))(plVar1);
+  lVar4 = (**(code **)(*plVar3 + 8))();
+  if (lVar4 == 0) {
+    FUN_027442e4(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+    return;
+  }
+  lVar4 = FUN_024871f0(param_1);
+  if (((*(char *)(lVar4 + 0xd0) == '\0') ||
+      (iVar2 = (**(code **)(*(long *)param_1[0x1d9] + 0x1c0))((long *)param_1[0x1d9]), iVar2 < 3))
+     || (((param_7 == 0 || (*(long *)(param_7 + 0x28) == 0)) &&
+         ((param_8 == (long *)0x0 || (*param_8 == 0)))))) {
+    FUN_022f39e0(param_1 + 0x7f,param_2,param_3,param_4);
+    return;
+  }
+  FUN_02734998(plVar1,0,1,1);
+  FUN_0273551c(plVar1,0x405,1,1);
+  FUN_022f39e0(param_1 + 0x7f,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+  FUN_027349fc(plVar1,0,1,0);
+  return;
+}
+
+
+[CALLREF] 0x2740a0c -> 0x24871f0 UNCONDITIONAL_CALL
+[CALLREF] 0x2740a48 -> 0x22f39e0 UNCONDITIONAL_CALL
+[CALLREF] 0x2740a6c -> 0x27442e4 UNCONDITIONAL_CALL
+[CALLREF] 0x2740ac8 -> 0x2734998 UNCONDITIONAL_CALL
+[CALLREF] 0x2740adc -> 0x273551c UNCONDITIONAL_CALL
+[CALLREF] 0x2740b00 -> 0x22f39e0 UNCONDITIONAL_CALL
+[CALLREF] 0x2740b24 -> 0x27349fc UNCONDITIONAL_CALL
+
+===== FUNCTION 0x27419b8 FUN_027419b8 =====
+[ALIASES] 0x27419b8
+[SIZE] 1748
+[C]
+
+void FUN_027419b8(undefined8 param_1,code *param_2,undefined8 *param_3)
+
+{
+  long lVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  long *plVar5;
+  long lVar6;
+  long lVar7;
+  long lVar8;
+  long unaff_x19;
+  long unaff_x20;
+  long unaff_x21;
+  int *unaff_x22;
+  double *unaff_x24;
+  long unaff_x29;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  
+  *(undefined8 *)(unaff_x29 + 0xd8) = *param_3;
+  plVar5 = (long *)(*param_2)();
+  lVar6 = (**(code **)(*plVar5 + 8))();
+  if (lVar6 == 0) {
+    FUN_027450d0();
+    goto LAB_02741b78;
+  }
+  if ((*(int *)(unaff_x20 + 0x16d0) < 3) || (*(char *)(unaff_x21 + 0xc40) != '\0')) {
+    if (*(char *)(unaff_x21 + 0xdf0) == '\0') {
+      if (*(char *)(unaff_x21 + 0xc68) == '\0') {
+        FUN_02736b80();
+      }
+      else {
+        FUN_0273704c();
+      }
+      goto LAB_02741b78;
+    }
+    if (*(char *)(unaff_x21 + 0xc68) != '\0') {
+      FUN_0272fe20();
+    }
+  }
+  else {
+    if (*(char *)(unaff_x21 + 0x732) != '\0') {
+      plVar5 = *(long **)(unaff_x20 + 0x16a8);
+      if ((int)plVar5[1] == -1) {
+        FUN_0273d490();
+      }
+      else if ((int)plVar5[1] == 1) {
+        lVar8 = *plVar5;
+        iVar2 = unaff_x22[1];
+        iVar4 = unaff_x22[2];
+        lVar6 = lVar8 + (long)*unaff_x22 * 0x18;
+        dVar9 = *(double *)(lVar8 + (long)*unaff_x22 * 0x18);
+        lVar7 = lVar8 + (long)iVar2 * 0x18;
+        dVar10 = *(double *)(lVar6 + 0x10);
+        lVar1 = lVar8 + (long)iVar4 * 0x18;
+        *(double *)(unaff_x29 + 0x98) = -*(double *)(lVar6 + 8);
+        *(double *)(unaff_x29 + 0xa0) = -dVar10;
+        *(double *)(unaff_x29 + 0x90) = -dVar9;
+        dVar10 = *(double *)(lVar7 + 0x10);
+        dVar9 = *(double *)(lVar8 + (long)iVar2 * 0x18);
+        *(double *)(unaff_x29 + 0xb0) = -*(double *)(lVar7 + 8);
+        *(double *)(unaff_x29 + 0xb8) = -dVar10;
+        *(double *)(unaff_x29 + 0xa8) = -dVar9;
+        dVar10 = *(double *)(lVar1 + 0x10);
+        dVar9 = *(double *)(lVar8 + (long)iVar4 * 0x18);
+        *(double *)(unaff_x29 + 200) = -*(double *)(lVar1 + 8);
+        *(double *)(unaff_x29 + 0xd0) = -dVar10;
+        *(double *)(unaff_x29 + 0xc0) = -dVar9;
+        FUN_0273d490();
+      }
+      else {
+        lVar7 = *plVar5;
+        iVar2 = *unaff_x22;
+        *(undefined8 *)(unaff_x29 + 0x98) = 0;
+        *(undefined8 *)(unaff_x29 + 0x90) = 0;
+        lVar6 = lVar7 + (long)iVar2 * 0x18;
+        dVar11 = unaff_x24[1];
+        *(undefined8 *)(unaff_x29 + 0xa8) = 0;
+        *(undefined8 *)(unaff_x29 + 0xa0) = 0;
+        dVar10 = *unaff_x24;
+        *(undefined8 *)(unaff_x29 + 0xb8) = 0;
+        *(undefined8 *)(unaff_x29 + 0xb0) = 0;
+        dVar9 = unaff_x24[2];
+        *(undefined8 *)(unaff_x29 + 0xc0) = 0;
+        *(undefined8 *)(unaff_x29 + 200) = 0;
+        *(undefined8 *)(unaff_x29 + 0xd0) = 0;
+        dVar14 = *(double *)(lVar7 + (long)iVar2 * 0x18);
+        *(double *)(unaff_x29 + 0x90) = dVar14;
+        dVar13 = *(double *)(lVar6 + 8);
+        *(double *)(unaff_x29 + 0x98) = dVar13;
+        dVar12 = *(double *)(lVar6 + 0x10);
+        *(double *)(unaff_x29 + 0xa0) = dVar12;
+        if (dVar13 * dVar11 + dVar10 * dVar14 + dVar9 * dVar12 < 0.0) {
+          *(double *)(unaff_x29 + 0x90) = -dVar14;
+          *(double *)(unaff_x29 + 0x98) = -dVar13;
+          *(double *)(unaff_x29 + 0xa0) = -dVar12;
+        }
+        lVar6 = lVar7 + (long)unaff_x22[1] * 0x18;
+        dVar14 = *(double *)(lVar7 + (long)unaff_x22[1] * 0x18);
+        *(double *)(unaff_x29 + 0xa8) = dVar14;
+        dVar13 = *(double *)(lVar6 + 8);
+        *(double *)(unaff_x29 + 0xb0) = dVar13;
+        dVar12 = *(double *)(lVar6 + 0x10);
+        *(double *)(unaff_x29 + 0xb8) = dVar12;
+        if (dVar13 * dVar11 + dVar10 * dVar14 + dVar9 * dVar12 < 0.0) {
+          *(double *)(unaff_x29 + 0xa8) = -dVar14;
+          *(double *)(unaff_x29 + 0xb0) = -dVar13;
+          *(double *)(unaff_x29 + 0xb8) = -dVar12;
+        }
+        lVar6 = lVar7 + (long)unaff_x22[2] * 0x18;
+        dVar14 = *(double *)(lVar7 + (long)unaff_x22[2] * 0x18);
+        *(double *)(unaff_x29 + 0xc0) = dVar14;
+        dVar12 = *(double *)(lVar6 + 8);
+        *(double *)(unaff_x29 + 200) = dVar12;
+        dVar13 = *(double *)(lVar6 + 0x10);
+        *(double *)(unaff_x29 + 0xd0) = dVar13;
+        if (dVar12 * dVar11 + dVar10 * dVar14 + dVar9 * dVar13 < 0.0) {
+          *(double *)(unaff_x29 + 0xc0) = -dVar14;
+          *(double *)(unaff_x29 + 200) = -dVar12;
+          *(double *)(unaff_x29 + 0xd0) = -dVar13;
+        }
+        FUN_0273d490();
+      }
+      goto LAB_02741b78;
+    }
+    if (*(char *)(unaff_x21 + 0xdf0) == '\0') {
+      if (*(char *)(unaff_x21 + 0x731) == '\0') {
+        if (*(char *)(unaff_x21 + 0xc68) == '\0') {
+          FUN_02736dc8();
+        }
+        else {
+          FUN_02737304();
+        }
+      }
+      else if (*(char *)(unaff_x21 + 0xc68) == '\0') {
+        iVar2 = *unaff_x22;
+        iVar4 = unaff_x22[1];
+        iVar3 = unaff_x22[2];
+        lVar6 = *(long *)(unaff_x20 + 0x16a0);
+        if (*(char *)(unaff_x21 + 0x735) == '\0') {
+          *(long *)(unaff_x29 + 0x70) = *(long *)(unaff_x20 + 0x1bf0) + (long)iVar2 * 0x10;
+          *(long *)(unaff_x29 + 0x78) = lVar6 + (long)iVar3 * 0x18;
+          *(long *)(unaff_x29 + 0x80) = lVar6 + (long)iVar4 * 0x18;
+          *(long *)(unaff_x29 + 0x88) = lVar6 + (long)iVar2 * 0x18;
+          FUN_023ecb88(unaff_x20 + 0x3f0);
+        }
+        FUN_02737610();
+      }
+      else {
+        iVar2 = *unaff_x22;
+        iVar4 = unaff_x22[1];
+        iVar3 = unaff_x22[2];
+        lVar6 = *(long *)(unaff_x20 + 0x16a0);
+        lVar7 = *(long *)(*(long *)(unaff_x20 + 0x16a8) + 0x10);
+        if (*(char *)(unaff_x21 + 0x735) == '\0') {
+          *(long *)(unaff_x29 + 0x60) = lVar7 + (long)iVar3 * 4;
+          *(long *)(unaff_x29 + 0x68) = lVar7 + (long)iVar4 * 4;
+          *(long *)(unaff_x29 + 0x70) = lVar7 + (long)iVar2 * 4;
+          *(long *)(unaff_x29 + 0x78) = lVar6 + (long)iVar3 * 0x18;
+          *(long *)(unaff_x29 + 0x80) = lVar6 + (long)iVar4 * 0x18;
+          *(long *)(unaff_x29 + 0x88) = lVar6 + (long)iVar2 * 0x18;
+          FUN_023ecb88(unaff_x20 + 0x3f0);
+        }
+        FUN_02737a24();
+      }
+      goto LAB_02741b78;
+    }
+    if (*(char *)(unaff_x21 + 0xc68) != '\0') {
+      FUN_0272fe20();
+    }
+    FUN_0272fbac();
+    if (*(char *)(unaff_x21 + 0x731) != '\0') {
+      iVar2 = *unaff_x22;
+      iVar4 = unaff_x22[1];
+      lVar6 = *(long *)(unaff_x20 + 0x1bf0);
+      if (*(char *)(unaff_x21 + 0x735) == '\0') {
+        *(long *)(unaff_x29 + 0x78) = lVar6 + (long)unaff_x22[2] * 0x10;
+        *(long *)(unaff_x29 + 0x80) = lVar6 + (long)iVar4 * 0x10;
+        *(long *)(unaff_x29 + 0x88) = lVar6 + (long)iVar2 * 0x10;
+        FUN_023ecb88(unaff_x20 + 0x3f0);
+      }
+      FUN_027320b8();
+    }
+  }
+  FUN_0272cb68();
+LAB_02741b78:
+  if (*(long *)(unaff_x29 + 0xd8) != **(long **)(unaff_x19 + 0xc68)) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+
+[CALLREF] 0x2741a20 -> 0x272fe20 UNCONDITIONAL_CALL
+[CALLREF] 0x2741a2c -> 0x272cb68 UNCONDITIONAL_CALL
+[CALLREF] 0x2741b60 -> 0x273d490 UNCONDITIONAL_CALL
+[CALLREF] 0x2741b74 -> 0x27450d0 UNCONDITIONAL_CALL
+[CALLREF] 0x2741c04 -> 0x273704c UNCONDITIONAL_CALL
+[CALLREF] 0x2741c30 -> 0x272fbac UNCONDITIONAL_CALL
+[CALLREF] 0x2741c6c -> 0x27320b8 UNCONDITIONAL_CALL
+[CALLREF] 0x2741cac -> 0x2736b80 UNCONDITIONAL_CALL
+[CALLREF] 0x2741d40 -> 0x23ecb88 UNCONDITIONAL_CALL
+[CALLREF] 0x2741d80 -> 0x2737a24 UNCONDITIONAL_CALL
+[CALLREF] 0x2741de8 -> 0x2737304 UNCONDITIONAL_CALL
+[CALLREF] 0x2741e00 -> 0x23ecb88 UNCONDITIONAL_CALL
+[CALLREF] 0x2741e94 -> 0x272fe20 UNCONDITIONAL_CALL
+[CALLREF] 0x2741ef8 -> 0x23ecb88 UNCONDITIONAL_CALL
+[CALLREF] 0x2741f2c -> 0x2737610 UNCONDITIONAL_CALL
+[CALLREF] 0x2741f78 -> 0x2736dc8 UNCONDITIONAL_CALL
+[CALLREF] 0x2741fc0 -> 0x273d490 UNCONDITIONAL_CALL
+[CALLREF] 0x2742080 -> 0x273d490 UNCONDITIONAL_CALL
+[CALLREF] 0x2742088 -> 0x8a12b0 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x27418a4 FUN_027418a4 =====
+[ALIASES] 0x27418a4
+[SIZE] 12
+[C]
+
+void FUN_027418a4(void)
+
+{
+  FUN_027599ec();
+  return;
+}
+
+
+[CALLREF] 0x27418ac -> 0x27599ec UNCONDITIONAL_CALL
+
+===== FUNCTION 0x273fc1c FUN_0273fc1c =====
+[ALIASES] 0x273ff90
+[SIZE] 1236
+[XREF] 0x2cf989c INDIRECTION caller=<no-function>
+[XREF] 0x3178db8 DATA caller=<no-function>
+[XREF] 0x3358b1a DATA caller=<no-function>
+[XREF] 0x2743664 UNCONDITIONAL_CALL caller=<no-function>
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0273fc1c(long *param_1,uint param_2,undefined8 *param_3)
+
+{
+  long lVar1;
+  undefined8 *puVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  long lVar6;
+  long lVar7;
+  undefined8 *puVar8;
+  bool bVar9;
+  undefined8 *puVar10;
+  undefined1 auVar11 [16];
+  undefined8 local_88 [2];
+  char local_78;
+  int *local_70;
+  long local_68;
+  char local_18;
+  int *local_10;
+  
+  lVar7 = ___stack_chk_guard;
+  puVar8 = (undefined8 *)*param_1;
+  uVar4 = *(uint *)((long)puVar8 + -4);
+  if (param_2 != uVar4) {
+    if (uVar4 <= param_2) {
+      auVar11 = FUN_0273fbc8(0x1c);
+      local_88[0] = auVar11._8_8_;
+      lVar7 = auVar11._0_8_;
+      puVar8 = *(undefined8 **)(lVar7 + 0x1b0);
+      local_68 = ___stack_chk_guard;
+      uVar4 = *(uint *)((long)puVar8 + -4);
+      if ((local_88 < puVar8) || (puVar8 + uVar4 < local_88)) {
+        local_70 = (int *)0x0;
+        local_78 = '\x01';
+        bVar9 = true;
+      }
+      else {
+        local_78 = '\0';
+        bVar9 = false;
+        local_70 = &DAT_036487d0;
+        DAT_036487d0 = DAT_036487d0 + 1;
+      }
+      uVar5 = uVar4 + 1;
+      if (*(int *)(puVar8 + -2) < 2) {
+        if (uVar5 <= *(uint *)(puVar8 + -1)) goto LAB_02740008;
+        if (!bVar9) {
+          iVar3 = *local_70;
+          *local_70 = iVar3 + -1;
+          if ((iVar3 + -1 == 0) && (local_70 != &DAT_036487d0)) {
+                    /* try { // try from 027400ac to 027400db has its CatchHandler @ 02740108 */
+            FUN_02a1d4a4();
+            puVar8 = *(undefined8 **)(lVar7 + 0x1b0);
+          }
+          local_70 = (int *)(puVar8 + -2);
+          *(int *)(puVar8 + -2) = *(int *)(puVar8 + -2) + 1;
+        }
+        FUN_0273e494(lVar7 + 0x1b0,uVar5,local_78,0);
+      }
+      else {
+                    /* try { // try from 02740000 to 02740003 has its CatchHandler @ 02740108 */
+        FUN_0273e494(lVar7 + 0x1b0,uVar5,0,0);
+      }
+      puVar8 = *(undefined8 **)(lVar7 + 0x1b0);
+LAB_02740008:
+      if (puVar8 + uVar4 != (undefined8 *)0x0) {
+        puVar8[uVar4] = local_88[0];
+      }
+      if (((local_78 == '\0') && (iVar3 = *local_70, *local_70 = iVar3 + -1, iVar3 + -1 == 0)) &&
+         (local_70 != &DAT_036487d0)) {
+        FUN_02a1d4a4();
+      }
+      *(uint *)(*(long *)(lVar7 + 0x1b0) + -4) = uVar5;
+      if (local_68 != ___stack_chk_guard) {
+                    /* WARNING: Subroutine does not return */
+        __stack_chk_fail();
+      }
+      return;
+    }
+    if ((param_3 < puVar8) || (puVar8 + uVar4 < param_3)) {
+      local_18 = '\x01';
+      bVar9 = true;
+      local_10 = (int *)0x0;
+      if (1 < *(int *)(puVar8 + -2)) goto LAB_0273fc88;
+LAB_0273fda0:
+      if (*(uint *)(puVar8 + -1) < uVar4 + 1) {
+        if (!bVar9) {
+          iVar3 = *local_10;
+          *local_10 = iVar3 + -1;
+          if ((iVar3 + -1 == 0) && (local_10 != &DAT_036487d0)) {
+                    /* try { // try from 0273fdd4 to 0273fe03 has its CatchHandler @ 0273ff60 */
+            FUN_02a1d4a4();
+            puVar8 = (undefined8 *)*param_1;
+          }
+          local_10 = (int *)(puVar8 + -2);
+          *(int *)(puVar8 + -2) = *(int *)(puVar8 + -2) + 1;
+        }
+        FUN_0273e494(param_1,uVar4 + 1,local_18,0);
+        goto LAB_0273fc9c;
+      }
+    }
+    else {
+      local_18 = '\0';
+      bVar9 = false;
+      local_10 = &DAT_036487d0;
+      DAT_036487d0 = DAT_036487d0 + 1;
+      if (*(int *)(puVar8 + -2) < 2) goto LAB_0273fda0;
+LAB_0273fc88:
+                    /* try { // try from 0273fc98 to 0273fc9b has its CatchHandler @ 0273ff60 */
+      FUN_0273e494(param_1,uVar4 + 1,0,0);
+LAB_0273fc9c:
+      puVar8 = (undefined8 *)*param_1;
+    }
+    lVar1 = (ulong)param_2 + 1;
+    uVar4 = uVar4 - param_2;
+    puVar2 = puVar8 + lVar1;
+    puVar10 = puVar8 + param_2;
+    *(int *)((long)puVar8 + -4) = *(int *)((long)puVar8 + -4) + 1;
+    if ((puVar10 < puVar2) && (puVar2 < puVar10 + uVar4)) {
+      uVar5 = uVar4 - 1;
+      if (uVar4 != 0) {
+        do {
+          puVar2[uVar5] = puVar10[uVar5];
+          uVar5 = uVar5 - 1;
+        } while (uVar5 != 0xffffffff);
+        goto LAB_0273fcf8;
+      }
+    }
+    else {
+      lVar6 = 0;
+      if (uVar4 != 0) {
+        do {
+          puVar2[lVar6] = puVar10[lVar6];
+          lVar6 = lVar6 + 1;
+        } while (lVar6 != (ulong)(uVar4 - 1) + 1);
+LAB_0273fcf8:
+        puVar10 = (undefined8 *)(*param_1 + lVar1 * 8 + -8);
+      }
+    }
+    *puVar10 = *param_3;
+    if (((local_18 == '\0') && (iVar3 = *local_10, *local_10 = iVar3 + -1, iVar3 + -1 == 0)) &&
+       (local_10 != &DAT_036487d0)) {
+      FUN_02a1d4a4();
+    }
+    goto LAB_0273fd38;
+  }
+  if ((param_3 < puVar8) || (puVar8 + param_2 < param_3)) {
+    local_10 = (int *)0x0;
+    local_18 = '\x01';
+    bVar9 = true;
+  }
+  else {
+    local_18 = '\0';
+    bVar9 = false;
+    local_10 = &DAT_036487d0;
+    DAT_036487d0 = DAT_036487d0 + 1;
+  }
+  uVar4 = param_2 + 1;
+  if (*(int *)(puVar8 + -2) < 2) {
+    if (*(uint *)(puVar8 + -1) < uVar4) {
+      if (!bVar9) {
+        iVar3 = *local_10;
+        *local_10 = iVar3 + -1;
+        if ((iVar3 + -1 == 0) && (local_10 != &DAT_036487d0)) {
+                    /* try { // try from 0273ff28 to 0273ff57 has its CatchHandler @ 0273ff74 */
+          FUN_02a1d4a4();
+          puVar8 = (undefined8 *)*param_1;
+        }
+        local_10 = (int *)(puVar8 + -2);
+        *(int *)(puVar8 + -2) = *(int *)(puVar8 + -2) + 1;
+      }
+      FUN_0273e494(param_1,uVar4,local_18,0);
+      goto LAB_0273fe6c;
+    }
+  }
+  else {
+                    /* try { // try from 0273fe68 to 0273fe6b has its CatchHandler @ 0273ff74 */
+    FUN_0273e494(param_1,uVar4,0,0);
+LAB_0273fe6c:
+    puVar8 = (undefined8 *)*param_1;
+  }
+  if (puVar8 + param_2 != (undefined8 *)0x0) {
+    puVar8[param_2] = *param_3;
+  }
+  if (((local_18 == '\0') && (iVar3 = *local_10, *local_10 = iVar3 + -1, iVar3 + -1 == 0)) &&
+     (local_10 != &DAT_036487d0)) {
+    FUN_02a1d4a4();
+  }
+  *(uint *)(*param_1 + -4) = uVar4;
+LAB_0273fd38:
+  if (lVar7 != ___stack_chk_guard) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(param_1);
+  }
+  return;
+}
+
+
+[CALLREF] 0x273fc98 -> 0x273e494 UNCONDITIONAL_CALL
+[CALLREF] 0x273fd34 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x273fdd4 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x273fe00 -> 0x273e494 UNCONDITIONAL_CALL
+[CALLREF] 0x273fe68 -> 0x273e494 UNCONDITIONAL_CALL
+[CALLREF] 0x273feac -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x273ff28 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x273ff54 -> 0x273e494 UNCONDITIONAL_CALL
+[CALLREF] 0x273ff5c -> 0x8a12b0 UNCONDITIONAL_CALL
+[CALLREF] 0x273ff7c -> 0x273fbc8 UNCONDITIONAL_CALL
+[CALLREF] 0x2740000 -> 0x273e494 UNCONDITIONAL_CALL
+[CALLREF] 0x2740044 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x27400ac -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x27400d8 -> 0x273e494 UNCONDITIONAL_CALL
+[CALLREF] 0x2740104 -> 0x8a12b0 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x273f5a0 FUN_0273f5a0 =====
+[ALIASES] 0x273f6b0
+[SIZE] 672
+[XREF] 0x2cf9874 INDIRECTION caller=<no-function>
+[XREF] 0x3178cd0 DATA caller=<no-function>
+[XREF] 0x3605a20 DATA caller=<no-function>
+[C]
+
+void FUN_0273f5a0(undefined8 *param_1)
+
+{
+  uint uVar1;
+  long lVar2;
+  uint uVar3;
+  void *pvVar4;
+  uint uVar5;
+  uint uVar6;
+  void *pvVar7;
+  undefined8 *puVar8;
+  uint uVar9;
+  undefined8 *puVar10;
+  undefined8 *puVar11;
+  undefined8 *puVar12;
+  ulong uVar13;
+  long lVar14;
+  undefined8 uVar15;
+  
+  *param_1 = &DAT_03605930;
+  param_1[5] = &PTR_LAB_036059e0;
+  param_1[6] = &PTR_LAB_036059f8;
+  if (*(int *)(param_1 + 0xd) == -1) {
+    if (*(int *)((long)param_1 + 0x6c) != -1) goto LAB_0273f5ec;
+  }
+  else {
+    *(int *)((long)param_1 + 0x6c) = *(int *)(param_1 + 0xd);
+LAB_0273f5ec:
+    glBindTexture(0xde1,0);
+    glDeleteTextures(1,(long)param_1 + 0x6c);
+    *(undefined4 *)((long)param_1 + 0x6c) = 0xffffffff;
+    *(undefined4 *)(param_1 + 0xd) = 0xffffffff;
+  }
+  lVar14 = param_1[0xe];
+  if (lVar14 == 0) goto LAB_0273f628;
+  puVar10 = *(undefined8 **)(lVar14 + 0x1b0);
+  uVar5 = *(uint *)((long)puVar10 + -4);
+  if (uVar5 == 0) goto LAB_0273f628;
+  if (param_1 + 5 == (undefined8 *)*puVar10) {
+    uVar13 = 0;
+  }
+  else {
+    uVar13 = 0;
+    puVar11 = puVar10;
+    do {
+      puVar11 = puVar11 + 1;
+      uVar1 = (int)uVar13 + 1;
+      uVar13 = (ulong)uVar1;
+      if (uVar1 == uVar5) goto LAB_0273f628;
+    } while (param_1 + 5 != (undefined8 *)*puVar11);
+  }
+  uVar1 = uVar5 - 1;
+  lVar2 = lVar14 + 0x1b0;
+  if ((uint)uVar13 < uVar1) {
+    puVar11 = puVar10;
+    if (1 < *(int *)(puVar10 + -2)) {
+      FUN_0273e494(lVar2,*(undefined4 *)(puVar10 + -1),0,0);
+      puVar10 = *(undefined8 **)(lVar14 + 0x1b0);
+      puVar11 = puVar10;
+      if (*(int *)((long)puVar10 + -4) == 0) {
+        puVar11 = (undefined8 *)0x0;
+      }
+    }
+    uVar5 = uVar1 - (uint)uVar13;
+    puVar8 = puVar11 + uVar13;
+    puVar11 = puVar11 + uVar13 + 1;
+    if ((puVar11 < puVar8) && (puVar8 < puVar11 + uVar5)) {
+      uVar6 = uVar5 - 1;
+      if (uVar5 == 0) goto LAB_0273f834;
+      do {
+        puVar8[uVar6] = puVar11[uVar6];
+        uVar6 = uVar6 - 1;
+      } while (uVar6 != 0xffffffff);
+    }
+    else {
+      if (uVar5 == 0) {
+LAB_0273f834:
+        uVar5 = *(uint *)((long)puVar10 + -4);
+        goto LAB_0273f798;
+      }
+      uVar6 = (uVar5 - 2 >> 1) + 1;
+      uVar3 = uVar6 * 2;
+      if (uVar5 != 1) {
+        uVar9 = 0;
+        puVar10 = puVar11;
+        puVar12 = puVar8;
+        do {
+          uVar15 = *puVar10;
+          uVar9 = uVar9 + 1;
+          puVar12[1] = puVar10[1];
+          *puVar12 = uVar15;
+          puVar10 = puVar10 + 2;
+          puVar12 = puVar12 + 2;
+        } while (uVar9 < uVar6);
+        puVar11 = puVar11 + uVar3;
+        puVar8 = puVar8 + uVar3;
+        if (uVar5 == uVar3) goto LAB_0273f790;
+      }
+      *puVar8 = *puVar11;
+    }
+LAB_0273f790:
+    puVar10 = *(undefined8 **)(lVar14 + 0x1b0);
+    uVar5 = *(uint *)((long)puVar10 + -4);
+  }
+LAB_0273f798:
+  if ((int)(uVar1 - uVar5) < 1) {
+    if ((uVar1 != uVar5) && (1 < *(int *)(puVar10 + -2))) goto LAB_0273f7d4;
+  }
+  else {
+    if (1 < *(int *)(puVar10 + -2)) {
+LAB_0273f7d4:
+      FUN_0273e494(lVar2,uVar1,0,0);
+      *(uint *)(*(long *)(lVar14 + 0x1b0) + -4) = uVar1;
+      goto LAB_0273f628;
+    }
+    if (*(uint *)(puVar10 + -1) < uVar1) {
+      FUN_0273e494(lVar2,uVar1,1,0);
+      *(uint *)(*(long *)(lVar14 + 0x1b0) + -4) = uVar1;
+      goto LAB_0273f628;
+    }
+  }
+  *(uint *)((long)puVar10 + -4) = uVar1;
+LAB_0273f628:
+  param_1[6] = &PTR_LAB_033d47a0;
+  FUN_0273e068(param_1 + 6);
+  pvVar4 = (void *)param_1[9];
+  while (pvVar4 != (void *)0x0) {
+    FUN_0273e024(param_1 + 7,*(undefined8 *)((long)pvVar4 + 0x18));
+    pvVar7 = *(void **)((long)pvVar4 + 0x10);
+    operator_delete(pvVar4);
+    pvVar4 = pvVar7;
+  }
+  FUN_02748e3c(param_1);
+  return;
+}
+
+
+[CALLREF] 0x273f5f4 -> 0x8a2720 UNCONDITIONAL_CALL
+[CALLREF] 0x273f600 -> 0x8a19d0 UNCONDITIONAL_CALL
+[CALLREF] 0x273f63c -> 0x273e068 UNCONDITIONAL_CALL
+[CALLREF] 0x273f650 -> 0x273e024 UNCONDITIONAL_CALL
+[CALLREF] 0x273f660 -> 0x12a27a4 UNCONDITIONAL_CALL
+[CALLREF] 0x273f67c -> 0x2748e3c UNCONDITIONAL_CALL
+[CALLREF] 0x273f6f8 -> 0x273e494 UNCONDITIONAL_CALL
+[CALLREF] 0x273f7e4 -> 0x273e494 UNCONDITIONAL_CALL
+[CALLREF] 0x273f824 -> 0x273e494 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x2897010 FUN_02897010 =====
+[ALIASES] 0x2897270
+[SIZE] 1956
+[XREF] 0x2d02624 INDIRECTION caller=<no-function>
+[XREF] 0x31ad7e0 DATA caller=<no-function>
+[XREF] 0x336c3ce DATA caller=<no-function>
+[XREF] 0x336c3d9 DATA caller=<no-function>
+[XREF] 0x336c40f DATA caller=<no-function>
+[XREF] 0x336c427 DATA caller=<no-function>
+[XREF] 0x336c42c DATA caller=<no-function>
+[XREF] 0x289ad74 UNCONDITIONAL_CALL caller=FUN_0289a67c@0x289a67c
+[XREF] 0x289ac58 UNCONDITIONAL_CALL caller=FUN_0289a67c@0x289a67c
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_02897010(long param_1,long param_2,undefined8 *param_3,long *param_4,undefined8 param_5,
+                 undefined8 param_6,char param_7,char param_8)
+
+{
+  char cVar1;
+  int iVar2;
+  undefined8 uVar3;
+  double dVar4;
+  long *local_138 [2];
+  char local_122;
+  char local_121;
+  undefined4 local_120;
+  int local_11c;
+  undefined8 local_118;
+  undefined8 local_110;
+  undefined1 auStack_108 [8];
+  undefined8 *local_100;
+  undefined8 local_f8;
+  undefined **local_f0 [2];
+  undefined **local_e0 [2];
+  undefined8 local_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined8 local_b8;
+  undefined8 local_b0;
+  undefined8 local_a8;
+  undefined8 local_a0;
+  undefined8 local_98;
+  undefined8 local_90;
+  undefined8 local_88;
+  undefined8 local_80;
+  undefined8 local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined **local_40;
+  undefined8 *local_38;
+  undefined1 auStack_30 [16];
+  undefined **local_20 [3];
+  long local_8;
+  
+  local_8 = ___stack_chk_guard;
+  local_138[0] = param_4;
+  if ((param_2 == 0) || (param_4 == (long *)0x0)) {
+    uVar3 = 0xffffec77;
+    goto LAB_028971a8;
+  }
+  local_120 = 0;
+  local_d0 = 0;
+  local_122 = '\0';
+  local_c8 = 0;
+  local_121 = '\0';
+  local_c0 = 0;
+  local_118 = 0;
+  local_110 = 0;
+  FUN_01cb5874(&local_40);
+                    /* try { // try from 028970d4 to 02897103 has its CatchHandler @ 0289786c */
+  iVar2 = FUN_02037390(&local_40,param_4,0);
+  if (iVar2 == 0) {
+    iVar2 = FUN_02890e38(param_1,param_2,&local_40,param_5,&local_120,&local_d0,&local_121);
+    local_40 = &PTR_LAB_03521fb0;
+    FUN_01d88c60(&local_40);
+    if (iVar2 == 0) {
+      FUN_02227424(auStack_108);
+                    /* try { // try from 02897134 to 02897137 has its CatchHandler @ 0289785c */
+      FUN_028c0b78(&local_40);
+                    /* try { // try from 02897144 to 02897147 has its CatchHandler @ 02897864 */
+      iVar2 = FUN_028c3a30(&local_40,local_138[0],0);
+                    /* try { // try from 028971f8 to 02897263 has its CatchHandler @ 02897864 */
+      if ((((iVar2 == 0) && (iVar2 = FUN_028c0c54(&local_40,local_120,&local_11c), iVar2 == 0)) &&
+          (local_11c == 0)) && (iVar2 = FUN_028c0e10(&local_40,local_120,auStack_108), iVar2 == 0))
+      {
+        FUN_01f7fb60(&local_70,param_2);
+        FUN_01f7fbf0(&local_58,param_2);
+        FUN_01f80a80(local_f0,&local_70,&local_58);
+                    /* try { // try from 0289726c to 02897293 has its CatchHandler @ 02897854 */
+        FUN_02226f84(&local_70,auStack_108);
+        FUN_02227004(&local_58,auStack_108);
+        FUN_01f80a80(local_e0,&local_70,&local_58);
+                    /* try { // try from 028972ac to 028972c7 has its CatchHandler @ 0289784c */
+        iVar2 = FUN_0288b5fc(param_1,local_f0,&local_d0,param_3,&local_118,&local_122);
+        if ((iVar2 == 0) &&
+           (iVar2 = FUN_0288b520(param_1,local_e0,&local_d0,&local_110), iVar2 == 0)) {
+          local_100 = &DAT_036487e0;
+          DAT_036487d0 = DAT_036487d0 + 1;
+          if (local_122 == '\0') {
+            FUN_01f7fb60(&local_58,local_f0);
+          }
+          else {
+                    /* try { // try from 028972f8 to 02897413 has its CatchHandler @ 028977b4 */
+            FUN_01f7fbf0();
+          }
+          FUN_00a42b50(&local_100,*(undefined4 *)((long)local_100 + -4),&local_58);
+          if (param_7 == '\0') {
+            local_b8 = 0;
+            local_b0 = 0;
+            local_a8 = 0;
+            local_a0 = 0;
+            local_98 = 0;
+            local_90 = 0;
+            if (*(int *)(param_1 + 0x164) == 1) {
+              if (param_8 == '\0') {
+                local_58 = *(undefined8 *)(param_1 + 0x178);
+                iVar2 = FUN_0288b7b8(param_1,local_e0,&local_110,&local_58,&local_121,&local_a0);
+                if (iVar2 == 0) {
+                  FUN_0288b77c(param_1,local_f0,&local_122,&local_d0);
+                  local_f8 = *(undefined8 *)(param_1 + 0x180);
+                  local_88 = *param_3;
+                  local_80 = param_3[1];
+                  local_78 = param_3[2];
+                  local_70 = local_d0;
+                  local_68 = local_c8;
+                  local_60 = local_c0;
+                  local_58 = local_a0;
+                  local_50 = local_98;
+                  local_48 = local_90;
+                  iVar2 = FUN_028908ac(param_1,local_f0,&local_88,&local_f8,&local_70,&local_58,
+                                       &local_b8);
+                  goto LAB_028973bc;
+                }
+              }
+              else {
+                local_58 = *(undefined8 *)(param_1 + 0x178);
+                iVar2 = FUN_0288b7b8(param_1,local_f0,&local_118,&local_58,&local_122,&local_b8);
+                if (iVar2 == 0) {
+                  FUN_0288b77c(param_1,local_e0,&local_121,&local_d0);
+                  if (local_121 == '\0') {
+                    /* try { // try from 028977ac to 028977af has its CatchHandler @ 028977b4 */
+                    FUN_01f7fb60(&local_88,local_e0);
+                  }
+                  else {
+                    FUN_01f7fbf0(&local_88,local_e0);
+                  }
+                  local_f8 = *(undefined8 *)(param_1 + 0x180);
+                  local_70 = local_d0;
+                  local_68 = local_c8;
+                  local_60 = local_c0;
+                  local_58 = local_b8;
+                  local_50 = local_b0;
+                  local_48 = local_a8;
+                  iVar2 = FUN_028908ac(param_1,local_e0,&local_88,&local_f8,&local_70,&local_58,
+                                       &local_a0);
+LAB_028973bc:
+                  if (iVar2 == 0) {
+                    if (*(int *)(param_1 + 0x160) != 1) {
+                      FUN_02997598(param_1);
+                      *(int *)(param_1 + 0x198) = *(int *)(param_1 + 0x198) + 1;
+                      cVar1 = FUN_022799f0(&local_b8,&local_a0,&DAT_03676aa0);
+                      if (cVar1 == '\0') {
+                        if (param_8 == '\0') {
+                          uVar3 = FUN_00ccef7c(0x10);
+                    /* try { // try from 0289779c to 0289779f has its CatchHandler @ 02897890 */
+                          FUN_01f80a80(uVar3,&local_a0,&local_b8);
+                        }
+                        else {
+                          uVar3 = FUN_00ccef7c(0x10);
+                    /* try { // try from 02897420 to 02897423 has its CatchHandler @ 0289783c */
+                          FUN_01f80a80(uVar3,&local_b8,&local_a0);
+                        }
+                    /* try { // try from 02897434 to 02897437 has its CatchHandler @ 028977b4 */
+                        FUN_028951c0(param_1,uVar3,param_2,local_138[0]);
+                      }
+                      goto LAB_02897438;
+                    }
+                    dVar4 = (double)FUN_021c8a50(auStack_108,&local_a0,&DAT_03676aa0);
+                    cVar1 = (**(code **)(*local_138[0] + 0x450))(local_138[0]);
+                    if ((cVar1 != '\0') && ((uVar3 = 0xffffec75, dVar4 < 0.0 || (1.0 < dVar4))))
+                    goto LAB_0289743c;
+                    FUN_02997598(param_1);
+                    *(int *)(param_1 + 0x198) = *(int *)(param_1 + 0x198) + 1;
+                    iVar2 = FUN_0288cde0(0,param_1,local_138,&local_121,&local_120,&local_a0,1);
+                    if (iVar2 == 0) {
+                      cVar1 = FUN_022799f0(&local_b8,&local_a0,&DAT_03676aa0);
+                      if (cVar1 == '\0') {
+                        FUN_00a42b50(&local_100,*(undefined4 *)((long)local_100 + -4),&local_b8);
+                      }
+                      goto LAB_0289750c;
+                    }
+                  }
+                }
+              }
+            }
+            else {
+              if (param_8 == '\0') {
+                local_58 = *(undefined8 *)(param_1 + 0x170);
+              }
+              else {
+                local_58 = *(undefined8 *)(param_1 + 0x168);
+              }
+              iVar2 = FUN_0288b7b8(param_1,local_f0,&local_118,&local_58,&local_122,&local_b8);
+              if (iVar2 == 0) {
+                if (param_8 == '\0') {
+                  local_58 = *(undefined8 *)(param_1 + 0x168);
+                }
+                else {
+                  local_58 = *(undefined8 *)(param_1 + 0x170);
+                }
+                iVar2 = FUN_0288b7b8(param_1,local_e0,&local_110,&local_58,&local_121,&local_a0);
+                goto LAB_028973bc;
+              }
+            }
+LAB_02897538:
+            uVar3 = 0xffffec77;
+          }
+          else {
+                    /* try { // try from 028974d8 to 0289778f has its CatchHandler @ 028977b4 */
+            FUN_02997598(param_1);
+            *(int *)(param_1 + 0x198) = *(int *)(param_1 + 0x198) + 1;
+            iVar2 = FUN_0288cde0(0,param_1,local_138,&local_121,&local_120,&local_d0,1);
+            if (iVar2 != 0) goto LAB_02897538;
+LAB_0289750c:
+            iVar2 = FUN_0288d6a8(param_1,local_138[0],&local_121,&local_100,0);
+            if ((iVar2 != 0) || (iVar2 = FUN_01d8b484(param_2,1), iVar2 != 0)) goto LAB_02897538;
+LAB_02897438:
+            uVar3 = 0x13ec;
+          }
+LAB_0289743c:
+          iVar2 = *(int *)(local_100 + -2);
+          *(int *)(local_100 + -2) = iVar2 + -1;
+          if ((iVar2 + -1 == 0) && (local_100 != &DAT_036487e0)) {
+            FUN_02a1d4a4();
+          }
+        }
+        else {
+          uVar3 = 0xffffec77;
+        }
+        local_e0[0] = &PTR_LAB_03521fb0;
+        FUN_01d88c60(local_e0);
+        local_f0[0] = &PTR_LAB_03521fb0;
+        FUN_01d88c60(local_f0);
+      }
+      else {
+        uVar3 = 0xffffec77;
+      }
+      local_20[0] = &PTR_LAB_03521fb0;
+      FUN_01d88c60(local_20);
+      FUN_021f1f18(auStack_30);
+      iVar2 = *(int *)(local_38 + -2);
+      *(int *)(local_38 + -2) = iVar2 + -1;
+      if ((iVar2 + -1 == 0) && (local_38 != &DAT_036487e0)) {
+        FUN_02a1d4a4();
+      }
+      FUN_021f1f18(&local_40);
+      FUN_021f1f18(auStack_108);
+      goto LAB_028971a8;
+    }
+  }
+  else {
+    local_40 = &PTR_LAB_03521fb0;
+    FUN_01d88c60(&local_40);
+  }
+  uVar3 = 0xffffec77;
+  (**(code **)(*local_138[0] + 0x450))(local_138[0]);
+LAB_028971a8:
+  if (local_8 != ___stack_chk_guard) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar3);
+  }
+  return;
+}
+
+
+[CALLREF] 0x28970c0 -> 0x1cb5874 UNCONDITIONAL_CALL
+[CALLREF] 0x28970d4 -> 0x2037390 UNCONDITIONAL_CALL
+[CALLREF] 0x2897100 -> 0x2890e38 UNCONDITIONAL_CALL
+[CALLREF] 0x289711c -> 0x1d88c60 UNCONDITIONAL_CALL
+[CALLREF] 0x289712c -> 0x2227424 UNCONDITIONAL_CALL
+[CALLREF] 0x2897134 -> 0x28c0b78 UNCONDITIONAL_CALL
+[CALLREF] 0x2897144 -> 0x28c3a30 UNCONDITIONAL_CALL
+[CALLREF] 0x2897160 -> 0x1d88c60 UNCONDITIONAL_CALL
+[CALLREF] 0x2897168 -> 0x21f1f18 UNCONDITIONAL_CALL
+[CALLREF] 0x2897194 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x289719c -> 0x21f1f18 UNCONDITIONAL_CALL
+[CALLREF] 0x28971a4 -> 0x21f1f18 UNCONDITIONAL_CALL
+[CALLREF] 0x28971f8 -> 0x28c0c54 UNCONDITIONAL_CALL
+[CALLREF] 0x2897218 -> 0x28c0e10 UNCONDITIONAL_CALL
+[CALLREF] 0x2897234 -> 0x1f7fb60 UNCONDITIONAL_CALL
+[CALLREF] 0x2897248 -> 0x1f7fbf0 UNCONDITIONAL_CALL
+[CALLREF] 0x2897260 -> 0x1f80a80 UNCONDITIONAL_CALL
+[CALLREF] 0x289726c -> 0x2226f84 UNCONDITIONAL_CALL
+[CALLREF] 0x2897278 -> 0x2227004 UNCONDITIONAL_CALL
+[CALLREF] 0x2897290 -> 0x1f80a80 UNCONDITIONAL_CALL
+[CALLREF] 0x28972ac -> 0x288b5fc UNCONDITIONAL_CALL
+[CALLREF] 0x28972c4 -> 0x288b520 UNCONDITIONAL_CALL
+[CALLREF] 0x28972f8 -> 0x1f7fbf0 UNCONDITIONAL_CALL
+[CALLREF] 0x2897310 -> 0xa42b50 UNCONDITIONAL_CALL
+[CALLREF] 0x2897384 -> 0x288b7b8 UNCONDITIONAL_CALL
+[CALLREF] 0x28973b8 -> 0x288b7b8 UNCONDITIONAL_CALL
+[CALLREF] 0x28973d8 -> 0x2997598 UNCONDITIONAL_CALL
+[CALLREF] 0x28973f8 -> 0x22799f0 UNCONDITIONAL_CALL
+[CALLREF] 0x2897410 -> 0xccef7c UNCONDITIONAL_CALL
+[CALLREF] 0x2897420 -> 0x1f80a80 UNCONDITIONAL_CALL
+[CALLREF] 0x2897434 -> 0x28951c0 UNCONDITIONAL_CALL
+[CALLREF] 0x2897464 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x2897478 -> 0x1d88c60 UNCONDITIONAL_CALL
+[CALLREF] 0x2897484 -> 0x1d88c60 UNCONDITIONAL_CALL
+[CALLREF] 0x28974a0 -> 0x1d88c60 UNCONDITIONAL_CALL
+[CALLREF] 0x28974d8 -> 0x2997598 UNCONDITIONAL_CALL
+[CALLREF] 0x2897504 -> 0x288cde0 UNCONDITIONAL_CALL
+[CALLREF] 0x2897520 -> 0x288d6a8 UNCONDITIONAL_CALL
+[CALLREF] 0x2897530 -> 0x1d8b484 UNCONDITIONAL_CALL
+[CALLREF] 0x2897540 -> 0x1f7fb60 UNCONDITIONAL_CALL
+[CALLREF] 0x2897578 -> 0x288b7b8 UNCONDITIONAL_CALL
+[CALLREF] 0x2897590 -> 0x288b77c UNCONDITIONAL_CALL
+[CALLREF] 0x28975a8 -> 0x1f7fbf0 UNCONDITIONAL_CALL
+[CALLREF] 0x2897600 -> 0x28908ac UNCONDITIONAL_CALL
+[CALLREF] 0x2897634 -> 0x288b7b8 UNCONDITIONAL_CALL
+[CALLREF] 0x2897650 -> 0x288b77c UNCONDITIONAL_CALL
+[CALLREF] 0x28976c4 -> 0x28908ac UNCONDITIONAL_CALL
+[CALLREF] 0x28976cc -> 0x8a12b0 UNCONDITIONAL_CALL
+[CALLREF] 0x28976e0 -> 0x21c8a50 UNCONDITIONAL_CALL
+[CALLREF] 0x2897720 -> 0x2997598 UNCONDITIONAL_CALL
+[CALLREF] 0x2897750 -> 0x288cde0 UNCONDITIONAL_CALL
+[CALLREF] 0x2897764 -> 0x22799f0 UNCONDITIONAL_CALL
+[CALLREF] 0x2897780 -> 0xa42b50 UNCONDITIONAL_CALL
+[CALLREF] 0x289778c -> 0xccef7c UNCONDITIONAL_CALL
+[CALLREF] 0x289779c -> 0x1f80a80 UNCONDITIONAL_CALL
+[CALLREF] 0x28977ac -> 0x1f7fb60 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x28931ac FUN_028931ac =====
+[ALIASES] 0x2893240
+[SIZE] 940
+[XREF] 0x2d025bc INDIRECTION caller=<no-function>
+[XREF] 0x31ad3e8 DATA caller=<no-function>
+[XREF] 0x2899130 UNCONDITIONAL_CALL caller=FUN_02898a1c@0x2898a1c
+[XREF] 0x28991e8 UNCONDITIONAL_CALL caller=FUN_02898a1c@0x2898a1c
+[XREF] 0x2893578 UNCONDITIONAL_CALL caller=FUN_02893558@0x2893558
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_028931ac(undefined8 param_1,long *param_2,char param_3,undefined8 param_4,char param_5,
+                 char param_6,byte param_7,int param_8)
+
+{
+  double dVar1;
+  double dVar2;
+  char cVar3;
+  byte bVar4;
+  int iVar5;
+  undefined4 uVar6;
+  uint uVar7;
+  undefined8 uVar8;
+  uint uVar9;
+  double dVar10;
+  double dVar11;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 uStack_48;
+  undefined8 local_40;
+  double local_38;
+  double local_30;
+  double local_28;
+  double local_20;
+  double local_18;
+  double local_10;
+  long local_8;
+  
+  local_8 = ___stack_chk_guard;
+  bVar4 = 0;
+  if (param_8 == 1) {
+    bVar4 = FUN_0288b068(param_1,param_2,param_4);
+  }
+  if (((param_3 == '\0') || (uVar8 = FUN_02892b28(param_1,param_2,param_8), (int)uVar8 == 0)) &&
+     ((param_5 != '\0' || (uVar8 = FUN_02892b28(param_1,param_4,param_8), (int)uVar8 == 0)))) {
+    uVar9 = 0;
+    FUN_0202f998(&local_20,param_2);
+    FUN_0202f998(&local_38,param_4);
+    dVar10 = local_18 * local_30;
+    dVar1 = local_38 * local_20;
+    dVar2 = local_28 * local_10;
+    iVar5 = FUN_0202f9e4(param_4);
+    if (iVar5 != 0) {
+      do {
+        local_38 = 0.0;
+        local_30 = 0.0;
+        local_28 = 0.0;
+        FUN_02031800(param_4,uVar9,&local_38);
+        local_70 = 0;
+        local_68 = 0;
+        FUN_0202fac8(param_4,uVar9,&local_70,&local_68);
+        if (uVar9 == 0) {
+          local_20 = 0.0;
+          local_18 = 0.0;
+          local_10 = 0.0;
+          iVar5 = FUN_0202f9e4(param_2);
+          FUN_02031800(param_2,iVar5 + -1,&local_20);
+          cVar3 = FUN_022799f0(&local_20,&local_38,&DAT_03676aa0);
+          if (cVar3 != '\0') {
+            iVar5 = FUN_0202f9e4(param_2);
+            FUN_020332c4(param_2,iVar5 + -1);
+          }
+          if (bVar4 < param_7) {
+            local_60 = 0;
+            local_58 = 0;
+            iVar5 = FUN_0202f9e4(param_2);
+            iVar5 = FUN_0202fac8(param_2,iVar5 + -1,&local_60,&local_58);
+            if (iVar5 == 0) {
+              iVar5 = FUN_0202f9e4(param_2);
+              FUN_02033b70(local_60,local_70,param_2,iVar5 + -1);
+            }
+          }
+        }
+        if ((param_6 != '\0') && (iVar5 = FUN_0202f9e4(param_4), uVar9 == iVar5 - 1U)) {
+          local_20 = 0.0;
+          local_18 = 0.0;
+          local_10 = 0.0;
+          uVar8 = (**(code **)(*param_2 + 0x470))(param_2,&local_20);
+          if ((int)uVar8 != 0) goto LAB_0289337c;
+          cVar3 = FUN_022799f0(&local_20,&local_38,&DAT_03676aa0);
+          if (cVar3 != '\0') {
+            FUN_0202f758(param_2,1);
+            break;
+          }
+        }
+        dVar11 = (double)FUN_0202fa10(param_4,uVar9);
+        if (dVar10 + dVar1 + dVar2 < 0.0) {
+          dVar11 = -dVar11;
+        }
+        local_50 = 0;
+        uStack_48 = 0;
+        local_40 = 0;
+        FUN_0202f998(&local_20,param_2);
+        FUN_026dc288(&local_38,&local_50,&local_20,0);
+        if (bVar4 == 0) {
+          uVar6 = FUN_0202f9e4(param_2);
+          FUN_02036098(dVar11,local_70,local_68,param_2,uVar6,&local_50,0);
+        }
+        else {
+          uVar6 = FUN_0202f9e4(param_2);
+          FUN_02036098(dVar11,&DAT_bff0000000000000,&DAT_bff0000000000000,param_2,uVar6,&local_50,0)
+          ;
+        }
+        iVar5 = FUN_0202f9e4(param_2);
+        uVar8 = FUN_02033ec8(dVar11,param_2,iVar5 + -1);
+        if ((int)uVar8 != 0) goto LAB_0289337c;
+        uVar9 = uVar9 + 1;
+        uVar7 = FUN_0202f9e4(param_4);
+      } while (uVar9 < uVar7);
+    }
+    uVar8 = 0;
+    if (param_3 != '\0') {
+      uVar8 = FUN_02892b28(param_1,param_2,param_8);
+    }
+  }
+LAB_0289337c:
+  if (local_8 != ___stack_chk_guard) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar8);
+  }
+  return;
+}
+
+
+[CALLREF] 0x2893234 -> 0x202f998 UNCONDITIONAL_CALL
+[CALLREF] 0x2893258 -> 0x202f998 UNCONDITIONAL_CALL
+[CALLREF] 0x2893284 -> 0x202f9e4 UNCONDITIONAL_CALL
+[CALLREF] 0x28932ac -> 0x2031800 UNCONDITIONAL_CALL
+[CALLREF] 0x28932c8 -> 0x202fac8 UNCONDITIONAL_CALL
+[CALLREF] 0x28932dc -> 0x202fa10 UNCONDITIONAL_CALL
+[CALLREF] 0x28932fc -> 0x202f998 UNCONDITIONAL_CALL
+[CALLREF] 0x2893310 -> 0x26dc288 UNCONDITIONAL_CALL
+[CALLREF] 0x289331c -> 0x202f9e4 UNCONDITIONAL_CALL
+[CALLREF] 0x289333c -> 0x2036098 UNCONDITIONAL_CALL
+[CALLREF] 0x2893344 -> 0x202f9e4 UNCONDITIONAL_CALL
+[CALLREF] 0x2893354 -> 0x2033ec8 UNCONDITIONAL_CALL
+[CALLREF] 0x2893364 -> 0x202f9e4 UNCONDITIONAL_CALL
+[CALLREF] 0x28933c4 -> 0x202f9e4 UNCONDITIONAL_CALL
+[CALLREF] 0x28933d4 -> 0x2031800 UNCONDITIONAL_CALL
+[CALLREF] 0x28933e8 -> 0x22799f0 UNCONDITIONAL_CALL
+[CALLREF] 0x2893410 -> 0x202f9e4 UNCONDITIONAL_CALL
+[CALLREF] 0x2893424 -> 0x202fac8 UNCONDITIONAL_CALL
+[CALLREF] 0x2893430 -> 0x202f9e4 UNCONDITIONAL_CALL
+[CALLREF] 0x2893444 -> 0x2033b70 UNCONDITIONAL_CALL
+[CALLREF] 0x2893450 -> 0x202f9e4 UNCONDITIONAL_CALL
+[CALLREF] 0x2893498 -> 0x22799f0 UNCONDITIONAL_CALL
+[CALLREF] 0x28934ac -> 0x202f758 UNCONDITIONAL_CALL
+[CALLREF] 0x28934b4 -> 0x202f9e4 UNCONDITIONAL_CALL
+[CALLREF] 0x28934d4 -> 0x2036098 UNCONDITIONAL_CALL
+[CALLREF] 0x28934e8 -> 0x202f9e4 UNCONDITIONAL_CALL
+[CALLREF] 0x28934f4 -> 0x20332c4 UNCONDITIONAL_CALL
+[CALLREF] 0x2893508 -> 0x2892b28 UNCONDITIONAL_CALL
+[CALLREF] 0x2893520 -> 0x2892b28 UNCONDITIONAL_CALL
+[CALLREF] 0x2893534 -> 0x288b068 UNCONDITIONAL_CALL
+[CALLREF] 0x289354c -> 0x2892b28 UNCONDITIONAL_CALL
+[CALLREF] 0x2893554 -> 0x8a12b0 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x28951c0 FUN_028951c0 =====
+[ALIASES] 0x28951c0
+[SIZE] 968
+[XREF] 0x2d025fc INDIRECTION caller=<no-function>
+[XREF] 0x31ad630 DATA caller=<no-function>
+[XREF] 0x336c27f DATA caller=<no-function>
+[XREF] 0x336c284 DATA caller=<no-function>
+[XREF] 0x336c28a DATA caller=<no-function>
+[XREF] 0x336c29b DATA caller=<no-function>
+[XREF] 0x336c2a6 DATA caller=<no-function>
+[XREF] 0x336c2ab DATA caller=<no-function>
+[XREF] 0x336c2b0 DATA caller=<no-function>
+[XREF] 0x336c2b5 DATA caller=<no-function>
+[XREF] 0x336c2ba DATA caller=<no-function>
+[XREF] 0x28959f4 UNCONDITIONAL_CALL caller=FUN_028955c0@0x28955c0
+[XREF] 0x2895ed0 UNCONDITIONAL_CALL caller=FUN_02895ba8@0x2895ba8
+[XREF] 0x28966b0 UNCONDITIONAL_CALL caller=FUN_02896140@0x2896140
+[XREF] 0x2896bd4 UNCONDITIONAL_CALL caller=FUN_02896904@0x2896904
+[XREF] 0x2897434 UNCONDITIONAL_CALL caller=FUN_02897010@0x2897010
+[XREF] 0x2897bd8 UNCONDITIONAL_CALL caller=FUN_028978a0@0x28978a0
+[XREF] 0x2898210 UNCONDITIONAL_CALL caller=FUN_02897d54@0x2897d54
+[XREF] 0x289891c UNCONDITIONAL_CALL caller=FUN_02898490@0x2898490
+[XREF] 0x2899174 UNCONDITIONAL_CALL caller=FUN_02898a1c@0x2898a1c
+[XREF] 0x2899b34 UNCONDITIONAL_CALL caller=FUN_028992c4@0x28992c4
+[XREF] 0x289a48c UNCONDITIONAL_CALL caller=FUN_02899dd4@0x2899dd4
+[XREF] 0x289e94c UNCONDITIONAL_CALL caller=FUN_0289de60@0x289de60
+[XREF] 0x289f448 UNCONDITIONAL_CALL caller=FUN_0289ee18@0x289ee18
+[XREF] 0x289fec8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28a09f8 UNCONDITIONAL_CALL caller=FUN_0289ffc8@0x289ffc8
+[XREF] 0x28a18b8 UNCONDITIONAL_CALL caller=FUN_028a131c@0x28a131c
+[XREF] 0x28a3ad0 UNCONDITIONAL_CALL caller=FUN_028a3300@0x28a3300
+[XREF] 0x28a3c6c UNCONDITIONAL_CALL caller=FUN_028a3300@0x28a3300
+[XREF] 0x28a46ec UNCONDITIONAL_CALL caller=FUN_028a3cd0@0x28a3cd0
+[XREF] 0x28a4998 UNCONDITIONAL_CALL caller=FUN_028a3cd0@0x28a3cd0
+[XREF] 0x28a4a38 UNCONDITIONAL_CALL caller=FUN_028a3cd0@0x28a3cd0
+[XREF] 0x28a5230 UNCONDITIONAL_CALL caller=FUN_028a4b00@0x28a4b00
+[XREF] 0x28a5368 UNCONDITIONAL_CALL caller=FUN_028a4b00@0x28a4b00
+[XREF] 0x28a58e4 UNCONDITIONAL_CALL caller=FUN_028a5438@0x28a5438
+[XREF] 0x28a5cc8 UNCONDITIONAL_CALL caller=FUN_028a5438@0x28a5438
+[XREF] 0x28a62e0 UNCONDITIONAL_CALL caller=FUN_028a5dc8@0x28a5dc8
+[XREF] 0x28a65a8 UNCONDITIONAL_CALL caller=FUN_028a5dc8@0x28a5dc8
+[XREF] 0x28a7a00 UNCONDITIONAL_CALL caller=FUN_028a72b8@0x28a72b8
+[XREF] 0x28a8ac0 UNCONDITIONAL_CALL caller=FUN_028a8330@0x28a8330
+[XREF] 0x28b5d8c UNCONDITIONAL_CALL caller=FUN_028b49c8@0x28b49c8
+[XREF] 0x28b7bb0 UNCONDITIONAL_CALL caller=FUN_028b6c98@0x28b6c98
+[XREF] 0x28bb3c8 UNCONDITIONAL_CALL caller=FUN_028ba428@0x28ba428
+[XREF] 0x28aadc0 UNCONDITIONAL_CALL caller=FUN_028aaac8@0x28aaac8
+[XREF] 0x28aa974 UNCONDITIONAL_CALL caller=FUN_028aa610@0x28aa610
+[XREF] 0x28abafc UNCONDITIONAL_CALL caller=FUN_028ab810@0x28ab810
+[XREF] 0x28ab694 UNCONDITIONAL_CALL caller=FUN_028ab310@0x28ab310
+[XREF] 0x28ab1d4 UNCONDITIONAL_CALL caller=FUN_028aaf08@0x28aaf08
+[XREF] 0x28abf90 UNCONDITIONAL_CALL caller=FUN_028abc74@0x28abc74
+[XREF] 0x28acc80 UNCONDITIONAL_CALL caller=FUN_028aca28@0x28aca28
+[XREF] 0x28acf5c UNCONDITIONAL_CALL caller=FUN_028acc94@0x28acc94
+[XREF] 0x28ad2f4 UNCONDITIONAL_CALL caller=FUN_028ad01c@0x28ad01c
+[XREF] 0x28ae6dc UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28aec24 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28af174 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28b1028 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28b13a0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28b26a4 UNCONDITIONAL_CALL caller=<no-function>
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_028951c0(undefined8 param_1,long *param_2,long param_3,long *param_4)
+
+{
+  char cVar1;
+  undefined4 uVar2;
+  undefined8 uVar3;
+  long *plVar4;
+  undefined8 uVar5;
+  code *pcVar6;
+  undefined8 local_48 [4];
+  undefined8 local_28 [4];
+  long local_8;
+  
+  local_8 = ___stack_chk_guard;
+  if ((param_4 == (long *)0x0 || param_2 == (long *)0x0) || (param_3 == 0)) {
+    uVar3 = DAT_03675240;
+    goto LAB_02895304;
+  }
+  local_48[0] = FUN_01f00470(param_3);
+  local_28[0] = FUN_01f00470(param_4);
+  cVar1 = FUN_01b6b50c(local_48,local_28);
+  if (cVar1 == '\0') {
+    (**(code **)(*param_2 + 0x2c8))(param_2,0xffffffff,1);
+    uVar3 = FUN_01b54dcc();
+    plVar4 = (long *)(**(code **)(*param_4 + 0x10))(param_4,uVar3);
+    if (plVar4 != (long *)0x0) goto LAB_02895280;
+LAB_02895428:
+    uVar3 = FUN_01b433d8();
+    plVar4 = (long *)(**(code **)(*param_4 + 0x10))(param_4,uVar3);
+    if (plVar4 == (long *)0x0) {
+      uVar3 = FUN_01b43c90();
+      plVar4 = (long *)(**(code **)(*param_4 + 0x10))(param_4,uVar3);
+      if (plVar4 == (long *)0x0) {
+        uVar3 = FUN_01b5bc54();
+        plVar4 = (long *)(**(code **)(*param_4 + 0x10))(param_4,uVar3);
+        if (plVar4 == (long *)0x0) {
+          uVar3 = FUN_01b42c18();
+          cVar1 = FUN_00a07924(param_4,uVar3);
+          if (cVar1 == '\0') {
+            uVar3 = 0;
+          }
+          else {
+            uVar3 = FUN_01e61360(param_4);
+          }
+        }
+        else {
+          (**(code **)(*plVar4 + 0x30))();
+          uVar3 = FUN_0202f93c(param_4);
+        }
+      }
+      else {
+        (**(code **)(*plVar4 + 0x30))();
+        uVar3 = FUN_01ecd078(param_4);
+      }
+      goto LAB_02895298;
+    }
+    (**(code **)(*plVar4 + 0x30))();
+    uVar3 = FUN_01e8c108(param_4);
+    uVar5 = FUN_01b54dcc();
+    plVar4 = (long *)(**(code **)(*param_2 + 0x10))(param_2,uVar5);
+    if (plVar4 == (long *)0x0) goto LAB_0289547c;
+LAB_028952b4:
+    (**(code **)(*plVar4 + 0x30))();
+    FUN_01f7fcb4(uVar3,param_2);
+  }
+  else {
+    pcVar6 = *(code **)(*param_2 + 0x280);
+    uVar3 = FUN_01f00470(param_3);
+    (*pcVar6)(param_2,uVar3,1,0);
+    local_48[0] = FUN_01f00b74(param_3);
+    local_28[0] = FUN_01f00b74(param_4);
+    cVar1 = FUN_01b6b5b0(local_48,local_28);
+    if (cVar1 == '\0') {
+      pcVar6 = *(code **)(*param_2 + 0x290);
+      uVar3 = FUN_01f00b74(param_3);
+      (*pcVar6)(param_2,uVar3,1);
+    }
+    FUN_01f10f6c(local_48,param_3);
+                    /* try { // try from 02895398 to 0289539b has its CatchHandler @ 0289559c */
+    FUN_01f10f6c(local_28,param_4);
+                    /* try { // try from 028953a4 to 028953a7 has its CatchHandler @ 028955b0 */
+    cVar1 = FUN_01b3b188(local_48,local_28);
+    FUN_01b3a134(local_28);
+    FUN_01b3a134(local_48);
+    if (cVar1 == '\0') {
+      pcVar6 = *(code **)(*param_2 + 0x240);
+      FUN_01f10f6c(local_28,param_3);
+                    /* try { // try from 028953e0 to 028953e3 has its CatchHandler @ 02895588 */
+      (*pcVar6)(param_2,local_28,1);
+      FUN_01b3a134(local_28);
+    }
+    pcVar6 = *(code **)(*param_2 + 0x2c8);
+    uVar2 = FUN_01f01b38(param_4);
+    (*pcVar6)(param_2,uVar2,1);
+    uVar3 = FUN_01b54dcc();
+    plVar4 = (long *)(**(code **)(*param_4 + 0x10))(param_4,uVar3);
+    if (plVar4 == (long *)0x0) goto LAB_02895428;
+LAB_02895280:
+    (**(code **)(*plVar4 + 0x30))();
+    uVar3 = FUN_01f7fc80(param_4);
+LAB_02895298:
+    uVar5 = FUN_01b54dcc();
+    plVar4 = (long *)(**(code **)(*param_2 + 0x10))(param_2,uVar5);
+    if (plVar4 != (long *)0x0) goto LAB_028952b4;
+LAB_0289547c:
+    uVar5 = FUN_01b433d8();
+    plVar4 = (long *)(**(code **)(*param_2 + 0x10))(param_2,uVar5);
+    if (plVar4 != (long *)0x0) {
+      (**(code **)(*plVar4 + 0x30))();
+      FUN_01e8c13c(uVar3,param_2);
+    }
+  }
+  pcVar6 = *(code **)(*param_2 + 0x2c0);
+  FUN_01f01378(param_4);
+  (*pcVar6)(param_2,1);
+  uVar3 = FUN_0288b4fc(param_1,param_2);
+LAB_02895304:
+  if (local_8 != ___stack_chk_guard) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar3);
+  }
+  return;
+}
+
+
+[CALLREF] 0x2895224 -> 0x1f00470 UNCONDITIONAL_CALL
+[CALLREF] 0x2895230 -> 0x1f00470 UNCONDITIONAL_CALL
+[CALLREF] 0x2895240 -> 0x1b6b50c UNCONDITIONAL_CALL
+[CALLREF] 0x2895264 -> 0x1b54dcc UNCONDITIONAL_CALL
+[CALLREF] 0x2895290 -> 0x1f7fc80 UNCONDITIONAL_CALL
+[CALLREF] 0x2895298 -> 0x1b54dcc UNCONDITIONAL_CALL
+[CALLREF] 0x28952c8 -> 0x1f7fcb4 UNCONDITIONAL_CALL
+[CALLREF] 0x28952d8 -> 0x1f01378 UNCONDITIONAL_CALL
+[CALLREF] 0x28952f0 -> 0x288b4fc UNCONDITIONAL_CALL
+[CALLREF] 0x2895340 -> 0x1f00470 UNCONDITIONAL_CALL
+[CALLREF] 0x289535c -> 0x1f00b74 UNCONDITIONAL_CALL
+[CALLREF] 0x2895368 -> 0x1f00b74 UNCONDITIONAL_CALL
+[CALLREF] 0x2895378 -> 0x1b6b5b0 UNCONDITIONAL_CALL
+[CALLREF] 0x289538c -> 0x1f10f6c UNCONDITIONAL_CALL
+[CALLREF] 0x2895398 -> 0x1f10f6c UNCONDITIONAL_CALL
+[CALLREF] 0x28953a4 -> 0x1b3b188 UNCONDITIONAL_CALL
+[CALLREF] 0x28953b0 -> 0x1b3a134 UNCONDITIONAL_CALL
+[CALLREF] 0x28953b8 -> 0x1b3a134 UNCONDITIONAL_CALL
+[CALLREF] 0x28953d0 -> 0x1f10f6c UNCONDITIONAL_CALL
+[CALLREF] 0x28953e8 -> 0x1b3a134 UNCONDITIONAL_CALL
+[CALLREF] 0x28953f8 -> 0x1f01b38 UNCONDITIONAL_CALL
+[CALLREF] 0x289540c -> 0x1b54dcc UNCONDITIONAL_CALL
+[CALLREF] 0x2895428 -> 0x1b433d8 UNCONDITIONAL_CALL
+[CALLREF] 0x2895458 -> 0x1e8c108 UNCONDITIONAL_CALL
+[CALLREF] 0x2895460 -> 0x1b54dcc UNCONDITIONAL_CALL
+[CALLREF] 0x289547c -> 0x1b433d8 UNCONDITIONAL_CALL
+[CALLREF] 0x28954b0 -> 0x1e8c13c UNCONDITIONAL_CALL
+[CALLREF] 0x28954c4 -> 0x1f00b74 UNCONDITIONAL_CALL
+[CALLREF] 0x28954dc -> 0x1b43c90 UNCONDITIONAL_CALL
+[CALLREF] 0x289550c -> 0x1ecd078 UNCONDITIONAL_CALL
+[CALLREF] 0x2895518 -> 0x1b5bc54 UNCONDITIONAL_CALL
+[CALLREF] 0x2895548 -> 0x202f93c UNCONDITIONAL_CALL
+[CALLREF] 0x2895554 -> 0x1b42c18 UNCONDITIONAL_CALL
+[CALLREF] 0x2895560 -> 0xa07924 UNCONDITIONAL_CALL
+[CALLREF] 0x2895578 -> 0x1e61360 UNCONDITIONAL_CALL
+[CALLREF] 0x2895584 -> 0x8a12b0 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x288b4fc FUN_0288b4fc =====
+[ALIASES] 0x288b4fc
+[SIZE] 36
+[XREF] 0x2d0247c INDIRECTION caller=<no-function>
+[XREF] 0x31ac868 DATA caller=<no-function>
+[XREF] 0x288bffc UNCONDITIONAL_CALL caller=FUN_0288bf48@0x288bf48
+[XREF] 0x288c33c UNCONDITIONAL_CALL caller=FUN_0288c288@0x288c288
+[XREF] 0x288f290 UNCONDITIONAL_CALL caller=FUN_0288eb78@0x288eb78
+[XREF] 0x288fc04 UNCONDITIONAL_CALL caller=FUN_0288f624@0x288f624
+[XREF] 0x28952f0 UNCONDITIONAL_CALL caller=FUN_028951c0@0x28951c0
+[XREF] 0x289bb60 UNCONDITIONAL_CALL caller=FUN_0289b808@0x289b808
+[XREF] 0x289c54c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28a2044 UNCONDITIONAL_CALL caller=FUN_028a1e3c@0x28a1e3c
+[XREF] 0x28a2080 UNCONDITIONAL_CALL caller=FUN_028a1e3c@0x28a1e3c
+[C]
+
+void FUN_0288b4fc(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  
+  FUN_0277bb78();
+  uVar1 = FUN_0277bbd0();
+  FUN_029a3d1c(uVar1,param_2);
+  return;
+}
+
+
+[CALLREF] 0x288b508 -> 0x277bb78 UNCONDITIONAL_CALL
+[CALLREF] 0x288b50c -> 0x277bbd0 UNCONDITIONAL_CALL
+[CALLREF] 0x288b514 -> 0x29a3d1c UNCONDITIONAL_CALL
+
+===== FUNCTION 0x29a3d1c FUN_029a3d1c =====
+[ALIASES] 0x29a3d1c
+[SIZE] 300
+[XREF] 0x2d079cc INDIRECTION caller=<no-function>
+[XREF] 0x31cee00 DATA caller=<no-function>
+[XREF] 0x27fc908 UNCONDITIONAL_CALL caller=FUN_027fc7e0@0x27fc7e0
+[XREF] 0x27fcc84 UNCONDITIONAL_CALL caller=FUN_027fc9ec@0x27fc9ec
+[XREF] 0x27fd10c UNCONDITIONAL_CALL caller=FUN_027fcf14@0x27fcf14
+[XREF] 0x27fd500 UNCONDITIONAL_CALL caller=FUN_027fd374@0x27fd374
+[XREF] 0x27fd5b4 UNCONDITIONAL_CALL caller=FUN_027fd374@0x27fd374
+[XREF] 0x280eed0 UNCONDITIONAL_CALL caller=FUN_0280edb0@0x280edb0
+[XREF] 0x2833c68 UNCONDITIONAL_CALL caller=FUN_02833be8@0x2833be8
+[XREF] 0x29af268 UNCONDITIONAL_CALL caller=FUN_029af234@0x29af234
+[XREF] 0x28458d4 UNCONDITIONAL_CALL caller=FUN_02845854@0x2845854
+[XREF] 0x28466f4 UNCONDITIONAL_CALL caller=FUN_028465dc@0x28465dc
+[XREF] 0x284a520 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x284a6a4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x288b514 UNCONDITIONAL_CALL caller=FUN_0288b4fc@0x288b4fc
+[XREF] 0x28dca6c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28dd5cc UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28ea1a4 UNCONDITIONAL_CALL caller=FUN_028ea0e0@0x28ea0e0
+[XREF] 0x28ea258 UNCONDITIONAL_CALL caller=FUN_028ea0e0@0x28ea0e0
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_029a3d1c(undefined8 param_1,long *param_2)
+
+{
+  char cVar1;
+  int iVar2;
+  long *plVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  long *local_10;
+  long local_8;
+  
+  local_8 = ___stack_chk_guard;
+  plVar3 = (long *)FUN_0277d248();
+  if ((plVar3 == (long *)0x0) || (cVar1 = (**(code **)(*plVar3 + 0x148))(), cVar1 == '\0')) {
+    if (param_2 != (long *)0x0) {
+LAB_029a3d64:
+      (**(code **)(*param_2 + 8))(param_2);
+    }
+  }
+  else if (param_2 != (long *)0x0) {
+    local_10 = (long *)FUN_01d8907c(param_2);
+    cVar1 = FUN_01b6b7b8(&local_10);
+    if (cVar1 == '\0') {
+      if (plVar3[3] == 0) goto LAB_029a3d64;
+      local_10 = (long *)0x0;
+      uVar4 = FUN_02701510();
+      uVar5 = 0;
+      iVar2 = FUN_02701378(&local_10,uVar4,1,0);
+      if (iVar2 == 0) {
+        uVar5 = FUN_019498cc(local_10,param_2);
+        (**(code **)(*local_10 + 0xc0))(local_10);
+      }
+    }
+    else {
+      uVar5 = FUN_01d8907c(param_2);
+    }
+    (**(code **)(*param_2 + 0xc0))(param_2);
+    goto LAB_029a3d80;
+  }
+  uVar5 = DAT_03675240;
+LAB_029a3d80:
+  if (local_8 != ___stack_chk_guard) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar5);
+  }
+  return;
+}
+
+
+[CALLREF] 0x29a3d40 -> 0x277d248 UNCONDITIONAL_CALL
+[CALLREF] 0x29a3db0 -> 0x1d8907c UNCONDITIONAL_CALL
+[CALLREF] 0x29a3dbc -> 0x1b6b7b8 UNCONDITIONAL_CALL
+[CALLREF] 0x29a3dd4 -> 0x2701510 UNCONDITIONAL_CALL
+[CALLREF] 0x29a3dec -> 0x2701378 UNCONDITIONAL_CALL
+[CALLREF] 0x29a3e14 -> 0x19498cc UNCONDITIONAL_CALL
+[CALLREF] 0x29a3e38 -> 0x1d8907c UNCONDITIONAL_CALL
+[CALLREF] 0x29a3e44 -> 0x8a12b0 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x19498cc FUN_019498cc =====
+[ALIASES] 0x19498cc
+[SIZE] 232
+[XREF] 0x2caa9e4 INDIRECTION caller=<no-function>
+[XREF] 0x2f97c10 DATA caller=<no-function>
+[XREF] 0x9ad3d8 UNCONDITIONAL_CALL caller=FUN_009ad274@0x9ad274
+[XREF] 0xcd4d90 UNCONDITIONAL_CALL caller=FUN_00cd4cb8@0xcd4cb8
+[XREF] 0x9f68a8 UNCONDITIONAL_CALL caller=FUN_009f6664@0x9f6664
+[XREF] 0x1ebede0 UNCONDITIONAL_CALL caller=FUN_01ebebfc@0x1ebebfc
+[XREF] 0x1ebee20 UNCONDITIONAL_CALL caller=FUN_01ebebfc@0x1ebebfc
+[XREF] 0x1ebf144 UNCONDITIONAL_CALL caller=FUN_01ebebfc@0x1ebebfc
+[XREF] 0x1ebf2b8 UNCONDITIONAL_CALL caller=FUN_01ebebfc@0x1ebebfc
+[XREF] 0x1ebf3c8 UNCONDITIONAL_CALL caller=FUN_01ebebfc@0x1ebebfc
+[XREF] 0x1ebf4d8 UNCONDITIONAL_CALL caller=FUN_01ebebfc@0x1ebebfc
+[XREF] 0xcd2d54 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xcd4ec8 UNCONDITIONAL_CALL caller=FUN_00cd4df0@0xcd4df0
+[XREF] 0xd40eb0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xdadc38 UNCONDITIONAL_CALL caller=FUN_00dac930@0xdac930
+[XREF] 0x127106c UNCONDITIONAL_CALL caller=FUN_01270bdc@0x1270bdc
+[XREF] 0x125eb00 UNCONDITIONAL_CALL caller=FUN_0125ea80@0x125ea80
+[XREF] 0x125ec10 UNCONDITIONAL_CALL caller=FUN_0125eb9c@0x125eb9c
+[XREF] 0x125f03c UNCONDITIONAL_CALL caller=FUN_0125ed14@0x125ed14
+[XREF] 0x1263c98 UNCONDITIONAL_CALL caller=FUN_01263928@0x1263928
+[XREF] 0x1263d5c UNCONDITIONAL_CALL caller=FUN_01263928@0x1263928
+[XREF] 0x1266fc4 UNCONDITIONAL_CALL caller=FUN_012665f8@0x12665f8
+[XREF] 0x1267088 UNCONDITIONAL_CALL caller=FUN_012665f8@0x12665f8
+[XREF] 0x1268cfc UNCONDITIONAL_CALL caller=FUN_01268aa8@0x1268aa8
+[XREF] 0x1268f8c UNCONDITIONAL_CALL caller=FUN_01268aa8@0x1268aa8
+[XREF] 0x1269014 UNCONDITIONAL_CALL caller=FUN_01268aa8@0x1268aa8
+[XREF] 0x12688ac UNCONDITIONAL_CALL caller=FUN_012685f8@0x12685f8
+[XREF] 0x1268998 UNCONDITIONAL_CALL caller=FUN_012685f8@0x12685f8
+[XREF] 0x12695b4 UNCONDITIONAL_CALL caller=FUN_012691f0@0x12691f0
+[XREF] 0x1269630 UNCONDITIONAL_CALL caller=FUN_012691f0@0x12691f0
+[XREF] 0x12698c4 UNCONDITIONAL_CALL caller=FUN_012691f0@0x12691f0
+[XREF] 0x126ac40 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x126ad6c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x126ae84 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x126af08 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x126b1b4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1eee7c8 UNCONDITIONAL_CALL caller=FUN_01eee77c@0x1eee77c
+[XREF] 0x187b4b0 UNCONDITIONAL_CALL caller=FUN_0187b054@0x187b054
+[XREF] 0x187bfd4 UNCONDITIONAL_CALL caller=FUN_0187bd5c@0x187bd5c
+[XREF] 0x187c170 UNCONDITIONAL_CALL caller=FUN_0187bd5c@0x187bd5c
+[XREF] 0x187c2d8 UNCONDITIONAL_CALL caller=FUN_0187bd5c@0x187bd5c
+[XREF] 0x1892f94 UNCONDITIONAL_CALL caller=FUN_01892de8@0x1892de8
+[XREF] 0x1ecb904 UNCONDITIONAL_CALL caller=FUN_01ecb480@0x1ecb480
+[XREF] 0x1d423ec UNCONDITIONAL_CALL caller=FUN_01d41ec0@0x1d41ec0
+[XREF] 0x18a6450 UNCONDITIONAL_CALL caller=FUN_018a6278@0x18a6278
+[XREF] 0x18a6efc UNCONDITIONAL_CALL caller=FUN_018a6d28@0x18a6d28
+[XREF] 0x18aa3b0 UNCONDITIONAL_CALL caller=FUN_018a9fa8@0x18a9fa8
+[XREF] 0x18aace0 UNCONDITIONAL_CALL caller=FUN_018aa8a0@0x18aa8a0
+[XREF] 0x19565e0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1a3040c UNCONDITIONAL_CALL caller=FUN_01a2fff0@0x1a2fff0
+[XREF] 0x1a4f0a0 UNCONDITIONAL_CALL caller=FUN_01a4ef6c@0x1a4ef6c
+[XREF] 0x1aa7b8c UNCONDITIONAL_CALL caller=FUN_01aa7958@0x1aa7958
+[XREF] 0x1f0dee4 UNCONDITIONAL_CALL caller=FUN_01f0d488@0x1f0d488
+[XREF] 0x1e9d934 UNCONDITIONAL_CALL caller=FUN_01e9d53c@0x1e9d53c
+[XREF] 0x1eb682c UNCONDITIONAL_CALL caller=FUN_01eb61a0@0x1eb61a0
+[XREF] 0x1ebc6c8 UNCONDITIONAL_CALL caller=FUN_01ebc4ac@0x1ebc4ac
+[XREF] 0x1ebc6f4 UNCONDITIONAL_CALL caller=FUN_01ebc4ac@0x1ebc4ac
+[XREF] 0x1ebc958 UNCONDITIONAL_CALL caller=FUN_01ebc4ac@0x1ebc4ac
+[XREF] 0x1ebcdd0 UNCONDITIONAL_CALL caller=FUN_01ebc4ac@0x1ebc4ac
+[XREF] 0x1ebcad8 UNCONDITIONAL_CALL caller=FUN_01ebc4ac@0x1ebc4ac
+[XREF] 0x1ebcfa0 UNCONDITIONAL_CALL caller=FUN_01ebc4ac@0x1ebc4ac
+[XREF] 0x1ebcb30 UNCONDITIONAL_CALL caller=FUN_01ebc4ac@0x1ebc4ac
+[XREF] 0x1f0f27c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1f0f7ec UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1f8d53c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x20115c4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x20123c4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2012a10 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x20a78b4 UNCONDITIONAL_CALL caller=FUN_020a7458@0x20a7458
+[XREF] 0x20963d8 UNCONDITIONAL_CALL caller=FUN_020962e0@0x20962e0
+[XREF] 0x257a260 UNCONDITIONAL_CALL caller=FUN_0257a15c@0x257a15c
+[XREF] 0x269b524 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x26c35bc UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x26e1564 UNCONDITIONAL_CALL caller=FUN_026e1404@0x26e1404
+[XREF] 0x27b92cc UNCONDITIONAL_CALL caller=FUN_027b90b4@0x27b90b4
+[XREF] 0x27ba7e0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x27babe0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x27bb1c8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x27bb6ec UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x27bcbe0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x27bcd60 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x27bcfe8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x27bd288 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x27dd964 UNCONDITIONAL_CALL caller=FUN_027dd86c@0x27dd86c
+[XREF] 0x29a3e14 UNCONDITIONAL_CALL caller=FUN_029a3d1c@0x29a3d1c
+[XREF] 0x27ffb78 UNCONDITIONAL_CALL caller=FUN_027ff2c0@0x27ff2c0
+[XREF] 0x2812e80 UNCONDITIONAL_CALL caller=FUN_02812cc0@0x2812cc0
+[XREF] 0x2812e8c UNCONDITIONAL_CALL caller=FUN_02812cc0@0x2812cc0
+[XREF] 0x2815ab4 UNCONDITIONAL_CALL caller=FUN_02815588@0x2815588
+[XREF] 0x2824208 UNCONDITIONAL_CALL caller=FUN_0282407c@0x282407c
+[XREF] 0x282662c UNCONDITIONAL_CALL caller=FUN_02826290@0x2826290
+[XREF] 0x284ff68 UNCONDITIONAL_CALL caller=FUN_0284fca0@0x284fca0
+[XREF] 0x28506ec UNCONDITIONAL_CALL caller=FUN_0284fca0@0x284fca0
+[XREF] 0x287af04 UNCONDITIONAL_CALL caller=FUN_0287aae8@0x287aae8
+[XREF] 0x2885090 UNCONDITIONAL_CALL caller=FUN_02884d70@0x2884d70
+[XREF] 0x28e476c UNCONDITIONAL_CALL caller=FUN_028e4178@0x28e4178
+[XREF] 0x28f7da0 UNCONDITIONAL_CALL caller=FUN_028f7d0c@0x28f7d0c
+[XREF] 0x28fc1c4 UNCONDITIONAL_CALL caller=FUN_028fbecc@0x28fbecc
+[XREF] 0xd41218 UNCONDITIONAL_CALL caller=FUN_00d4107c@0xd4107c
+[XREF] 0x26e14a0 UNCONDITIONAL_CALL caller=FUN_026e1404@0x26e1404
+[XREF] 0x27af03c UNCONDITIONAL_CALL caller=<no-function>
+[C]
+
+undefined8 FUN_019498cc(long param_1,undefined8 param_2)
+
+{
+  char cVar1;
+  long *plVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  code *pcVar6;
+  
+  FUN_01856ca0(param_1,0,1);
+  lVar5 = *(long *)(param_1 + 8);
+  plVar2 = (long *)FUN_01d8b3e4(param_1);
+  if (plVar2 != (long *)0x0) {
+    pcVar6 = *(code **)(*plVar2 + 0x198);
+    uVar3 = FUN_01b43aa0();
+    (*pcVar6)(plVar2,uVar3);
+    (**(code **)(*plVar2 + 0x178))(plVar2,1);
+    (**(code **)(*plVar2 + 0x150))(plVar2,*(byte *)(lVar5 + 0x60) >> 1 & 1);
+  }
+  uVar3 = FUN_0213c300(lVar5 + 0x78,param_2);
+  if (((*(byte *)(lVar5 + 0x60) >> 1 & 1) == 0) && (*(long *)(lVar5 + 0xc0) == 0)) {
+    uVar4 = FUN_01b435c8();
+    cVar1 = FUN_00a07924(param_2,uVar4);
+    if (cVar1 != '\0') {
+      *(byte *)(lVar5 + 0x60) = *(byte *)(lVar5 + 0x60) | 2;
+      return uVar3;
+    }
+  }
+  return uVar3;
+}
+
+
+[CALLREF] 0x19498ec -> 0x1856ca0 UNCONDITIONAL_CALL
+[CALLREF] 0x19498f8 -> 0x1d8b3e4 UNCONDITIONAL_CALL
+[CALLREF] 0x194990c -> 0x1b43aa0 UNCONDITIONAL_CALL
+[CALLREF] 0x1949950 -> 0x213c300 UNCONDITIONAL_CALL
+[CALLREF] 0x194997c -> 0x1b435c8 UNCONDITIONAL_CALL
+[CALLREF] 0x1949988 -> 0xa07924 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x213c300 FUN_0213c300 =====
+[ALIASES] 0x213c300
+[SIZE] 432
+[XREF] 0x2cd3784 INDIRECTION caller=<no-function>
+[XREF] 0x309e4b0 DATA caller=<no-function>
+[XREF] 0x330a40c DATA caller=<no-function>
+[XREF] 0x330a417 DATA caller=<no-function>
+[XREF] 0x330a422 DATA caller=<no-function>
+[XREF] 0x1949950 UNCONDITIONAL_CALL caller=FUN_019498cc@0x19498cc
+[XREF] 0x1e75404 UNCONDITIONAL_CALL caller=FUN_01e753d8@0x1e753d8
+[XREF] 0x202aad8 UNCONDITIONAL_CALL caller=FUN_0202a96c@0x202a96c
+[XREF] 0x1eae81c UNCONDITIONAL_CALL caller=FUN_01eae7ec@0x1eae7ec
+[XREF] 0x1eae834 UNCONDITIONAL_CALL caller=FUN_01eae7ec@0x1eae7ec
+[XREF] 0x2024cbc UNCONDITIONAL_CALL caller=FUN_02024c88@0x2024c88
+[XREF] 0x2024d44 UNCONDITIONAL_CALL caller=FUN_02024d18@0x2024d18
+[XREF] 0x213c628 UNCONDITIONAL_CALL caller=FUN_0213c4c8@0x213c4c8
+[XREF] 0x1e615e4 UNCONDITIONAL_CALL caller=FUN_01e615b8@0x1e615b8
+[XREF] 0x202a1dc UNCONDITIONAL_CALL caller=FUN_0202a188@0x202a188
+[XREF] 0x1955250 UNCONDITIONAL_CALL caller=FUN_01954edc@0x1954edc
+[XREF] 0x1956c10 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1a4eeb8 UNCONDITIONAL_CALL caller=FUN_01a4eda4@0x1a4eda4
+[XREF] 0x1e66878 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1e77fe8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1e791ac UNCONDITIONAL_CALL caller=FUN_01e79040@0x1e79040
+[XREF] 0x1eb30b0 UNCONDITIONAL_CALL caller=FUN_01eb2df8@0x1eb2df8
+[XREF] 0x2153164 UNCONDITIONAL_CALL caller=FUN_02152e2c@0x2152e2c
+[XREF] 0x1f19004 UNCONDITIONAL_CALL caller=FUN_01f18fa8@0x1f18fa8
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0213c300(long *param_1,undefined8 param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  long lVar3;
+  undefined8 *puVar4;
+  undefined8 uVar5;
+  undefined8 *puVar6;
+  code *pcVar7;
+  undefined8 local_10;
+  long local_8;
+  
+  local_8 = ___stack_chk_guard;
+  if (param_1[5] != 0) {
+    FUN_0213b56c();
+  }
+  lVar3 = (**(code **)*param_1)(param_1);
+  if (((*(long *)(lVar3 + 0x10) == 0) && ((char)param_1[8] != '\0')) && ((int)param_1[4] != 0)) {
+    uVar5 = __cxa_allocate_exception(8,param_2);
+                    /* try { // try from 0213c464 to 0213c467 has its CatchHandler @ 0213c4b0 */
+    FUN_0254b350(uVar5,0x8a);
+  }
+  else {
+    local_10 = (**(code **)(*param_1 + 0xb8))(param_1);
+    lVar3 = param_1[2];
+    if (lVar3 == 0) {
+      uVar2 = *(uint *)((long)param_1 + 0x1c);
+    }
+    else {
+      uVar1 = *(uint *)(lVar3 + 0x10);
+      uVar2 = *(uint *)((long)param_1 + 0x1c);
+      if (uVar1 < uVar2) {
+        *(undefined8 *)(lVar3 + (ulong)uVar1 * 8 + 0x18) = local_10;
+        *(uint *)(lVar3 + 0x10) = uVar1 + 1;
+        goto LAB_0213c3d4;
+      }
+    }
+    puVar4 = (undefined8 *)thunk_FUN_02a18778((ulong)uVar2 * 8 + 0x18);
+    if (puVar4 != (undefined8 *)0x0) {
+      puVar6 = (undefined8 *)param_1[2];
+      puVar4[1] = 0;
+      *puVar4 = 0;
+      *(undefined4 *)(puVar4 + 2) = 0;
+      if (puVar6 == (undefined8 *)0x0) {
+        param_1[1] = (long)puVar4;
+        param_1[2] = (long)puVar4;
+      }
+      else {
+        *puVar6 = puVar4;
+        puVar4[1] = puVar6;
+        param_1[2] = (long)puVar4;
+      }
+      *(int *)(param_1 + 3) = (int)param_1[3] + 1;
+      puVar4[3] = local_10;
+      *(undefined4 *)(puVar4 + 2) = 1;
+LAB_0213c3d4:
+      puVar4 = &local_10;
+      pcVar7 = *(code **)*param_1;
+      *(int *)(param_1 + 4) = (int)param_1[4] + 1;
+      lVar3 = (*pcVar7)(param_1);
+      if (*(long *)(lVar3 + 0x10) == 0) {
+        puVar4 = &DAT_03675240;
+      }
+      if (local_8 != ___stack_chk_guard) {
+                    /* WARNING: Subroutine does not return */
+        __stack_chk_fail(*puVar4);
+      }
+      return;
+    }
+    uVar5 = __cxa_allocate_exception(8);
+                    /* try { // try from 0213c4a8 to 0213c4ab has its CatchHandler @ 0213c4c4 */
+    FUN_0254b350(uVar5,9);
+  }
+                    /* WARNING: Subroutine does not return */
+  __cxa_throw(uVar5,&PTR_PTR_033e45b0,FUN_0254b54c);
+}
+
+
+[CALLREF] 0x213c330 -> 0x213b56c UNCONDITIONAL_CALL
+[CALLREF] 0x213c390 -> 0x2a1d43c UNCONDITIONAL_CALL
+[CALLREF] 0x213c458 -> 0x2a3f8fc UNCONDITIONAL_CALL
+[CALLREF] 0x213c464 -> 0x254b350 UNCONDITIONAL_CALL
+[CALLREF] 0x213c47c -> 0x2a40c24 UNCONDITIONAL_CALL
+[CALLREF] 0x213c494 -> 0x8a12b0 UNCONDITIONAL_CALL
+[CALLREF] 0x213c49c -> 0x2a3f8fc UNCONDITIONAL_CALL
+[CALLREF] 0x213c4a8 -> 0x254b350 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x2701378 FUN_02701378 =====
+[ALIASES] 0x2701378
+[SIZE] 200
+[XREF] 0x2cf7c2c INDIRECTION caller=<no-function>
+[XREF] 0x316e058 DATA caller=<no-function>
+[XREF] 0x3355fa1 DATA caller=<no-function>
+[XREF] 0x3355fa6 DATA caller=<no-function>
+[XREF] 0x9c5f48 UNCONDITIONAL_CALL caller=FUN_009c55d4@0x9c55d4
+[XREF] 0x9c6080 UNCONDITIONAL_CALL caller=FUN_009c55d4@0x9c55d4
+[XREF] 0xcd0158 UNCONDITIONAL_CALL caller=FUN_00cd00e0@0xcd00e0
+[XREF] 0xcd8764 UNCONDITIONAL_CALL caller=FUN_00cd86f0@0xcd86f0
+[XREF] 0xd5cafc UNCONDITIONAL_CALL caller=FUN_00d5cac8@0xd5cac8
+[XREF] 0xe5ae3c UNCONDITIONAL_CALL caller=FUN_00e5ae00@0xe5ae00
+[XREF] 0xce6e1c UNCONDITIONAL_CALL caller=FUN_00ce6de4@0xce6de4
+[XREF] 0x26c35ac UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x26dab94 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x26df20c UNCONDITIONAL_CALL caller=FUN_026df110@0x26df110
+[XREF] 0x28f6668 UNCONDITIONAL_CALL caller=FUN_028f63b8@0x28f63b8
+[XREF] 0x2916fd8 UNCONDITIONAL_CALL caller=FUN_02916f98@0x2916f98
+[XREF] 0x29a3dec UNCONDITIONAL_CALL caller=FUN_029a3d1c@0x29a3d1c
+[XREF] 0x28744f0 UNCONDITIONAL_CALL caller=FUN_02874378@0x2874378
+[XREF] 0x2864678 UNCONDITIONAL_CALL caller=FUN_02864630@0x2864630
+[XREF] 0x287b8b8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2883ce4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x288b26c UNCONDITIONAL_CALL caller=FUN_0288b230@0x288b230
+[XREF] 0x28fa354 UNCONDITIONAL_CALL caller=FUN_028fa2b4@0x28fa2b4
+[XREF] 0x28fa408 UNCONDITIONAL_CALL caller=FUN_028fa2b4@0x28fa2b4
+[XREF] 0x28f9cb4 UNCONDITIONAL_CALL caller=FUN_028f976c@0x28f976c
+[XREF] 0x28f5acc UNCONDITIONAL_CALL caller=FUN_028f5a5c@0x28f5a5c
+[XREF] 0x28fbf90 UNCONDITIONAL_CALL caller=FUN_028fbecc@0x28fbecc
+[XREF] 0x2919654 UNCONDITIONAL_CALL caller=FUN_02919490@0x2919490
+[XREF] 0x26e09a8 UNCONDITIONAL_CALL caller=FUN_026e0928@0x26e0928
+[XREF] 0x26e0b48 UNCONDITIONAL_CALL caller=FUN_026e0ac8@0x26e0ac8
+[XREF] 0x26e0ca8 UNCONDITIONAL_CALL caller=FUN_026e0c28@0x26e0c28
+[XREF] 0x26e0e08 UNCONDITIONAL_CALL caller=FUN_026e0d88@0x26e0d88
+[XREF] 0x26e0f68 UNCONDITIONAL_CALL caller=FUN_026e0ee8@0x26e0ee8
+[XREF] 0x26e10c0 UNCONDITIONAL_CALL caller=FUN_026e1048@0x26e1048
+[XREF] 0x26e11c4 UNCONDITIONAL_CALL caller=FUN_026e1144@0x26e1144
+[XREF] 0x26e1324 UNCONDITIONAL_CALL caller=FUN_026e12a4@0x26e12a4
+[XREF] 0x26e16d4 UNCONDITIONAL_CALL caller=FUN_026e164c@0x26e164c
+[XREF] 0x2712a04 UNCONDITIONAL_CALL caller=FUN_02712938@0x2712938
+[XREF] 0x27aef8c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x27af008 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x27b911c UNCONDITIONAL_CALL caller=FUN_027b90b4@0x27b90b4
+[XREF] 0x27b91d4 UNCONDITIONAL_CALL caller=FUN_027b90b4@0x27b90b4
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_02701378(undefined8 *param_1,long param_2,short param_3,undefined1 param_4)
+
+{
+  int iVar1;
+  long *plVar2;
+  long local_18;
+  long *local_10;
+  long local_8;
+  
+  local_8 = ___stack_chk_guard;
+  local_18 = param_2;
+  if (param_2 == 0) {
+    iVar1 = 0x15;
+  }
+  else {
+    *param_1 = 0;
+    local_10 = (long *)0x0;
+                    /* try { // try from 027013bc to 027013bf has its CatchHandler @ 02701440 */
+    iVar1 = FUN_01b6ba08(&local_18,&local_10,(int)param_3,param_4);
+    plVar2 = local_10;
+    if (iVar1 == 0) {
+      if (local_10 == (long *)0x0) {
+        plVar2 = (long *)0x0;
+        *param_1 = 0;
+      }
+      else {
+                    /* try { // try from 02701420 to 02701423 has its CatchHandler @ 027014a4 */
+        (**(code **)(*local_10 + 0x28))(local_10);
+        *param_1 = plVar2;
+        plVar2 = local_10;
+      }
+    }
+    else {
+    }
+    if (plVar2 != (long *)0x0) {
+      (**(code **)(*plVar2 + 0x30))();
+    }
+  }
+  if (local_8 != ___stack_chk_guard) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(iVar1);
+  }
+  return;
+}
+
+
+[CALLREF] 0x27013bc -> 0x1b6ba08 UNCONDITIONAL_CALL
+[CALLREF] 0x270143c -> 0x8a12b0 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x2701510 FUN_02701510 =====
+[ALIASES] 0x2701510
+[SIZE] 76
+[XREF] 0x2cf7c4c INDIRECTION caller=<no-function>
+[XREF] 0x316e0d8 DATA caller=<no-function>
+[XREF] 0x26dc648 UNCONDITIONAL_CALL caller=FUN_026dc5c4@0x26dc5c4
+[XREF] 0x26dc734 UNCONDITIONAL_CALL caller=FUN_026dc6b0@0x26dc6b0
+[XREF] 0x26dc820 UNCONDITIONAL_CALL caller=FUN_026dc79c@0x26dc79c
+[XREF] 0x1fe6dec UNCONDITIONAL_CALL caller=FUN_01fe6d50@0x1fe6d50
+[XREF] 0x2007400 UNCONDITIONAL_CALL caller=FUN_02007388@0x2007388
+[XREF] 0x25d63a8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x25dec54 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x25e3220 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x25e55b4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x29a22b8 UNCONDITIONAL_CALL caller=FUN_029a2160@0x29a2160
+[XREF] 0x278c754 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28e5dfc UNCONDITIONAL_CALL caller=FUN_028e5a78@0x28e5a78
+[XREF] 0x28e62e8 UNCONDITIONAL_CALL caller=FUN_028e5a78@0x28e5a78
+[XREF] 0x28df640 UNCONDITIONAL_CALL caller=FUN_028df3b0@0x28df3b0
+[XREF] 0x28e552c UNCONDITIONAL_CALL caller=FUN_028e51c0@0x28e51c0
+[XREF] 0x28e58f8 UNCONDITIONAL_CALL caller=FUN_028e51c0@0x28e51c0
+[XREF] 0x27d9270 UNCONDITIONAL_CALL caller=FUN_027d91fc@0x27d91fc
+[XREF] 0x27d92cc UNCONDITIONAL_CALL caller=FUN_027d91fc@0x27d91fc
+[XREF] 0x29a2054 UNCONDITIONAL_CALL caller=FUN_029a1f00@0x29a1f00
+[XREF] 0x27e8d24 UNCONDITIONAL_CALL caller=FUN_027e8c8c@0x27e8c8c
+[XREF] 0x29a3dd4 UNCONDITIONAL_CALL caller=FUN_029a3d1c@0x29a3d1c
+[XREF] 0x26dc220 UNCONDITIONAL_CALL caller=FUN_026dc1d8@0x26dc1d8
+[XREF] 0x28159b4 UNCONDITIONAL_CALL caller=FUN_02815588@0x2815588
+[XREF] 0x282652c UNCONDITIONAL_CALL caller=FUN_02826290@0x2826290
+[XREF] 0x282f1d8 UNCONDITIONAL_CALL caller=FUN_0282ef1c@0x282ef1c
+[XREF] 0x2834be8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2858b10 UNCONDITIONAL_CALL caller=FUN_02858a80@0x2858a80
+[XREF] 0x287b9e0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2884168 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28c63b8 UNCONDITIONAL_CALL caller=FUN_028c5d5c@0x28c5d5c
+[XREF] 0x28c97d4 UNCONDITIONAL_CALL caller=FUN_028c94d8@0x28c94d8
+[XREF] 0x28ccb64 UNCONDITIONAL_CALL caller=FUN_028ccb24@0x28ccb24
+[XREF] 0x28e46f0 UNCONDITIONAL_CALL caller=FUN_028e4178@0x28e4178
+[XREF] 0x28e4220 UNCONDITIONAL_CALL caller=FUN_028e4178@0x28e4178
+[XREF] 0x28fbf7c UNCONDITIONAL_CALL caller=FUN_028fbecc@0x28fbecc
+[XREF] 0x2901c2c UNCONDITIONAL_CALL caller=FUN_02901b98@0x2901b98
+[XREF] 0x29027e4 UNCONDITIONAL_CALL caller=FUN_029025e0@0x29025e0
+[XREF] 0x291e8f4 UNCONDITIONAL_CALL caller=FUN_0291e7dc@0x291e7dc
+[XREF] 0x297b294 UNCONDITIONAL_CALL caller=FUN_0297ae78@0x297ae78
+[XREF] 0x29b11f0 UNCONDITIONAL_CALL caller=FUN_029b0e10@0x29b0e10
+[XREF] 0x29b2520 UNCONDITIONAL_CALL caller=FUN_029b24a8@0x29b24a8
+[XREF] 0x26963e4 UNCONDITIONAL_CALL caller=FUN_02695c50@0x2695c50
+[XREF] 0x26c34f0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x26e14d8 UNCONDITIONAL_CALL caller=FUN_026e1404@0x26e1404
+[XREF] 0x27ad278 UNCONDITIONAL_CALL caller=FUN_027ad240@0x27ad240
+[XREF] 0x27dd8a4 UNCONDITIONAL_CALL caller=FUN_027dd86c@0x27dd86c
+[XREF] 0x285aa08 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x287c990 UNCONDITIONAL_CALL caller=FUN_0287c8f0@0x287c8f0
+[XREF] 0x287d0b4 UNCONDITIONAL_CALL caller=FUN_0287c8f0@0x287c8f0
+[XREF] 0x2901134 UNCONDITIONAL_CALL caller=<no-function>
+[C]
+
+void FUN_02701510(long *param_1)
+
+{
+  char cVar1;
+  
+  cVar1 = (**(code **)(*param_1 + 0x4a0))();
+  if (cVar1 == '\0') {
+    FUN_01bba1f4(param_1);
+    return;
+  }
+  FUN_01bba06c(param_1);
+  return;
+}
+
+
+[CALLREF] 0x2701538 -> 0x1bba1f4 UNCONDITIONAL_CALL
+[CALLREF] 0x270154c -> 0x1bba06c UNCONDITIONAL_CALL
+
+===== FUNCTION 0x1d8b3e4 FUN_01d8b3e4 =====
+[ALIASES] 0x1d8b3e4
+[SIZE] 140
+[XREF] 0x2cbfdac INDIRECTION caller=<no-function>
+[XREF] 0x301de88 DATA caller=<no-function>
+[XREF] 0x32cf05e DATA caller=<no-function>
+[XREF] 0x32cf068 DATA caller=<no-function>
+[XREF] 0x1ce9770 UNCONDITIONAL_CALL caller=FUN_01ce9608@0x1ce9608
+[XREF] 0x1ce99a8 UNCONDITIONAL_CALL caller=FUN_01ce9608@0x1ce9608
+[XREF] 0x1d8b574 UNCONDITIONAL_CALL caller=FUN_01d8b484@0x1d8b484
+[XREF] 0x19498f8 UNCONDITIONAL_CALL caller=FUN_019498cc@0x19498cc
+[XREF] 0x1d99c20 UNCONDITIONAL_CALL caller=FUN_01d99b5c@0x1d99b5c
+[XREF] 0x194dc18 UNCONDITIONAL_CALL caller=FUN_0194db28@0x194db28
+[XREF] 0x1952d0c UNCONDITIONAL_CALL caller=FUN_01952c8c@0x1952c8c
+[XREF] 0x1ce8614 UNCONDITIONAL_CALL caller=FUN_01ce8534@0x1ce8534
+[XREF] 0x1ce893c UNCONDITIONAL_CALL caller=FUN_01ce8674@0x1ce8674
+[XREF] 0x1ced2dc UNCONDITIONAL_CALL caller=FUN_01ced1e0@0x1ced1e0
+[XREF] 0x1d8ba50 UNCONDITIONAL_CALL caller=FUN_01d8b91c@0x1d8b91c
+[XREF] 0x194684c UNCONDITIONAL_CALL caller=FUN_01946810@0x1946810
+[XREF] 0x1954f2c UNCONDITIONAL_CALL caller=FUN_01954edc@0x1954edc
+[XREF] 0x194d96c UNCONDITIONAL_CALL caller=FUN_0194d940@0x194d940
+[XREF] 0x1956928 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1aed42c UNCONDITIONAL_CALL caller=FUN_01aed034@0x1aed034
+[XREF] 0x1d631bc UNCONDITIONAL_CALL caller=FUN_01d63178@0x1d63178
+[XREF] 0x1cbaa08 UNCONDITIONAL_CALL caller=FUN_01cba7b0@0x1cba7b0
+[XREF] 0x1cbabb4 UNCONDITIONAL_CALL caller=FUN_01cba7b0@0x1cba7b0
+[XREF] 0x1d6327c UNCONDITIONAL_CALL caller=FUN_01d63238@0x1d63238
+[XREF] 0x1cedde8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1d9a654 UNCONDITIONAL_CALL caller=FUN_01d9a198@0x1d9a198
+[XREF] 0x1b106ac UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x213b2b8 UNCONDITIONAL_CALL caller=FUN_0213b1f0@0x213b1f0
+[XREF] 0x1d9a4f4 UNCONDITIONAL_CALL caller=FUN_01d9a198@0x1d9a198
+[XREF] 0x1d648c0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1d64948 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1956dc8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1956154 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x195625c UNCONDITIONAL_CALL caller=<no-function>
+[C]
+
+undefined8 FUN_01d8b3e4(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  if ((*(uint *)(*(long *)(param_1 + 8) + 0x2c) >> 0xe & 1) == 0) {
+    uVar1 = __cxa_allocate_exception(8);
+                    /* try { // try from 01d8b454 to 01d8b457 has its CatchHandler @ 01d8b470 */
+    FUN_0254b350(uVar1,0x3e);
+                    /* WARNING: Subroutine does not return */
+    __cxa_throw(uVar1,&PTR_PTR_033e45b0,FUN_0254b54c);
+  }
+  FUN_01d88fe4();
+  if ((*(long *)(*(long *)(param_1 + 8) + 0x18) == 0) ||
+     (*(int *)(*(long *)(param_1 + 8) + 0x28) != 0)) {
+    return 0;
+  }
+  FUN_01d88fe4(param_1);
+  uVar1 = FUN_01bb5d40(*(undefined8 *)(*(long *)(param_1 + 8) + 0x18));
+  return uVar1;
+}
+
+
+[CALLREF] 0x1d8b400 -> 0x1d88fe4 UNCONDITIONAL_CALL
+[CALLREF] 0x1d8b42c -> 0x1d88fe4 UNCONDITIONAL_CALL
+[CALLREF] 0x1d8b440 -> 0x1bb5d40 UNCONDITIONAL_CALL
+[CALLREF] 0x1d8b448 -> 0x2a3f8fc UNCONDITIONAL_CALL
+[CALLREF] 0x1d8b454 -> 0x254b350 UNCONDITIONAL_CALL
+[CALLREF] 0x1d8b46c -> 0x2a40c24 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x1b6b7b8 FUN_01b6b7b8 =====
+[ALIASES] 0x1b6b7b8
+[SIZE] 32
+[XREF] 0x2cb597c INDIRECTION caller=<no-function>
+[XREF] 0x2fddc70 DATA caller=<no-function>
+[XREF] 0x1e07690 UNCONDITIONAL_CALL caller=FUN_01e07200@0x1e07200
+[XREF] 0x1e0773c UNCONDITIONAL_CALL caller=FUN_01e07200@0x1e07200
+[XREF] 0x1e03858 UNCONDITIONAL_CALL caller=FUN_01e0382c@0x1e0382c
+[XREF] 0x9ab954 UNCONDITIONAL_CALL caller=FUN_009ab730@0x9ab730
+[XREF] 0x9ab984 UNCONDITIONAL_CALL caller=FUN_009ab730@0x9ab730
+[XREF] 0x9bf980 UNCONDITIONAL_CALL caller=FUN_009bf918@0x9bf918
+[XREF] 0x9bf620 UNCONDITIONAL_CALL caller=FUN_009bf5ec@0x9bf5ec
+[XREF] 0x9bfc5c UNCONDITIONAL_CALL caller=FUN_009bfbf4@0x9bfbf4
+[XREF] 0x1dc7ff4 UNCONDITIONAL_CALL caller=FUN_01dc7fb4@0x1dc7fb4
+[XREF] 0x9ad3e4 UNCONDITIONAL_CALL caller=FUN_009ad274@0x9ad274
+[XREF] 0x9c462c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x9c4b38 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xaa1fe8 UNCONDITIONAL_CALL caller=FUN_00aa1f30@0xaa1f30
+[XREF] 0xaa1ffc UNCONDITIONAL_CALL caller=FUN_00aa1f30@0xaa1f30
+[XREF] 0xaa2010 UNCONDITIONAL_CALL caller=FUN_00aa1f30@0xaa1f30
+[XREF] 0xa67f7c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xa6ba48 UNCONDITIONAL_CALL caller=FUN_00a6b9c8@0xa6b9c8
+[XREF] 0xcd7634 UNCONDITIONAL_CALL caller=FUN_00cd752c@0xcd752c
+[XREF] 0x1dfa828 UNCONDITIONAL_CALL caller=FUN_01dfa7f0@0x1dfa7f0
+[XREF] 0x1dfaeb0 UNCONDITIONAL_CALL caller=FUN_01dfad68@0x1dfad68
+[XREF] 0xa89404 UNCONDITIONAL_CALL caller=FUN_00a8931c@0xa8931c
+[XREF] 0xa89424 UNCONDITIONAL_CALL caller=FUN_00a8931c@0xa8931c
+[XREF] 0xb97a1c UNCONDITIONAL_CALL caller=FUN_00b97928@0xb97928
+[XREF] 0xb98f28 UNCONDITIONAL_CALL caller=FUN_00b98e38@0xb98e38
+[XREF] 0xb8ca4c UNCONDITIONAL_CALL caller=FUN_00b8c978@0xb8c978
+[XREF] 0xb949e4 UNCONDITIONAL_CALL caller=FUN_00b94878@0xb94878
+[XREF] 0xb94f48 UNCONDITIONAL_CALL caller=FUN_00b94e38@0xb94e38
+[XREF] 0xb950e8 UNCONDITIONAL_CALL caller=FUN_00b94e38@0xb94e38
+[XREF] 0xb96c00 UNCONDITIONAL_CALL caller=FUN_00b96b00@0xb96b00
+[XREF] 0x9c32ac UNCONDITIONAL_CALL caller=FUN_009c3210@0x9c3210
+[XREF] 0xaa1cb8 UNCONDITIONAL_CALL caller=FUN_00aa1c0c@0xaa1c0c
+[XREF] 0xaa1cc8 UNCONDITIONAL_CALL caller=FUN_00aa1c0c@0xaa1c0c
+[XREF] 0xaa1dc0 UNCONDITIONAL_CALL caller=FUN_00aa1d6c@0xaa1d6c
+[XREF] 0xaa93e0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xaa9504 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xaa9534 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xaa9600 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xaa9984 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xaab814 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xabacec UNCONDITIONAL_CALL caller=FUN_00abab10@0xabab10
+[XREF] 0xabad6c UNCONDITIONAL_CALL caller=FUN_00abab10@0xabab10
+[XREF] 0xac26f4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xac281c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xac28d0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xac2b98 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xac2c50 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xac2f2c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xac5738 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xac5d10 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xaf96a4 UNCONDITIONAL_CALL caller=FUN_00af9480@0xaf9480
+[XREF] 0xaf9e30 UNCONDITIONAL_CALL caller=FUN_00af9480@0xaf9480
+[XREF] 0xaf9e68 UNCONDITIONAL_CALL caller=FUN_00af9480@0xaf9480
+[XREF] 0xcc184c UNCONDITIONAL_CALL caller=FUN_00cc17f0@0xcc17f0
+[XREF] 0xcd5d1c UNCONDITIONAL_CALL caller=FUN_00cd5c78@0xcd5c78
+[XREF] 0xafab48 UNCONDITIONAL_CALL caller=FUN_00afa260@0xafa260
+[XREF] 0xafae4c UNCONDITIONAL_CALL caller=FUN_00afa260@0xafa260
+[XREF] 0xb02410 UNCONDITIONAL_CALL caller=FUN_00b023a0@0xb023a0
+[XREF] 0xb023e4 UNCONDITIONAL_CALL caller=FUN_00b023a0@0xb023a0
+[XREF] 0xb13920 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb13a44 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb13af0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb13d6c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb16894 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb24b08 UNCONDITIONAL_CALL caller=FUN_00b24828@0xb24828
+[XREF] 0xb273d8 UNCONDITIONAL_CALL caller=FUN_00b26cbc@0xb26cbc
+[XREF] 0xb2a8f8 UNCONDITIONAL_CALL caller=FUN_00b2a7e8@0xb2a7e8
+[XREF] 0xb3622c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xaa1190 UNCONDITIONAL_CALL caller=FUN_00aa115c@0xaa115c
+[XREF] 0xaa19bc UNCONDITIONAL_CALL caller=FUN_00aa1920@0xaa1920
+[XREF] 0xaa19cc UNCONDITIONAL_CALL caller=FUN_00aa1920@0xaa1920
+[XREF] 0xaa1a54 UNCONDITIONAL_CALL caller=FUN_00aa1a24@0xaa1a24
+[XREF] 0xb74708 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb75a1c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb76238 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb7676c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb76cb0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb7738c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb77874 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xb78e74 UNCONDITIONAL_CALL caller=FUN_00b78db8@0xb78db8
+[XREF] 0xb7f820 UNCONDITIONAL_CALL caller=FUN_00b7f6e0@0xb7f6e0
+[XREF] 0xb7d0f8 UNCONDITIONAL_CALL caller=FUN_00b7d0b0@0xb7d0b0
+[XREF] 0xb882a8 UNCONDITIONAL_CALL caller=FUN_00b88088@0xb88088
+[XREF] 0xb88124 UNCONDITIONAL_CALL caller=FUN_00b88088@0xb88088
+[XREF] 0xba2f60 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xba3078 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xba312c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xba346c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xba34ac UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xba34d0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xba3598 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xba37c0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xba4370 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xba481c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbe4394 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbe4f74 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbe4f9c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbe4fec UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbe50fc UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbe51a8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbe5388 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbe5834 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbe5bd4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbe5c18 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbf7e04 UNCONDITIONAL_CALL caller=FUN_00bf7650@0xbf7650
+[XREF] 0xbf7e18 UNCONDITIONAL_CALL caller=FUN_00bf7650@0xbf7650
+[XREF] 0xbf7d04 UNCONDITIONAL_CALL caller=FUN_00bf7650@0xbf7650
+[XREF] 0xbf7d34 UNCONDITIONAL_CALL caller=FUN_00bf7650@0xbf7650
+[XREF] 0xbfc60c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbfdc68 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbfdc78 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbfdd18 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbfdd58 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbfdd94 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbfde54 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbfe210 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbfe2cc UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbfe860 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xbfea20 UNCONDITIONAL_CALL caller=<no-function>
+[C]
+
+bool FUN_01b6b7b8(long *param_1)
+
+{
+  if (*param_1 == 0) {
+    return false;
+  }
+  return *(long *)(*param_1 + 0x18) != 0;
+}
+
+
+
+===== FUNCTION 0x1b43aa0 FUN_01b43aa0 =====
+[ALIASES] 0x1b43aa0
+[SIZE] 12
+[XREF] 0x2cb4334 INDIRECTION caller=<no-function>
+[XREF] 0x2fd6118 DATA caller=<no-function>
+[XREF] 0x187af20 UNCONDITIONAL_CALL caller=FUN_0187aefc@0x187aefc
+[XREF] 0x187af68 UNCONDITIONAL_CALL caller=FUN_0187aefc@0x187aefc
+[XREF] 0x1949a44 UNCONDITIONAL_CALL caller=FUN_019499b4@0x19499b4
+[XREF] 0x1949cd0 UNCONDITIONAL_CALL caller=FUN_019499b4@0x19499b4
+[XREF] 0x1e0391c UNCONDITIONAL_CALL caller=FUN_01e0382c@0x1e0382c
+[XREF] 0x20f6434 UNCONDITIONAL_CALL caller=FUN_020f63e8@0x20f63e8
+[XREF] 0x20f64d8 UNCONDITIONAL_CALL caller=FUN_020f63e8@0x20f63e8
+[XREF] 0x9ab2d8 UNCONDITIONAL_CALL caller=FUN_009ab278@0x9ab278
+[XREF] 0x9abd38 UNCONDITIONAL_CALL caller=FUN_009ab730@0x9ab730
+[XREF] 0x9ac06c UNCONDITIONAL_CALL caller=FUN_009ab730@0x9ab730
+[XREF] 0x9bf69c UNCONDITIONAL_CALL caller=FUN_009bf654@0x9bf654
+[XREF] 0xc0ad18 UNCONDITIONAL_CALL caller=FUN_00c0acd8@0xc0acd8
+[XREF] 0x9ad608 UNCONDITIONAL_CALL caller=FUN_009ad5b8@0x9ad5b8
+[XREF] 0x194990c UNCONDITIONAL_CALL caller=FUN_019498cc@0x19498cc
+[XREF] 0xce9078 UNCONDITIONAL_CALL caller=FUN_00ce8d54@0xce8d54
+[XREF] 0xce9f04 UNCONDITIONAL_CALL caller=FUN_00ce9bf4@0xce9bf4
+[XREF] 0x9aa678 UNCONDITIONAL_CALL caller=FUN_009aa594@0x9aa594
+[XREF] 0x9c6860 UNCONDITIONAL_CALL caller=FUN_009c55d4@0x9c55d4
+[XREF] 0x9c6898 UNCONDITIONAL_CALL caller=FUN_009c55d4@0x9c55d4
+[XREF] 0x1eaff84 UNCONDITIONAL_CALL caller=FUN_01eafedc@0x1eafedc
+[XREF] 0x1eb0000 UNCONDITIONAL_CALL caller=FUN_01eafedc@0x1eafedc
+[XREF] 0x194dd44 UNCONDITIONAL_CALL caller=FUN_0194dd00@0x194dd00
+[XREF] 0x194dc2c UNCONDITIONAL_CALL caller=FUN_0194db28@0x194db28
+[XREF] 0x1952d20 UNCONDITIONAL_CALL caller=FUN_01952c8c@0x1952c8c
+[XREF] 0xa6bc74 UNCONDITIONAL_CALL caller=FUN_00a6b9c8@0xa6b9c8
+[XREF] 0x1b8b0ac UNCONDITIONAL_CALL caller=FUN_01b8afc8@0x1b8afc8
+[XREF] 0x1b8b0f4 UNCONDITIONAL_CALL caller=FUN_01b8afc8@0x1b8afc8
+[XREF] 0x1b8b0fc UNCONDITIONAL_CALL caller=FUN_01b8afc8@0x1b8afc8
+[XREF] 0x1b8b128 UNCONDITIONAL_CALL caller=FUN_01b8afc8@0x1b8afc8
+[XREF] 0x1b8b9dc UNCONDITIONAL_CALL caller=FUN_01b8afc8@0x1b8afc8
+[XREF] 0x1b8ba44 UNCONDITIONAL_CALL caller=FUN_01b8afc8@0x1b8afc8
+[XREF] 0x1b8a698 UNCONDITIONAL_CALL caller=FUN_01b8a100@0x1b8a100
+[XREF] 0x1b8ab0c UNCONDITIONAL_CALL caller=FUN_01b8a100@0x1b8a100
+[XREF] 0x1cae034 UNCONDITIONAL_CALL caller=FUN_01cadc54@0x1cadc54
+[XREF] 0x1cae908 UNCONDITIONAL_CALL caller=FUN_01cadc54@0x1cadc54
+[XREF] 0x189af24 UNCONDITIONAL_CALL caller=FUN_0189acc0@0x189acc0
+[XREF] 0x189b664 UNCONDITIONAL_CALL caller=FUN_0189acc0@0x189acc0
+[XREF] 0x1b35d24 UNCONDITIONAL_CALL caller=FUN_01b35908@0x1b35908
+[XREF] 0x1b35f40 UNCONDITIONAL_CALL caller=FUN_01b35908@0x1b35908
+[XREF] 0x1b3615c UNCONDITIONAL_CALL caller=FUN_01b35908@0x1b35908
+[XREF] 0x1b363ec UNCONDITIONAL_CALL caller=FUN_01b35908@0x1b35908
+[XREF] 0x1b36944 UNCONDITIONAL_CALL caller=FUN_01b35908@0x1b35908
+[XREF] 0x1b36b18 UNCONDITIONAL_CALL caller=FUN_01b35908@0x1b35908
+[XREF] 0x1b36c4c UNCONDITIONAL_CALL caller=FUN_01b35908@0x1b35908
+[XREF] 0x1b34c18 UNCONDITIONAL_CALL caller=FUN_01b34b74@0x1b34b74
+[XREF] 0x1b34ec4 UNCONDITIONAL_CALL caller=FUN_01b34b74@0x1b34b74
+[XREF] 0x1951f88 UNCONDITIONAL_CALL caller=FUN_01951d5c@0x1951d5c
+[XREF] 0x1b355c4 UNCONDITIONAL_CALL caller=FUN_01b35414@0x1b35414
+[XREF] 0x1b358bc UNCONDITIONAL_CALL caller=FUN_01b35414@0x1b35414
+[XREF] 0x1c69a44 UNCONDITIONAL_CALL caller=FUN_01c692e0@0x1c692e0
+[XREF] 0x1c69bb4 UNCONDITIONAL_CALL caller=FUN_01c692e0@0x1c692e0
+[XREF] 0x19ba00c UNCONDITIONAL_CALL caller=FUN_019b9fa8@0x19b9fa8
+[XREF] 0x19bad08 UNCONDITIONAL_CALL caller=FUN_019b9fa8@0x19b9fa8
+[XREF] 0x1cad9f8 UNCONDITIONAL_CALL caller=FUN_01cad644@0x1cad644
+[XREF] 0x1cada84 UNCONDITIONAL_CALL caller=FUN_01cad644@0x1cad644
+[XREF] 0x1940110 UNCONDITIONAL_CALL caller=FUN_0193fec8@0x193fec8
+[XREF] 0x1e068b0 UNCONDITIONAL_CALL caller=FUN_01e06808@0x1e06808
+[XREF] 0x1e06cb4 UNCONDITIONAL_CALL caller=FUN_01e06808@0x1e06808
+[XREF] 0x18786d4 UNCONDITIONAL_CALL caller=FUN_018786b0@0x18786b0
+[XREF] 0x18786dc UNCONDITIONAL_CALL caller=FUN_018786b0@0x18786b0
+[XREF] 0x1878704 UNCONDITIONAL_CALL caller=FUN_018786b0@0x18786b0
+[XREF] 0x18787ac UNCONDITIONAL_CALL caller=FUN_018786b0@0x18786b0
+[XREF] 0xcd6ab4 UNCONDITIONAL_CALL caller=FUN_00cd6a64@0xcd6a64
+[XREF] 0xcd6b9c UNCONDITIONAL_CALL caller=FUN_00cd6a64@0xcd6a64
+[XREF] 0xb7c408 UNCONDITIONAL_CALL caller=FUN_00b7c378@0xb7c378
+[XREF] 0xb88edc UNCONDITIONAL_CALL caller=FUN_00b88e90@0xb88e90
+[XREF] 0xb7a624 UNCONDITIONAL_CALL caller=FUN_00b7a5d8@0xb7a5d8
+[XREF] 0x27060c0 UNCONDITIONAL_CALL caller=FUN_02705fc8@0x2705fc8
+[XREF] 0x1d921f4 UNCONDITIONAL_CALL caller=FUN_01d92060@0x1d92060
+[XREF] 0x1d924b4 UNCONDITIONAL_CALL caller=FUN_01d92060@0x1d92060
+[XREF] 0x1d8d618 UNCONDITIONAL_CALL caller=FUN_01d8d5a0@0x1d8d5a0
+[XREF] 0x1d8d6e0 UNCONDITIONAL_CALL caller=FUN_01d8d5a0@0x1d8d5a0
+[XREF] 0x1d8d7d0 UNCONDITIONAL_CALL caller=FUN_01d8d5a0@0x1d8d5a0
+[XREF] 0x1d8d87c UNCONDITIONAL_CALL caller=FUN_01d8d5a0@0x1d8d5a0
+[XREF] 0xc253ec UNCONDITIONAL_CALL caller=FUN_00c251e0@0xc251e0
+[XREF] 0xc25a34 UNCONDITIONAL_CALL caller=FUN_00c251e0@0xc251e0
+[XREF] 0xcd116c UNCONDITIONAL_CALL caller=FUN_00cd1050@0xcd1050
+[XREF] 0xcd16ec UNCONDITIONAL_CALL caller=FUN_00cd1050@0xcd1050
+[XREF] 0xcd2b9c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xcd2e60 UNCONDITIONAL_CALL caller=FUN_00cd2e14@0xcd2e14
+[XREF] 0xcd3a0c UNCONDITIONAL_CALL caller=FUN_00cd39c0@0xcd39c0
+[XREF] 0xcd8d48 UNCONDITIONAL_CALL caller=FUN_00cd8a6c@0xcd8a6c
+[XREF] 0xceacd4 UNCONDITIONAL_CALL caller=FUN_00ceac60@0xceac60
+[XREF] 0xceb380 UNCONDITIONAL_CALL caller=FUN_00ceac60@0xceac60
+[XREF] 0x9f6a84 UNCONDITIONAL_CALL caller=FUN_009f6a2c@0x9f6a2c
+[XREF] 0xd447fc UNCONDITIONAL_CALL caller=FUN_00d447a4@0xd447a4
+[XREF] 0xd4c29c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0xf32cf0 UNCONDITIONAL_CALL caller=FUN_00f32ca0@0xf32ca0
+[XREF] 0xe4a190 UNCONDITIONAL_CALL caller=FUN_00e4a078@0xe4a078
+[XREF] 0xe5546c UNCONDITIONAL_CALL caller=FUN_00e55380@0xe55380
+[XREF] 0xe55ff8 UNCONDITIONAL_CALL caller=FUN_00e55380@0xe55380
+[XREF] 0x1038508 UNCONDITIONAL_CALL caller=FUN_01038458@0x1038458
+[XREF] 0x1038750 UNCONDITIONAL_CALL caller=FUN_01038458@0x1038458
+[XREF] 0x10342ec UNCONDITIONAL_CALL caller=FUN_01034290@0x1034290
+[XREF] 0x10346b0 UNCONDITIONAL_CALL caller=FUN_01034650@0x1034650
+[XREF] 0x1036f74 UNCONDITIONAL_CALL caller=FUN_01036ef0@0x1036ef0
+[XREF] 0x103c838 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x103cab4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1185424 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1185484 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x119b588 UNCONDITIONAL_CALL caller=FUN_0119b52c@0x119b52c
+[XREF] 0x119b6b4 UNCONDITIONAL_CALL caller=FUN_0119b52c@0x119b52c
+[XREF] 0x119bbc0 UNCONDITIONAL_CALL caller=FUN_0119ba10@0x119ba10
+[XREF] 0x119bcb8 UNCONDITIONAL_CALL caller=FUN_0119ba10@0x119ba10
+[XREF] 0x11a68a4 UNCONDITIONAL_CALL caller=FUN_011a67a8@0x11a67a8
+[XREF] 0x11a6908 UNCONDITIONAL_CALL caller=FUN_011a67a8@0x11a67a8
+[XREF] 0xc22de8 UNCONDITIONAL_CALL caller=FUN_00c22d90@0xc22d90
+[XREF] 0x1231824 UNCONDITIONAL_CALL caller=FUN_012316f0@0x12316f0
+[XREF] 0x1272124 UNCONDITIONAL_CALL caller=FUN_012720d0@0x12720d0
+[XREF] 0x12721e8 UNCONDITIONAL_CALL caller=FUN_012720d0@0x12720d0
+[XREF] 0x1242ee4 UNCONDITIONAL_CALL caller=FUN_01242e94@0x1242e94
+[XREF] 0x1242294 UNCONDITIONAL_CALL caller=FUN_01242258@0x1242258
+[XREF] 0x1242858 UNCONDITIONAL_CALL caller=FUN_01242800@0x1242800
+[XREF] 0x1248e98 UNCONDITIONAL_CALL caller=FUN_01248e44@0x1248e44
+[XREF] 0x184bbac UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x184bf84 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1effee0 UNCONDITIONAL_CALL caller=FUN_01effe84@0x1effe84
+[XREF] 0x1891dc8 UNCONDITIONAL_CALL caller=FUN_01891d74@0x1891d74
+[C]
+
+undefined8 FUN_01b43aa0(void)
+
+{
+  return DAT_03675008;
+}
+
+
+
+===== FUNCTION 0x1b435c8 FUN_01b435c8 =====
+[ALIASES] 0x1b435c8
+[SIZE] 12
+[XREF] 0x2cb42e4 INDIRECTION caller=<no-function>
+[XREF] 0x2fd5f88 DATA caller=<no-function>
+[XREF] 0x194997c UNCONDITIONAL_CALL caller=FUN_019498cc@0x19498cc
+[XREF] 0xa6be94 UNCONDITIONAL_CALL caller=FUN_00a6b9c8@0xa6b9c8
+[XREF] 0xc254b8 UNCONDITIONAL_CALL caller=FUN_00c251e0@0xc251e0
+[XREF] 0xc25b00 UNCONDITIONAL_CALL caller=FUN_00c251e0@0xc251e0
+[XREF] 0xcd1a78 UNCONDITIONAL_CALL caller=FUN_00cd1a38@0xcd1a38
+[XREF] 0xcd1aa0 UNCONDITIONAL_CALL caller=FUN_00cd1a38@0xcd1a38
+[XREF] 0xcc0444 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x194f500 UNCONDITIONAL_CALL caller=FUN_0194efe8@0x194efe8
+[XREF] 0x1a41f1c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1a421a0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1aec3fc UNCONDITIONAL_CALL caller=FUN_01aebed8@0x1aebed8
+[XREF] 0x1aec43c UNCONDITIONAL_CALL caller=FUN_01aebed8@0x1aebed8
+[XREF] 0x1aecec4 UNCONDITIONAL_CALL caller=FUN_01aebed8@0x1aebed8
+[XREF] 0x1b748b4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1d4c144 UNCONDITIONAL_CALL caller=FUN_01d4c0d8@0x1d4c0d8
+[XREF] 0x1d547f8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1d54830 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1d54968 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1d54cf0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1d54d28 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1d54e9c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1d551b4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1d4c0fc UNCONDITIONAL_CALL caller=FUN_01d4c0d8@0x1d4c0d8
+[XREF] 0x1d5585c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1f3cda0 UNCONDITIONAL_CALL caller=FUN_01f3cbc0@0x1f3cbc0
+[XREF] 0x1f8e1e0 UNCONDITIONAL_CALL caller=FUN_01f8e060@0x1f8e060
+[XREF] 0x1f8e304 UNCONDITIONAL_CALL caller=FUN_01f8e060@0x1f8e060
+[XREF] 0x1f8e4e4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1f8e600 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1f929e0 UNCONDITIONAL_CALL caller=FUN_01f9268c@0x1f9268c
+[XREF] 0x209bf74 UNCONDITIONAL_CALL caller=FUN_0209bc60@0x209bc60
+[XREF] 0x209bfcc UNCONDITIONAL_CALL caller=FUN_0209bc60@0x209bc60
+[XREF] 0x209c664 UNCONDITIONAL_CALL caller=FUN_0209bc60@0x209bc60
+[XREF] 0x20b25e0 UNCONDITIONAL_CALL caller=FUN_020b240c@0x20b240c
+[XREF] 0x20b2618 UNCONDITIONAL_CALL caller=FUN_020b240c@0x20b240c
+[XREF] 0x20b2908 UNCONDITIONAL_CALL caller=FUN_020b240c@0x20b240c
+[XREF] 0x24c61bc UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x24c61f4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x24c6340 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2917c2c UNCONDITIONAL_CALL caller=FUN_02917774@0x2917774
+[XREF] 0x2917f4c UNCONDITIONAL_CALL caller=FUN_02917774@0x2917774
+[XREF] 0x28f65a8 UNCONDITIONAL_CALL caller=FUN_028f63b8@0x28f63b8
+[XREF] 0x28df7e4 UNCONDITIONAL_CALL caller=FUN_028df3b0@0x28df3b0
+[XREF] 0x280384c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28129cc UNCONDITIONAL_CALL caller=FUN_02812954@0x2812954
+[XREF] 0x2812bdc UNCONDITIONAL_CALL caller=FUN_02812954@0x2812954
+[XREF] 0x2812998 UNCONDITIONAL_CALL caller=FUN_02812954@0x2812954
+[XREF] 0x28129a0 UNCONDITIONAL_CALL caller=FUN_02812954@0x2812954
+[XREF] 0x28151b4 UNCONDITIONAL_CALL caller=FUN_02814ec0@0x2814ec0
+[XREF] 0x2823d88 UNCONDITIONAL_CALL caller=FUN_02823d10@0x2823d10
+[XREF] 0x2823f98 UNCONDITIONAL_CALL caller=FUN_02823d10@0x2823d10
+[XREF] 0x2823d54 UNCONDITIONAL_CALL caller=FUN_02823d10@0x2823d10
+[XREF] 0x2823d5c UNCONDITIONAL_CALL caller=FUN_02823d10@0x2823d10
+[XREF] 0x2825ecc UNCONDITIONAL_CALL caller=FUN_02825bd8@0x2825bd8
+[XREF] 0x28477c4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2847800 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28480c8 UNCONDITIONAL_CALL caller=FUN_02847e4c@0x2847e4c
+[XREF] 0x2848b5c UNCONDITIONAL_CALL caller=FUN_02848a00@0x2848a00
+[XREF] 0x284979c UNCONDITIONAL_CALL caller=FUN_02849650@0x2849650
+[XREF] 0x28503e4 UNCONDITIONAL_CALL caller=FUN_0284fca0@0x284fca0
+[XREF] 0x2850404 UNCONDITIONAL_CALL caller=FUN_0284fca0@0x284fca0
+[XREF] 0x285a3f8 UNCONDITIONAL_CALL caller=FUN_028592a8@0x28592a8
+[XREF] 0x285c164 UNCONDITIONAL_CALL caller=FUN_0285ba88@0x285ba88
+[XREF] 0x285c18c UNCONDITIONAL_CALL caller=FUN_0285ba88@0x285ba88
+[XREF] 0x28e0f7c UNCONDITIONAL_CALL caller=FUN_028e0cb4@0x28e0cb4
+[XREF] 0x28e34d8 UNCONDITIONAL_CALL caller=FUN_028e3198@0x28e3198
+[XREF] 0x28e3e80 UNCONDITIONAL_CALL caller=FUN_028e3198@0x28e3198
+[XREF] 0x28e4a6c UNCONDITIONAL_CALL caller=FUN_028e4178@0x28e4178
+[XREF] 0x28ee8ec UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28f1e70 UNCONDITIONAL_CALL caller=FUN_028f1ce8@0x28f1ce8
+[XREF] 0x28f412c UNCONDITIONAL_CALL caller=FUN_028f1ce8@0x28f1ce8
+[XREF] 0x2902998 UNCONDITIONAL_CALL caller=FUN_029025e0@0x29025e0
+[XREF] 0x29294b0 UNCONDITIONAL_CALL caller=FUN_02929168@0x2929168
+[XREF] 0x299904c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x190da74 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1a41eec UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1a41ef4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1b76e58 UNCONDITIONAL_CALL caller=FUN_01b76c28@0x1b76c28
+[XREF] 0x1da4848 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1dc1b70 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x20db6c8 UNCONDITIONAL_CALL caller=FUN_020db60c@0x20db60c
+[XREF] 0x2847070 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28470ac UNCONDITIONAL_CALL caller=<no-function>
+[C]
+
+undefined8 FUN_01b435c8(void)
+
+{
+  return DAT_03674fe0;
+}
+
+
+
+===== FUNCTION 0x277d248 FUN_0277d248 =====
+[ALIASES] 0x277d248
+[SIZE] 116
+[XREF] 0x2cfb2bc INDIRECTION caller=<no-function>
+[XREF] 0x3181c28 DATA caller=<no-function>
+[XREF] 0x29924a0 UNCONDITIONAL_CALL caller=FUN_0299248c@0x299248c
+[XREF] 0x29924a8 UNCONDITIONAL_CALL caller=FUN_0299248c@0x299248c
+[XREF] 0x2992510 UNCONDITIONAL_CALL caller=FUN_029924fc@0x29924fc
+[XREF] 0x2992518 UNCONDITIONAL_CALL caller=FUN_029924fc@0x29924fc
+[XREF] 0x29a23fc UNCONDITIONAL_CALL caller=FUN_029a23d8@0x29a23d8
+[XREF] 0x29a09c8 UNCONDITIONAL_CALL caller=FUN_029a09a8@0x29a09a8
+[XREF] 0x27b5d24 UNCONDITIONAL_CALL caller=FUN_027b5cfc@0x27b5cfc
+[XREF] 0x27a00c4 UNCONDITIONAL_CALL caller=FUN_0279ff58@0x279ff58
+[XREF] 0x27d0220 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x27d373c UNCONDITIONAL_CALL caller=FUN_027d33a8@0x27d33a8
+[XREF] 0x27d3f04 UNCONDITIONAL_CALL caller=FUN_027d3930@0x27d3930
+[XREF] 0x27d675c UNCONDITIONAL_CALL caller=FUN_027d6750@0x27d6750
+[XREF] 0x27d6764 UNCONDITIONAL_CALL caller=FUN_027d6750@0x27d6750
+[XREF] 0x2997e1c UNCONDITIONAL_CALL caller=FUN_02997e10@0x2997e10
+[XREF] 0x2997e24 UNCONDITIONAL_CALL caller=FUN_02997e10@0x2997e10
+[XREF] 0x27f4bb4 UNCONDITIONAL_CALL caller=FUN_027f4b84@0x27f4b84
+[XREF] 0x27f7224 UNCONDITIONAL_CALL caller=FUN_027f71f4@0x27f71f4
+[XREF] 0x27f9738 UNCONDITIONAL_CALL caller=FUN_027f9708@0x27f9708
+[XREF] 0x29a3d40 UNCONDITIONAL_CALL caller=FUN_029a3d1c@0x29a3d1c
+[XREF] 0x2818674 UNCONDITIONAL_CALL caller=FUN_0281861c@0x281861c
+[XREF] 0x283ad0c UNCONDITIONAL_CALL caller=FUN_0283ace8@0x283ace8
+[XREF] 0x283ad14 UNCONDITIONAL_CALL caller=FUN_0283ace8@0x283ace8
+[XREF] 0x284c42c UNCONDITIONAL_CALL caller=FUN_0284c284@0x284c284
+[XREF] 0x284c4a8 UNCONDITIONAL_CALL caller=FUN_0284c284@0x284c284
+[XREF] 0x284c4d8 UNCONDITIONAL_CALL caller=FUN_0284c284@0x284c284
+[XREF] 0x284c530 UNCONDITIONAL_CALL caller=FUN_0284c284@0x284c284
+[XREF] 0x284f6d4 UNCONDITIONAL_CALL caller=FUN_0284f6a0@0x284f6a0
+[XREF] 0x28543e8 UNCONDITIONAL_CALL caller=FUN_02854160@0x2854160
+[XREF] 0x2854584 UNCONDITIONAL_CALL caller=FUN_02854160@0x2854160
+[XREF] 0x28743b8 UNCONDITIONAL_CALL caller=FUN_02874378@0x2874378
+[XREF] 0x2858ae0 UNCONDITIONAL_CALL caller=FUN_02858a80@0x2858a80
+[XREF] 0x2992768 UNCONDITIONAL_CALL caller=FUN_02992758@0x2992758
+[XREF] 0x2992770 UNCONDITIONAL_CALL caller=FUN_02992758@0x2992758
+[XREF] 0x28c3ee8 UNCONDITIONAL_CALL caller=FUN_028c3ec4@0x28c3ec4
+[XREF] 0x28c3ef0 UNCONDITIONAL_CALL caller=FUN_028c3ec4@0x28c3ec4
+[XREF] 0x28c9514 UNCONDITIONAL_CALL caller=FUN_028c94d8@0x28c94d8
+[XREF] 0x28d2148 UNCONDITIONAL_CALL caller=FUN_028d1c9c@0x28d1c9c
+[XREF] 0x28d1074 UNCONDITIONAL_CALL caller=FUN_028d1030@0x28d1030
+[XREF] 0x28d0634 UNCONDITIONAL_CALL caller=FUN_028d0560@0x28d0560
+[XREF] 0x28d9c4c UNCONDITIONAL_CALL caller=FUN_028d9c44@0x28d9c44
+[XREF] 0x28da2a8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28da338 UNCONDITIONAL_CALL caller=FUN_028da304@0x28da304
+[XREF] 0x28dd4e8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28dd4f0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28fbf14 UNCONDITIONAL_CALL caller=FUN_028fbecc@0x28fbecc
+[XREF] 0x298b768 UNCONDITIONAL_CALL caller=FUN_0298b640@0x298b640
+[XREF] 0x298bd7c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x29a5184 UNCONDITIONAL_CALL caller=FUN_029a510c@0x29a510c
+[XREF] 0x28dbbec UNCONDITIONAL_CALL caller=FUN_028dbb78@0x28dbb78
+[XREF] 0x27b58c8 UNCONDITIONAL_CALL caller=FUN_027b58bc@0x27b58bc
+[XREF] 0x27d18d0 UNCONDITIONAL_CALL caller=FUN_027d18a8@0x27d18a8
+[XREF] 0x280317c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2818d18 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2821700 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x283a570 UNCONDITIONAL_CALL caller=FUN_0283a4f4@0x283a4f4
+[XREF] 0x283a578 UNCONDITIONAL_CALL caller=FUN_0283a4f4@0x283a4f4
+[XREF] 0x2839e1c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2839e24 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x284c7a0 UNCONDITIONAL_CALL caller=FUN_0284c778@0x284c778
+[XREF] 0x285518c UNCONDITIONAL_CALL caller=FUN_028550b8@0x28550b8
+[XREF] 0x28555c0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x285a9e0 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2874d14 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2874eac UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x287d9a8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x287dd94 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x287dea8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x289b540 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28be254 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28daf5c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28db034 UNCONDITIONAL_CALL caller=FUN_028db028@0x28db028
+[XREF] 0x28db0e0 UNCONDITIONAL_CALL caller=FUN_028db0c0@0x28db0c0
+[XREF] 0x28db1b8 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28db270 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28db360 UNCONDITIONAL_CALL caller=FUN_028db340@0x28db340
+[XREF] 0x28edf7c UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2918b44 UNCONDITIONAL_CALL caller=FUN_02918b34@0x2918b34
+[XREF] 0x2918abc UNCONDITIONAL_CALL caller=FUN_02918aac@0x2918aac
+[XREF] 0x298c210 UNCONDITIONAL_CALL caller=FUN_0298c040@0x298c040
+[XREF] 0x298cd50 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2992714 UNCONDITIONAL_CALL caller=FUN_02992700@0x2992700
+[XREF] 0x299271c UNCONDITIONAL_CALL caller=FUN_02992700@0x2992700
+[XREF] 0x29926bc UNCONDITIONAL_CALL caller=FUN_029926a8@0x29926a8
+[XREF] 0x29926c4 UNCONDITIONAL_CALL caller=FUN_029926a8@0x29926a8
+[XREF] 0x29923b0 UNCONDITIONAL_CALL caller=FUN_029923a8@0x29923a8
+[XREF] 0x29923b8 UNCONDITIONAL_CALL caller=FUN_029923a8@0x29923a8
+[XREF] 0x29923f4 UNCONDITIONAL_CALL caller=FUN_029923e0@0x29923e0
+[XREF] 0x29923fc UNCONDITIONAL_CALL caller=FUN_029923e0@0x29923e0
+[XREF] 0x2992448 UNCONDITIONAL_CALL caller=FUN_02992434@0x2992434
+[XREF] 0x2992450 UNCONDITIONAL_CALL caller=FUN_02992434@0x2992434
+[XREF] 0x2992580 UNCONDITIONAL_CALL caller=FUN_0299256c@0x299256c
+[XREF] 0x2992588 UNCONDITIONAL_CALL caller=FUN_0299256c@0x299256c
+[XREF] 0x29925d8 UNCONDITIONAL_CALL caller=FUN_029925c4@0x29925c4
+[XREF] 0x29925e0 UNCONDITIONAL_CALL caller=FUN_029925c4@0x29925c4
+[XREF] 0x2992638 UNCONDITIONAL_CALL caller=FUN_02992618@0x2992618
+[XREF] 0x2992640 UNCONDITIONAL_CALL caller=FUN_02992618@0x2992618
+[XREF] 0x29927f0 UNCONDITIONAL_CALL caller=FUN_029927dc@0x29927dc
+[XREF] 0x29927f8 UNCONDITIONAL_CALL caller=FUN_029927dc@0x29927dc
+[XREF] 0x2998ae4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x29af748 UNCONDITIONAL_CALL caller=FUN_029af730@0x29af730
+[XREF] 0x29b4138 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x29b41f0 UNCONDITIONAL_CALL caller=<no-function>
+[C]
+
+undefined8 FUN_0277d248(void)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  
+  if ((DAT_0367b920 == 0) && (DAT_0367b920 = thunk_FUN_0277de58(), DAT_0367b920 == 0)) {
+    return 0;
+  }
+  lVar1 = FUN_0278c044(*(undefined8 *)(DAT_0367b920 + 0x10));
+  if (lVar1 == 0) {
+    return 0;
+  }
+  if ((DAT_0367b920 == 0) && (DAT_0367b920 = thunk_FUN_0277de58(), DAT_0367b920 == 0)) {
+    DAT_0367b920 = thunk_FUN_0277de58();
+  }
+  uVar2 = FUN_0278c044(*(undefined8 *)(DAT_0367b920 + 0x10));
+  return uVar2;
+}
+
+
+[CALLREF] 0x277d264 -> 0x278c044 UNCONDITIONAL_CALL
+[CALLREF] 0x277d284 -> 0x278c044 UNCONDITIONAL_CALL
+[CALLREF] 0x277d288 -> 0x29efac8 UNCONDITIONAL_CALL
+[CALLREF] 0x277d2a4 -> 0x29efac8 UNCONDITIONAL_CALL
+[CALLREF] 0x277d2b0 -> 0x29efac8 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x29efac8 thunk_FUN_0277de58 =====
+[ALIASES] 0x29efac8
+[SIZE] 4
+[XREF] 0x2d0a1cc INDIRECTION caller=<no-function>
+[XREF] 0x31dd280 DATA caller=<no-function>
+[XREF] 0x277bb9c UNCONDITIONAL_CALL caller=FUN_0277bb78@0x277bb78
+[XREF] 0x277d288 UNCONDITIONAL_CALL caller=FUN_0277d248@0x277d248
+[XREF] 0x277d2a4 UNCONDITIONAL_CALL caller=FUN_0277d248@0x277d248
+[XREF] 0x277d2b0 UNCONDITIONAL_CALL caller=FUN_0277d248@0x277d248
+[XREF] 0x277cfe8 UNCONDITIONAL_CALL caller=FUN_0277cf1c@0x277cf1c
+[XREF] 0x277cff4 UNCONDITIONAL_CALL caller=FUN_0277cf1c@0x277cf1c
+[XREF] 0x277d004 UNCONDITIONAL_CALL caller=FUN_0277cf1c@0x277cf1c
+[XREF] 0x277d868 UNCONDITIONAL_CALL caller=FUN_0277d708@0x277d708
+[XREF] 0x277d944 UNCONDITIONAL_CALL caller=FUN_0277d708@0x277d708
+[XREF] 0x277e53c UNCONDITIONAL_CALL caller=FUN_0277e1bc@0x277e1bc
+[XREF] 0x277e548 UNCONDITIONAL_CALL caller=FUN_0277e1bc@0x277e1bc
+[XREF] 0x277e598 UNCONDITIONAL_CALL caller=FUN_0277e1bc@0x277e1bc
+[XREF] 0x277e5a4 UNCONDITIONAL_CALL caller=FUN_0277e1bc@0x277e1bc
+[XREF] 0x277ce94 UNCONDITIONAL_CALL caller=FUN_0277ce5c@0x277ce5c
+[XREF] 0x277be3c UNCONDITIONAL_CALL caller=FUN_0277bdd4@0x277bdd4
+[XREF] 0x277c484 UNCONDITIONAL_CALL caller=FUN_0277c3e0@0x277c3e0
+[XREF] 0x277c494 UNCONDITIONAL_CALL caller=FUN_0277c3e0@0x277c3e0
+[XREF] 0x277d910 UNCONDITIONAL_CALL caller=FUN_0277d708@0x277d708
+[XREF] 0x277d954 UNCONDITIONAL_CALL caller=FUN_0277d708@0x277d708
+[XREF] 0x277e524 UNCONDITIONAL_CALL caller=FUN_0277e1bc@0x277e1bc
+[XREF] 0x277e530 UNCONDITIONAL_CALL caller=FUN_0277e1bc@0x277e1bc
+[XREF] 0x277e554 UNCONDITIONAL_CALL caller=FUN_0277e1bc@0x277e1bc
+[XREF] 0x277cef4 UNCONDITIONAL_CALL caller=FUN_0277cebc@0x277cebc
+[XREF] 0x277cc4c UNCONDITIONAL_CALL caller=FUN_0277cc14@0x277cc14
+[XREF] 0x277cd54 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x277d0bc UNCONDITIONAL_CALL caller=FUN_0277d074@0x277d074
+[XREF] 0x277d114 UNCONDITIONAL_CALL caller=FUN_0277d0dc@0x277d0dc
+[C]
+
+undefined8 thunk_FUN_0277de58(void)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = thunk_FUN_02a18778(0xc0);
+  FUN_0277dcd4();
+  return uVar1;
+}
+
+
+
+===== FUNCTION 0x188f940 FUN_0188f940 =====
+[ALIASES] 0x188fa2c
+[SIZE] 312
+[XREF] 0x2ca627c INDIRECTION caller=<no-function>
+[XREF] 0x2f7d6f0 DATA caller=<no-function>
+[XREF] 0x3275fe0 DATA caller=<no-function>
+[XREF] 0x3275ff6 DATA caller=<no-function>
+[XREF] 0x1c4a2a4 UNCONDITIONAL_CALL caller=FUN_01c4a234@0x1c4a234
+[XREF] 0x1bb6844 UNCONDITIONAL_CALL caller=FUN_01bb67e4@0x1bb67e4
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0188f940(long *param_1,undefined8 param_2,ulong *param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  undefined4 *__s;
+  ulong uVar3;
+  long lVar4;
+  undefined8 local_18;
+  undefined8 local_10;
+  long local_8;
+  
+  local_8 = ___stack_chk_guard;
+  uVar2 = (**(code **)(*(long *)param_1[3] + 0x10))((long *)param_1[3]);
+  local_10 = 0;
+  lVar4 = 0;
+  local_18 = uVar2;
+  if (*param_1 != 0) {
+                    /* try { // try from 0188f9a0 to 0188f9a3 has its CatchHandler @ 0188fa74 */
+    iVar1 = FUN_0188f4b4(&local_10,&local_18,*param_1);
+    if (iVar1 != 1) {
+      if (iVar1 == 0) {
+        uVar2 = __cxa_allocate_exception(8);
+                    /* try { // try from 0188fa10 to 0188fa13 has its CatchHandler @ 0188faac */
+        FUN_0254b350(uVar2,0xf);
+                    /* WARNING: Subroutine does not return */
+                    /* try { // try from 0188fa28 to 0188fa37 has its CatchHandler @ 0188fa74 */
+        __cxa_throw(uVar2,&PTR_PTR_033e45b0,FUN_0254b54c);
+      }
+      goto LAB_0188f9b0;
+    }
+    lVar4 = *param_1;
+  }
+  __s = operator_new(0x170);
+  memset(__s,0,0x170);
+  *param_1 = (long)__s;
+  *(undefined8 *)(__s + 2) = local_18;
+  *__s = 1;
+  *(long *)(*param_1 + 0xb8) = lVar4;
+  *(undefined8 *)(*param_1 + 0xc0) = local_10;
+LAB_0188f9b0:
+  uVar3 = *param_3;
+  *(int *)(param_1 + 2) = (int)param_1[2] + 1;
+  if ((ulong)param_1[1] <= uVar3) {
+    param_1[1] = uVar3 + 1;
+  }
+  if (local_8 != ___stack_chk_guard) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar2);
+  }
+  return;
+}
+
+
+[CALLREF] 0x188f9a0 -> 0x188f4b4 UNCONDITIONAL_CALL
+[CALLREF] 0x188fa04 -> 0x2a3f8fc UNCONDITIONAL_CALL
+[CALLREF] 0x188fa10 -> 0x254b350 UNCONDITIONAL_CALL
+[CALLREF] 0x188fa28 -> 0x2a40c24 UNCONDITIONAL_CALL
+[CALLREF] 0x188fa34 -> 0x12a279c UNCONDITIONAL_CALL
+[CALLREF] 0x188fa44 -> 0x8a1440 UNCONDITIONAL_CALL
+[CALLREF] 0x188faa8 -> 0x8a12b0 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x2037f7c FUN_02037f7c =====
+[ALIASES] 0x2037f7c
+[SIZE] 212
+[C]
+
+void FUN_02037f7c(void)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  long lVar4;
+  long lVar5;
+  long unaff_x19;
+  long unaff_x20;
+  int unaff_w21;
+  long *unaff_x23;
+  long unaff_x24;
+  long unaff_x25;
+  undefined4 unaff_w27;
+  ulong unaff_x28;
+  long unaff_x29;
+  
+                    /* try { // try from 02037f84 to 02037f87 has its CatchHandler @ 02038030 */
+  FUN_01e6f504();
+  lVar4 = (unaff_x28 & 0xffffffff) * 0x18;
+  lVar5 = *unaff_x23 + lVar4;
+  if (lVar5 != 0) {
+    iVar3 = *(int *)(unaff_x20 + -0x10);
+    *(long *)(*unaff_x23 + lVar4) = unaff_x20;
+    uVar1 = *(undefined8 *)(unaff_x25 + 8);
+    uVar2 = *(undefined8 *)(unaff_x25 + 0x10);
+    *(int *)(unaff_x20 + -0x10) = iVar3 + 1;
+    *(undefined8 *)(lVar5 + 8) = uVar1;
+    *(undefined8 *)(lVar5 + 0x10) = uVar2;
+  }
+  FUN_0184ef74();
+  iVar3 = *(int *)(unaff_x20 + -0x10);
+  *(undefined4 *)(*unaff_x23 + -4) = unaff_w27;
+  iVar3 = iVar3 + -1;
+  *(int *)(unaff_x20 + -0x10) = iVar3;
+  if ((iVar3 == 0) && (unaff_w21 != 0)) {
+    FUN_02a1d4a4();
+  }
+  lVar5 = *(long *)(unaff_x29 + 0x68);
+  iVar3 = *(int *)(lVar5 + -0x10) + -1;
+  *(int *)(lVar5 + -0x10) = iVar3;
+  if ((iVar3 == 0) && (lVar5 + -0x10 != *(long *)(unaff_x24 + 0x20))) {
+    FUN_02a1d4a4();
+  }
+  if (*(long *)(unaff_x29 + 0x98) != **(long **)(unaff_x19 + 0xc68)) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(0);
+  }
+  return;
+}
+
+
+[CALLREF] 0x2037f84 -> 0x1e6f504 UNCONDITIONAL_CALL
+[CALLREF] 0x2037fc4 -> 0x184ef74 UNCONDITIONAL_CALL
+[CALLREF] 0x2037fe8 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x2038010 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x203802c -> 0x8a12b0 UNCONDITIONAL_CALL
+
+===== FUNCTION 0x1f38110 FUN_01f38110 =====
+[ALIASES] 0x1f38150
+[SIZE] 1332
+[XREF] 0x2cc9f44 INDIRECTION caller=<no-function>
+[XREF] 0x305e898 DATA caller=<no-function>
+[XREF] 0x32e9ca4 DATA caller=<no-function>
+[XREF] 0x32e9caf DATA caller=<no-function>
+[XREF] 0x1f38a20 UNCONDITIONAL_CALL caller=FUN_01f38670@0x1f38670
+[XREF] 0x1f38a60 UNCONDITIONAL_CALL caller=FUN_01f38670@0x1f38670
+[XREF] 0x1f38aa0 UNCONDITIONAL_CALL caller=FUN_01f38670@0x1f38670
+[XREF] 0x1f38adc UNCONDITIONAL_CALL caller=FUN_01f38670@0x1f38670
+[XREF] 0x1f38ea0 UNCONDITIONAL_CALL caller=FUN_01f38d10@0x1f38d10
+[XREF] 0x1f38ee0 UNCONDITIONAL_CALL caller=FUN_01f38d10@0x1f38d10
+[XREF] 0x1f38f20 UNCONDITIONAL_CALL caller=FUN_01f38d10@0x1f38d10
+[XREF] 0x1f38f60 UNCONDITIONAL_CALL caller=FUN_01f38d10@0x1f38d10
+[XREF] 0x1f39244 UNCONDITIONAL_CALL caller=FUN_01f39038@0x1f39038
+[XREF] 0x1f39284 UNCONDITIONAL_CALL caller=FUN_01f39038@0x1f39038
+[XREF] 0x1f392c4 UNCONDITIONAL_CALL caller=FUN_01f39038@0x1f39038
+[XREF] 0x1f39300 UNCONDITIONAL_CALL caller=FUN_01f39038@0x1f39038
+[XREF] 0x1f39588 UNCONDITIONAL_CALL caller=FUN_01f393f8@0x1f393f8
+[XREF] 0x1f395c8 UNCONDITIONAL_CALL caller=FUN_01f393f8@0x1f393f8
+[XREF] 0x1f39608 UNCONDITIONAL_CALL caller=FUN_01f393f8@0x1f393f8
+[XREF] 0x1f39648 UNCONDITIONAL_CALL caller=FUN_01f393f8@0x1f393f8
+[XREF] 0x1f39888 UNCONDITIONAL_CALL caller=FUN_01f39740@0x1f39740
+[XREF] 0x1f398c8 UNCONDITIONAL_CALL caller=FUN_01f39740@0x1f39740
+[XREF] 0x1f39908 UNCONDITIONAL_CALL caller=FUN_01f39740@0x1f39740
+[XREF] 0x1f39948 UNCONDITIONAL_CALL caller=FUN_01f39740@0x1f39740
+[XREF] 0x1f39c18 UNCONDITIONAL_CALL caller=FUN_01f39a18@0x1f39a18
+[XREF] 0x1f39dbc UNCONDITIONAL_CALL caller=FUN_01f39a18@0x1f39a18
+[XREF] 0x1f3a368 UNCONDITIONAL_CALL caller=FUN_01f39f48@0x1f39f48
+[XREF] 0x1f3a534 UNCONDITIONAL_CALL caller=FUN_01f39f48@0x1f39f48
+[XREF] 0x1f3a960 UNCONDITIONAL_CALL caller=FUN_01f3a920@0x1f3a920
+[XREF] 0x1f3ab90 UNCONDITIONAL_CALL caller=FUN_01f3aa30@0x1f3aa30
+[XREF] 0x1f3b128 UNCONDITIONAL_CALL caller=FUN_01f3b028@0x1f3b028
+[XREF] 0x1f3b44c UNCONDITIONAL_CALL caller=FUN_01f3b350@0x1f3b350
+[XREF] 0x1f3b84c UNCONDITIONAL_CALL caller=FUN_01f3b730@0x1f3b730
+[XREF] 0x1f3c40c UNCONDITIONAL_CALL caller=FUN_01f3c2e4@0x1f3c2e4
+[XREF] 0x2294ef0 UNCONDITIONAL_CALL caller=FUN_02294e10@0x2294e10
+[XREF] 0x2296964 UNCONDITIONAL_CALL caller=FUN_02294e10@0x2294e10
+[XREF] 0x2296d50 UNCONDITIONAL_CALL caller=FUN_02294e10@0x2294e10
+[XREF] 0x22b0c44 UNCONDITIONAL_CALL caller=FUN_022ae600@0x22ae600
+[XREF] 0x23498c4 UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x234991c UNCONDITIONAL_CALL caller=<no-function>
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_01f38110(long *param_1,uint param_2,long *param_3)
+
+{
+  int iVar1;
+  long lVar2;
+  int *piVar3;
+  undefined8 uVar4;
+  long *plVar5;
+  long lVar6;
+  long lVar7;
+  bool bVar8;
+  uint uVar9;
+  long *plVar10;
+  long *plVar11;
+  ulong uVar12;
+  ulong uVar13;
+  char local_18;
+  long *local_10;
+  
+  lVar2 = ___stack_chk_guard;
+  uVar12 = (ulong)param_2;
+  plVar5 = (long *)*param_1;
+  uVar9 = *(uint *)((long)plVar5 + -4);
+  uVar13 = (ulong)uVar9;
+  if (param_2 == uVar9) {
+    if ((param_3 < plVar5) || (plVar5 + uVar12 * 2 < param_3)) {
+      local_10 = (long *)0x0;
+      local_18 = '\x01';
+      bVar8 = true;
+    }
+    else {
+      local_18 = '\0';
+      bVar8 = false;
+      local_10 = (long *)&DAT_036487d0;
+      DAT_036487d0 = DAT_036487d0 + 1;
+    }
+    param_2 = param_2 + 1;
+    if ((int)plVar5[-2] < 2) {
+      if (*(uint *)(plVar5 + -1) < param_2) {
+        if (!bVar8) {
+          iVar1 = (int)*local_10 + -1;
+          *(int *)local_10 = iVar1;
+          if ((iVar1 == 0) && (local_10 != (long *)&DAT_036487d0)) {
+                    /* try { // try from 01f385e0 to 01f3860f has its CatchHandler @ 01f3862c */
+            FUN_01f29358();
+            plVar5 = (long *)*param_1;
+          }
+          local_10 = plVar5 + -2;
+          *(int *)(plVar5 + -2) = (int)plVar5[-2] + 1;
+        }
+        FUN_01f37e7c(param_1,param_2,local_18,0);
+        goto LAB_01f384d8;
+      }
+    }
+    else {
+                    /* try { // try from 01f384d4 to 01f384d7 has its CatchHandler @ 01f3862c */
+      FUN_01f37e7c(param_1,param_2,0,0);
+LAB_01f384d8:
+      plVar5 = (long *)*param_1;
+    }
+    if (plVar5 + uVar12 * 2 != (long *)0x0) {
+      plVar5[uVar12 * 2] = *param_3;
+      piVar3 = (int *)param_3[1];
+      (plVar5 + uVar12 * 2)[1] = (long)piVar3;
+      if (piVar3 != (int *)0x0) {
+        *piVar3 = *piVar3 + 1;
+      }
+    }
+    if (((local_18 == '\0') && (iVar1 = (int)*local_10 + -1, *(int *)local_10 = iVar1, iVar1 == 0))
+       && (local_10 != (long *)&DAT_036487d0)) {
+      uVar9 = *(uint *)((long)local_10 + 0xc);
+      while (uVar9 != 0) {
+        uVar9 = uVar9 - 1;
+        FUN_01f2c280(local_10 + (ulong)uVar9 * 2 + 2);
+      }
+      FUN_02a1d4a4(local_10);
+      plVar5 = (long *)*param_1;
+    }
+    *(uint *)((long)plVar5 + -4) = param_2;
+    goto LAB_01f38340;
+  }
+  if (uVar9 <= param_2) {
+    uVar4 = __cxa_allocate_exception(8);
+                    /* try { // try from 01f38640 to 01f38643 has its CatchHandler @ 01f3865c */
+    FUN_0254b350(uVar4,0x1c);
+                    /* WARNING: Subroutine does not return */
+    __cxa_throw(uVar4,&PTR_PTR_033e45b0,FUN_0254b54c);
+  }
+  if ((param_3 < plVar5) || (plVar5 + uVar13 * 2 < param_3)) {
+    local_18 = '\x01';
+    bVar8 = true;
+    local_10 = (long *)0x0;
+    if (1 < (int)plVar5[-2]) goto LAB_01f38184;
+LAB_01f38434:
+    if (*(uint *)(plVar5 + -1) < uVar9 + 1) {
+      if (!bVar8) {
+        iVar1 = (int)*local_10 + -1;
+        *(int *)local_10 = iVar1;
+        if ((iVar1 == 0) && (local_10 != (long *)&DAT_036487d0)) {
+          FUN_01f29358();
+          plVar5 = (long *)*param_1;
+        }
+        local_10 = plVar5 + -2;
+        *(int *)(plVar5 + -2) = (int)plVar5[-2] + 1;
+      }
+      FUN_01f37e7c(param_1,uVar9 + 1,local_18,0);
+      goto LAB_01f38198;
+    }
+  }
+  else {
+    local_18 = '\0';
+    bVar8 = false;
+    local_10 = (long *)&DAT_036487d0;
+    DAT_036487d0 = DAT_036487d0 + 1;
+    if ((int)plVar5[-2] < 2) goto LAB_01f38434;
+LAB_01f38184:
+                    /* try { // try from 01f38194 to 01f382c3 has its CatchHandler @ 01f38618 */
+    FUN_01f37e7c(param_1,uVar9 + 1,0,0);
+LAB_01f38198:
+    plVar5 = (long *)*param_1;
+  }
+  if (plVar5 + uVar13 * 2 != (long *)0x0) {
+    plVar5[uVar13 * 2] = 0;
+    (plVar5 + uVar13 * 2)[1] = 0;
+  }
+  lVar7 = (ulong)param_2 + 1;
+  uVar9 = uVar9 - param_2;
+  uVar12 = (ulong)uVar9;
+  plVar10 = plVar5 + lVar7 * 2;
+  plVar11 = plVar5 + lVar7 * 2 + -2;
+  *(int *)((long)plVar5 + -4) = *(int *)((long)plVar5 + -4) + 1;
+  if ((plVar11 < plVar10) && (plVar10 < plVar11 + uVar12 * 2)) {
+    while (uVar9 = (int)uVar12 - 1, uVar12 = (ulong)uVar9, uVar9 != 0xffffffff) {
+      plVar5 = plVar10 + uVar12 * 2;
+      lVar6 = plVar11[uVar12 * 2];
+      if (plVar10[uVar12 * 2] != lVar6) {
+        piVar3 = (int *)plVar5[1];
+        if ((piVar3 != (int *)0x0) && (iVar1 = *piVar3, *piVar3 = iVar1 + -1, iVar1 + -1 == 0)) {
+                    /* try { // try from 01f383d4 to 01f38497 has its CatchHandler @ 01f38618 */
+          FUN_02a1d4a4();
+          lVar6 = *plVar5;
+          if (lVar6 != 0) {
+            FUN_021f1f18(lVar6);
+            FUN_02a1d4a4(lVar6);
+          }
+          lVar6 = plVar11[uVar12 * 2];
+        }
+        piVar3 = (int *)(plVar11 + uVar12 * 2)[1];
+        plVar5[1] = (long)piVar3;
+        *plVar5 = lVar6;
+        if (piVar3 != (int *)0x0) {
+          *piVar3 = *piVar3 + 1;
+        }
+      }
+    }
+LAB_01f38278:
+    plVar11 = (long *)(*param_1 + lVar7 * 0x10 + -0x10);
+  }
+  else if (uVar9 != 0) {
+    plVar5 = plVar10 + ((ulong)(uVar9 - 1) + 1) * 2;
+    do {
+      lVar6 = *plVar11;
+      if (*plVar10 != lVar6) {
+        piVar3 = (int *)plVar10[1];
+        if ((piVar3 != (int *)0x0) && (iVar1 = *piVar3, *piVar3 = iVar1 + -1, iVar1 + -1 == 0)) {
+          FUN_02a1d4a4();
+          lVar6 = *plVar10;
+          if (lVar6 != 0) {
+            FUN_021f1f18(lVar6);
+            FUN_02a1d4a4(lVar6);
+          }
+          lVar6 = *plVar11;
+        }
+        *plVar10 = lVar6;
+        piVar3 = (int *)plVar11[1];
+        plVar10[1] = (long)piVar3;
+        if (piVar3 != (int *)0x0) {
+          *piVar3 = *piVar3 + 1;
+        }
+      }
+      plVar10 = plVar10 + 2;
+      plVar11 = plVar11 + 2;
+    } while (plVar10 != plVar5);
+    goto LAB_01f38278;
+  }
+  lVar7 = *param_3;
+  if (*plVar11 != lVar7) {
+    piVar3 = (int *)plVar11[1];
+    if ((piVar3 != (int *)0x0) && (iVar1 = *piVar3, *piVar3 = iVar1 + -1, iVar1 + -1 == 0)) {
+      FUN_02a1d4a4();
+      lVar7 = *plVar11;
+      if (lVar7 != 0) {
+        FUN_021f1f18(lVar7);
+        FUN_02a1d4a4(lVar7);
+      }
+      lVar7 = *param_3;
+    }
+    piVar3 = (int *)param_3[1];
+    plVar11[1] = (long)piVar3;
+    *plVar11 = lVar7;
+    if (piVar3 != (int *)0x0) {
+      *piVar3 = *piVar3 + 1;
+    }
+  }
+  if (((local_18 == '\0') && (iVar1 = (int)*local_10 + -1, *(int *)local_10 = iVar1, iVar1 == 0)) &&
+     (local_10 != (long *)&DAT_036487d0)) {
+    uVar9 = *(uint *)((long)local_10 + 0xc);
+    while (uVar9 != 0) {
+      uVar9 = uVar9 - 1;
+      FUN_01f2c280(local_10 + (ulong)uVar9 * 2 + 2);
+    }
+    FUN_02a1d4a4(local_10);
+  }
+LAB_01f38340:
+  if (lVar2 != ___stack_chk_guard) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(param_1);
+  }
+  return;
+}
+
+
+[CALLREF] 0x1f38194 -> 0x1f37e7c UNCONDITIONAL_CALL
+[CALLREF] 0x1f3822c -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x1f3823c -> 0x21f1f18 UNCONDITIONAL_CALL
+[CALLREF] 0x1f38244 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x1f382a8 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x1f382b8 -> 0x21f1f18 UNCONDITIONAL_CALL
+[CALLREF] 0x1f382c0 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x1f38328 -> 0x1f2c280 UNCONDITIONAL_CALL
+[CALLREF] 0x1f3833c -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x1f383d4 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x1f383e4 -> 0x21f1f18 UNCONDITIONAL_CALL
+[CALLREF] 0x1f383ec -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x1f38468 -> 0x1f29358 UNCONDITIONAL_CALL
+[CALLREF] 0x1f38494 -> 0x1f37e7c UNCONDITIONAL_CALL
+[CALLREF] 0x1f384d4 -> 0x1f37e7c UNCONDITIONAL_CALL
+[CALLREF] 0x1f3854c -> 0x1f2c280 UNCONDITIONAL_CALL
+[CALLREF] 0x1f38560 -> 0x2a1d4a4 UNCONDITIONAL_CALL
+[CALLREF] 0x1f385e0 -> 0x1f29358 UNCONDITIONAL_CALL
+[CALLREF] 0x1f3860c -> 0x1f37e7c UNCONDITIONAL_CALL
+[CALLREF] 0x1f38614 -> 0x8a12b0 UNCONDITIONAL_CALL
+[CALLREF] 0x1f38634 -> 0x2a3f8fc UNCONDITIONAL_CALL
+[CALLREF] 0x1f38640 -> 0x254b350 UNCONDITIONAL_CALL
+[CALLREF] 0x1f38658 -> 0x2a40c24 UNCONDITIONAL_CALL
+
+[END]
