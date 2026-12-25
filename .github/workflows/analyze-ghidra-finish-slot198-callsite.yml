@@ -1,17 +1,17 @@
-name: Ghidra LineJig Slot A0 Candidate Callsite Trace
+name: Ghidra Polyline Vtable Slot 110 Callsite Trace
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/analyze-ghidra-linejig-slot-a0-callsite.yml"
+      - ".github/workflows/analyze-ghidra-linejig-slot-110-callsite.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: ghidra-line-slot-a0-callsite
+  group: ghidra-polyline-slot-110-callsite
   cancel-in-progress: false
 
 jobs:
@@ -39,7 +39,7 @@ jobs:
           echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
           unzip -q /tmp/ghidra.zip -d /opt
           echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
-      - name: Create targeted slot-a0 callsite decompiler
+      - name: Create targeted slot-110 callsite decompiler
         run: |
           cat > ghidra_scripts/FinishSlot198Callsite.java <<'JAVA'
           import ghidra.app.script.GhidraScript;
@@ -71,7 +71,7 @@ jobs:
               while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
             }
             public void run()throws Exception{
-              long call=0x2738d80L;Address ca=toAddr(call);
+              long call=0x2750de0L;Address ca=toAddr(call);
               MemoryBlock block=currentProgram.getMemory().getBlock(ca);
               if(block==null)throw new Exception("callsite is not in a memory block");
               long start=Math.max(block.getStart().getOffset(),call-0x2000);
@@ -96,35 +96,35 @@ jobs:
                 InstructionIterator it=currentProgram.getListing().getInstructions(lo,true);
                 while(it.hasNext()){Instruction ins=it.next();if(ins.getAddress().compareTo(hi)>0)break;out.println(hx(ins.getAddress())+" "+ins);}
                 out.println("\n===== BLOCKTABLE RECORD METHOD CANDIDATE =====");
-                dumpFunction(toAddr(0x1845ca4L),dc,out);
+                dumpFunction(toAddr(0x1f386e0L),dc,out);
                 out.println("[END]");
               }finally{dc.dispose();}
             }
           }
           JAVA
-      - name: Run slot-a0 callsite decompilation
+      - name: Run slot-110 callsite decompilation
         run: |
           mkdir -p /tmp/ghidra-project
-          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project FinishSlot198Callsite             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript FinishSlot198Callsite.java "$GITHUB_WORKSPACE/analysis-output/line-slot-a0-callsite.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/line-slot-a0-callsite.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/line-slot-a0-callsite-script.log"
-          test -s analysis-output/line-slot-a0-callsite.txt
-      - name: Publish slot-a0 callsite trace
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project FinishSlot198Callsite             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript FinishSlot198Callsite.java "$GITHUB_WORKSPACE/analysis-output/polyline-slot-110-callsite.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/polyline-slot-110-callsite.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-slot-110-callsite-script.log"
+          test -s analysis-output/polyline-slot-110-callsite.txt
+      - name: Publish slot-110 callsite trace
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/line-slot-a0-callsite.txt analysis-output/line-slot-a0-callsite.log analysis-output/line-slot-a0-callsite-script.log
-          git commit -m "Trace finish command slot-a0 callsite" || echo "No report changes"
+          git add analysis-output/polyline-slot-110-callsite.txt analysis-output/polyline-slot-110-callsite.log analysis-output/polyline-slot-110-callsite-script.log
+          git commit -m "Trace finish command slot-110 callsite" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
             if git push; then break; fi
             if [ "$attempt" -eq 5 ]; then exit 1; fi
             sleep $((attempt * 3))
           done
-      - name: Upload slot-a0 artifact
+      - name: Upload slot-110 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: line-slot-a0-callsite
+          name: polyline-slot-110-callsite
           path: |
-            analysis-output/line-slot-a0-callsite.txt
-            analysis-output/line-slot-a0-callsite.log
-            analysis-output/line-slot-a0-callsite-script.log
+            analysis-output/polyline-slot-110-callsite.txt
+            analysis-output/polyline-slot-110-callsite.log
+            analysis-output/polyline-slot-110-callsite-script.log
           retention-days: 14
