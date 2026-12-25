@@ -383,11 +383,11 @@ jobs:
                 out.println("\n===== FUNCTION DECOMPILES AND MEMORY-FIELD/P-CODE =====");
                 int count=0;
                 for(Function f:selected.values()) {
-                  monitor.checkCancelled(); if(count++>=240) { out.println("[LIMIT] selected functions capped at 115"); break; }
+                  monitor.checkCancelled(); if(count++>=360) { out.println("[LIMIT] selected functions capped at 115"); break; }
                   dumpFunction(out,f,dc,"target-or-direct-caller");
                 }
                 out.println("\n===== SUMMARY =====");
-                out.println("target_addresses="+targets.size()+" selected_functions="+selected.size()+" decompiled_attempts="+Math.min(count,240));
+                out.println("target_addresses="+targets.size()+" selected_functions="+selected.size()+" decompiled_attempts="+Math.min(count,360));
                 out.println("NOTE: CALLIND and unresolved indirect dispatch must not be treated as a proven call edge. Struct field offsets are reported only when visible in decompile/P-code.");
               } finally { dc.dispose(); }
             }
