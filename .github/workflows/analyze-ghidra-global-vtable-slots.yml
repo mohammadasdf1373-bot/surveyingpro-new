@@ -77,7 +77,7 @@ jobs:
                     int rt=ins&31;
                     int which=off==offsets[0]?0:(off==offsets[1]?1:-1);
                     if(which<0)continue;
-                    for(int k=1;k<=8&&p+4*k+4<=data.length;k++){
+                    for(int k=1;k<=3&&p+4*k+4<=data.length;k++){
                       int next=word(data,p+4*k);
                       if(blr(next)&&(((next>>>5)&31)==rt)){
                         long load=block.getStart().getOffset()+p;
@@ -94,6 +94,11 @@ jobs:
                         counts[which]++;matched++;
                         break;
                       }
+                      // Stop if control flow changes or the loaded target register is overwritten.
+                      if((next&0x7c000000)==0x14000000 || (next&0xff000010)==0x54000000 ||
+                         (next&0x7e000000)==0x34000000 || (next&0xfffffc1f)==0xd61f0000 ||
+                         (next&0xfffffc1f)==0xd65f0000 || (next&0xfc000000)==0x94000000 ||
+                         (next&31)==rt) break;
                     }
                     scanned++;
                   }
