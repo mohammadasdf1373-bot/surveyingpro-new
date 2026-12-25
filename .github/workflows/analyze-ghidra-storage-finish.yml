@@ -277,6 +277,16 @@ jobs:
                     else if(line.contains("IcDynArrayBaseI14IcGePolyline2dE")) vtClass="IcDynArrayBaseI14IcGePolyline2dE";
                     else if(line.contains("IcListIP14IcGePolyline2dE")) vtClass="IcListIP14IcGePolyline2dE";
                     else if(line.contains("IcGePolyline2d")) vtClass="IcGePolyline2d";
+                    else if(line.contains("OdObjectWithImplI20OdDbBlockTableRecord24OdDbBlockTableRecordImplE")) vtClass="OdDbBlockTableRecordImpl";
+                    else if(line.contains("24OdDbBlockTableRecordImpl")) vtClass="OdDbBlockTableRecordImpl";
+                    else if(line.contains("16OdDbDatabaseImpl")) vtClass="OdDbDatabaseImpl";
+                    else if(line.contains("16OdDbPolylineImpl")) vtClass="OdDbPolylineImpl";
+                    else if(line.contains("15OdDbDxfPolyline")) vtClass="OdDbDxfPolyline";
+                    else if(line.contains("29OdGiPolylineImplForDbPolyline")) vtClass="OdGiPolylineImplForDbPolyline";
+                    else if(line.contains("14OdDbEntityImpl")) vtClass="OdDbEntityImpl";
+                    else if(line.contains("18OdDbDatabaseHelper")) vtClass="OdDbDatabaseHelper";
+                    else if(line.contains("20OdDbBlockTableRecord")) vtClass="OdDbBlockTableRecord";
+                    else if(line.contains("12OdDbDatabase")) vtClass="OdDbDatabase";
                     else if(line.contains("OdDb2dPolyline")) vtClass="OdDb2dPolyline";
                     else if(line.contains("OdDb3dPolyline")) vtClass="OdDb3dPolyline";
                     else if(line.contains("OdDbPolyline")) vtClass="OdDbPolyline";
