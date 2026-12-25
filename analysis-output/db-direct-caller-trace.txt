@@ -1002,6 +1002,231 @@ void FUN_01f36800(void)
 [PCODE CALL @0x1f3690c] (register, 0x4000, 8) CALL (ram, 0x8a12b0, 8)
 [PCODE CALL @0x1f36918]  ---  CALL (ram, 0x2a3f9f4, 8) , (register, 0x4098, 8)
 
+===== TARGET 0x20371dc =====
+[FUNCTION] FUN_020371dc entry=0x20371dc bytes=328
+[C]
+
+void FUN_020371dc(void)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  long *unaff_x19;
+  undefined8 unaff_x20;
+  long *unaff_x23;
+  long unaff_x29;
+  
+  do {
+    if (*(long **)(unaff_x29 + 0xe8) != (long *)0x0) {
+      (**(code **)(**(long **)(unaff_x29 + 0xe8) + 0x30))();
+    }
+    lVar5 = *(long *)(unaff_x29 + 0xe0);
+    iVar1 = *(int *)(lVar5 + -0x10) + -1;
+    *(int *)(lVar5 + -0x10) = iVar1;
+    if ((iVar1 == 0) && (lVar5 != 0x36487e0)) {
+      func_0x02a1d4a4();
+    }
+    lVar5 = *(long *)(unaff_x29 + 0xd8);
+    iVar1 = *(int *)(lVar5 + -0x10) + -1;
+    *(int *)(lVar5 + -0x10) = iVar1;
+    if ((iVar1 == 0) && (lVar5 != 0x36487e0)) {
+      func_0x02a1d4a4();
+    }
+    lVar5 = *(long *)(unaff_x29 + 0xd0);
+    iVar1 = *(int *)(lVar5 + -0x10) + -1;
+    *(int *)(lVar5 + -0x10) = iVar1;
+    if ((iVar1 == 0) && (lVar5 != 0x36487e0)) {
+      func_0x02a1d4a4();
+    }
+    lVar5 = *(long *)(unaff_x29 + 200);
+    iVar1 = *(int *)(lVar5 + -0x10) + -1;
+    *(int *)(lVar5 + -0x10) = iVar1;
+    if ((iVar1 == 0) && (lVar5 != 0x36487e0)) {
+      func_0x02a1d4a4();
+    }
+    if (unaff_x19 != (long *)0x0) {
+      (**(code **)(*unaff_x19 + 0x30))();
+    }
+    if (*(long **)(unaff_x29 + 0xc0) != (long *)0x0) {
+      (**(code **)(**(long **)(unaff_x29 + 0xc0) + 0x30))();
+    }
+    _Unwind_Resume(unaff_x20);
+    uVar2 = __cxa_allocate_exception(8);
+    uVar3 = (**(code **)(*unaff_x23 + 0x20))();
+    uVar4 = func_0x01b42d10();
+    func_0x0252dbfc(uVar2,uVar3,uVar4);
+    unaff_x20 = __cxa_throw(uVar2,&UNK_033f5dd0,&DAT_0252ddd8);
+  } while( true );
+}
+
+
+[CALLREF] 0x20370d4 -> 0x2a1d4a4
+[CALLREF] 0x2037100 -> 0x2a1d4a4
+[CALLREF] 0x203712c -> 0x2a1d4a4
+[CALLREF] 0x2037158 -> 0x2a1d4a4
+[CALLREF] 0x2037188 -> 0x2aa7000
+[CALLREF] 0x2037190 -> 0x2a3f8fc
+[CALLREF] 0x20371ac -> 0x1b42d10
+[CALLREF] 0x20371bc -> 0x252dbfc
+[CALLREF] 0x20371d4 -> 0x2a40c24
+[PCODE CALL @0x20370d4]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALL @0x2037100]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALL @0x203712c]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALL @0x2037158]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALLIND @0x203716c]  ---  CALLIND (register, 0x4008, 8)
+[PCODE CALLIND @0x2037180]  ---  CALLIND (register, 0x4008, 8)
+[PCODE CALL @0x2037188]  ---  CALL (ram, 0x2aa7000, 8) , (register, 0x40a0, 8)
+[PCODE CALL @0x2037190] (register, 0x4000, 8) CALL (ram, 0x2a3f8fc, 8) , (const, 0x8, 8)
+[PCODE CALLIND @0x20371a4] (register, 0x4000, 8) CALLIND (register, 0x4008, 8)
+[PCODE CALL @0x20371ac] (register, 0x4000, 8) CALL (ram, 0x1b42d10, 8)
+[PCODE CALL @0x20371bc]  ---  CALL (ram, 0x252dbfc, 8) , (register, 0x4000, 8) , (register, 0x4000, 8) , (register, 0x4000, 8)
+[PCODE CALL @0x20371d4] (register, 0x4000, 8) CALL (ram, 0x2a40c24, 8) , (register, 0x4000, 8) , (unique, 0x100000cd, 8) , (unique, 0x100000c5, 8)
+[PCODE CALLIND @0x20371ec]  ---  CALLIND (register, 0x4008, 8)
+
+===== TARGET 0x2037f7c =====
+[FUNCTION] FUN_02037f7c entry=0x2037f7c bytes=308
+[C]
+
+void FUN_02037f7c(void)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  long lVar3;
+  undefined8 uVar4;
+  long lVar5;
+  long unaff_x19;
+  long unaff_x20;
+  int unaff_w21;
+  long *unaff_x23;
+  long unaff_x24;
+  long unaff_x25;
+  undefined4 unaff_w27;
+  ulong unaff_x28;
+  long unaff_x29;
+  
+  func_0x01e6f504();
+  lVar3 = (unaff_x28 & 0xffffffff) * 0x18;
+  lVar5 = *unaff_x23 + lVar3;
+  if (lVar5 != 0) {
+    iVar2 = *(int *)(unaff_x20 + -0x10);
+    *(long *)(*unaff_x23 + lVar3) = unaff_x20;
+    uVar4 = *(undefined8 *)(unaff_x25 + 8);
+    uVar1 = *(undefined8 *)(unaff_x25 + 0x10);
+    *(int *)(unaff_x20 + -0x10) = iVar2 + 1;
+    *(undefined8 *)(lVar5 + 8) = uVar4;
+    *(undefined8 *)(lVar5 + 0x10) = uVar1;
+  }
+  func_0x0184ef74();
+  iVar2 = *(int *)(unaff_x20 + -0x10);
+  *(undefined4 *)(*unaff_x23 + -4) = unaff_w27;
+  iVar2 = iVar2 + -1;
+  *(int *)(unaff_x20 + -0x10) = iVar2;
+  if ((iVar2 == 0) && (unaff_w21 != 0)) {
+    func_0x02a1d4a4();
+  }
+  lVar5 = *(long *)(unaff_x29 + 0x68);
+  iVar2 = *(int *)(lVar5 + -0x10) + -1;
+  *(int *)(lVar5 + -0x10) = iVar2;
+  if ((iVar2 == 0) && (unaff_x24 = *(long *)(unaff_x24 + 0x20), lVar5 + -0x10 != unaff_x24)) {
+    func_0x02a1d4a4();
+  }
+  if (*(long *)(unaff_x29 + 0x98) == **(long **)(unaff_x19 + 0xc68)) {
+    return;
+  }
+  uVar4 = func_0x008a12b0(0);
+  func_0x0184ef74();
+  iVar2 = *(int *)(unaff_x20 + -0x10) + -1;
+  *(int *)(unaff_x20 + -0x10) = iVar2;
+  if ((iVar2 == 0) && (unaff_w21 != 0)) {
+    func_0x02a1d4a4();
+  }
+  do {
+    lVar5 = *(long *)(unaff_x29 + 0x68);
+    iVar2 = *(int *)(lVar5 + -0x10) + -1;
+    *(int *)(lVar5 + -0x10) = iVar2;
+    if ((iVar2 == 0) && (unaff_x24 = *(long *)(unaff_x24 + 0x20), lVar5 + -0x10 != unaff_x24)) {
+      func_0x02a1d4a4();
+    }
+    uVar4 = _Unwind_Resume(uVar4);
+  } while( true );
+}
+
+
+[CALLREF] 0x2037f84 -> 0x1e6f504
+[CALLREF] 0x2037fc4 -> 0x184ef74
+[CALLREF] 0x2037fe8 -> 0x2a1d4a4
+[CALLREF] 0x2038010 -> 0x2a1d4a4
+[CALLREF] 0x203802c -> 0x8a12b0
+[CALLREF] 0x2038038 -> 0x184ef74
+[CALLREF] 0x2038054 -> 0x2a1d4a4
+[CALLREF] 0x203807c -> 0x2a1d4a4
+[CALLREF] 0x2038084 -> 0x2aa7000
+[PCODE CALL @0x2037f84]  ---  CALL (ram, 0x1e6f504, 8)
+[PCODE CALL @0x2037fc4]  ---  CALL (ram, 0x184ef74, 8)
+[PCODE CALL @0x2037fe8]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALL @0x2038010]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALL @0x203802c] (register, 0x4000, 8) CALL (ram, 0x8a12b0, 8) , (const, 0x0, 8)
+[PCODE CALL @0x2038038]  ---  CALL (ram, 0x184ef74, 8)
+[PCODE CALL @0x2038054]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALL @0x203807c]  ---  CALL (ram, 0x2a1d4a4, 8)
+[PCODE CALL @0x2038084] (register, 0x4000, 8) CALL (ram, 0x2aa7000, 8) , (register, 0x4098, 8)
+
+===== TARGET 0x184d9f4 =====
+[FUNCTION] FUN_0184d9f4 entry=0x184d9f4 bytes=204
+[C]
+
+undefined8 FUN_0184d9f4(void)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  long lVar3;
+  long lVar4;
+  long lVar5;
+  long *plVar6;
+  long lVar7;
+  long unaff_x19;
+  long unaff_x29;
+  
+  lVar4 = func_0x0184d73c();
+  if (lVar4 == unaff_x19) {
+    return 0;
+  }
+  lVar4 = *(long *)(lVar4 + 0x30);
+  plVar6 = *(long **)(unaff_x29 + 0x38);
+  if (*(uint *)(lVar4 + -4) <= (uint)*(ulong *)(unaff_x29 + 0x30)) {
+    return 0;
+  }
+  lVar7 = *plVar6;
+  lVar3 = (*(ulong *)(unaff_x29 + 0x30) & 0xffffffff) * 0x18;
+  lVar5 = *(long *)(lVar4 + lVar3);
+  *(int *)(lVar5 + -0x10) = *(int *)(lVar5 + -0x10) + 1;
+  iVar2 = *(int *)(lVar7 + -0x10) + -1;
+  *(int *)(lVar7 + -0x10) = iVar2;
+  if ((iVar2 == 0) && (lVar7 != 0x36487e0)) {
+    *(long **)(unaff_x29 + 0x38) = plVar6;
+    func_0x02a1d4a4();
+    lVar5 = *(long *)(lVar4 + lVar3);
+    plVar6 = *(long **)(unaff_x29 + 0x38);
+  }
+  uVar1 = *(undefined4 *)(lVar4 + lVar3 + 8);
+  lVar4 = *(long *)(lVar4 + lVar3 + 0x10);
+  *plVar6 = lVar5;
+  *(undefined4 *)(plVar6 + 1) = uVar1;
+  plVar6[2] = lVar4;
+  return 1;
+}
+
+
+[CALLREF] 0x184d9f4 -> 0x184d73c
+[CALLREF] 0x184da78 -> 0x2a1d4a4
+[PCODE CALL @0x184d9f4] (register, 0x4000, 8) CALL (ram, 0x184d73c, 8)
+[PCODE CALL @0x184da78]  ---  CALL (ram, 0x2a1d4a4, 8)
+
 ===== TARGET 0x2795b50 =====
 [FUNCTION] FUN_02795b50 entry=0x2795b50 bytes=1044
 [C]
@@ -2292,5 +2517,105 @@ LAB_02796194:
 [FUNCTION] FUN_02795b50 entry=0x2795b50 bytes=1044
 [ALREADY-DUMPED]
 
-UNIQUE_FUNCTIONS=10
+===== CALLSITE 0x2747964 =====
+[INSTRUCTION] null
+[CONTAINING] NONE
+
+===== CALLSITE_AS_FUNCTION 0x2747964 =====
+[FUNCTION] FUN_02747964 entry=0x2747964 bytes=296
+[C]
+
+undefined8
+FUN_02747964(undefined8 param_1,long param_2,undefined8 param_3,double *param_4,double *param_5)
+
+{
+  double *pdVar1;
+  double *pdVar2;
+  double *pdVar3;
+  undefined8 uVar4;
+  long *unaff_x19;
+  long unaff_x21;
+  undefined8 unaff_x22;
+  long unaff_x29;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  undefined1 auVar10 [16];
+  
+  (**(code **)(param_2 + 0x198))();
+  func_0x0222b73c(unaff_x21 + 0x770);
+  *(undefined1 *)(unaff_x21 + 0xc41) = 0;
+  pdVar3 = *(double **)(unaff_x29 + 0xb8);
+  if (pdVar3 == (double *)*unaff_x19) {
+    return unaff_x22;
+  }
+  auVar10 = func_0x008a12b0();
+  pdVar2 = auVar10._8_8_;
+  pdVar1 = auVar10._0_8_;
+  dVar6 = *pdVar2;
+  dVar9 = *pdVar3;
+  if (dVar6 <= 0.0) {
+    dVar7 = *pdVar1;
+    dVar5 = dVar6 + dVar7;
+  }
+  else {
+    dVar5 = *pdVar1;
+    dVar7 = dVar6 + dVar5;
+  }
+  if (0.0 < dVar7) {
+    dVar8 = 0.0;
+    uVar4 = 0;
+    if (dVar5 < dVar9) {
+      if (dVar5 < 0.0) {
+        if (dVar7 <= dVar9) {
+          dVar9 = dVar7;
+        }
+      }
+      else {
+        if (dVar7 <= dVar9) {
+          *param_4 = dVar6 / (dVar7 - dVar5);
+          *param_5 = 0.0;
+          *pdVar1 = dVar5;
+          *pdVar2 = dVar7 - dVar5;
+          return 1;
+        }
+        if (0.0 <= dVar5) {
+          dVar8 = dVar5;
+        }
+      }
+      *param_4 = dVar6 / (dVar9 - dVar8);
+      if (*pdVar2 <= 0.0) {
+        dVar5 = dVar7 - dVar9;
+      }
+      else {
+        dVar5 = dVar5 - dVar8;
+      }
+      *param_5 = dVar5 / *pdVar2;
+      uVar4 = 1;
+      *pdVar1 = dVar8;
+      *pdVar2 = dVar9 - dVar8;
+    }
+    return uVar4;
+  }
+  return 0;
+}
+
+
+[CALLREF] 0x2747978 -> 0x222b73c
+[CALLREF] 0x27479a4 -> 0x8a12b0
+[PCODE CALLIND @0x2747968]  ---  CALLIND (register, 0x4008, 8)
+[PCODE CALL @0x2747978]  ---  CALL (ram, 0x222b73c, 8) , (unique, 0x23800, 8)
+[PCODE CALL @0x27479a4] (VARIABLE, 0x0, 16) CALL (ram, 0x8a12b0, 8)
+
+===== CALLSITE 0x2747968 =====
+[INSTRUCTION] blr x1
+[CONTAINING] FUN_02747964 @0x2747964
+
+===== CALLER 0x2747964 =====
+[FUNCTION] FUN_02747964 entry=0x2747964 bytes=296
+[ALREADY-DUMPED]
+
+UNIQUE_FUNCTIONS=14
 [END]
