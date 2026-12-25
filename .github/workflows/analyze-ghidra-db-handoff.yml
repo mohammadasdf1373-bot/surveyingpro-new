@@ -46,6 +46,8 @@ jobs:
           import ghidra.app.decompiler.*;
           import ghidra.program.model.address.*;
           import ghidra.program.model.listing.*;
+          import ghidra.program.model.symbol.Reference;
+          import ghidra.program.model.symbol.ReferenceIterator;
           import ghidra.program.model.pcode.*;
           import java.io.*;
           import java.util.*;
