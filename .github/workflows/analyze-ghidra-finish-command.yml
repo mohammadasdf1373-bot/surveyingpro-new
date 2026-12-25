@@ -1,0 +1,125 @@
+name: Ghidra Polyline Finish Command Dispatch Trace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-finish-command.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Java and archive tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          GHIDRA_DIR="$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)"
+          echo "GHIDRA_DIR=$GHIDRA_DIR" >> "$GITHUB_ENV"
+      - name: Create targeted command trace script
+        run: |
+          cat > ghidra_scripts/FinishCommandTrace.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class FinishCommandTrace extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function locate(Address a,PrintWriter out)throws Exception{
+              Function f=getFunctionAt(a);if(f==null)f=getFunctionContaining(a);
+              if(f==null){boolean ok=false;try{ok=disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+hx(a)+" "+e);}
+                out.println("[DISASM] "+hx(a)+" ok="+ok+" ins="+getInstructionAt(a));
+                try{f=createFunction(a,null);}catch(Exception e){out.println("[CREATE-ERR] "+hx(a)+" "+e);}
+              }return f;
+            }
+            private void dump(long v,String label,DecompInterface dc,PrintWriter out)throws Exception{
+              Address a=toAddr(v);Function f=locate(a,out);
+              out.println("\n===== "+hx(a)+" "+label+" =====");
+              if(f==null){out.println("[NO FUNCTION]");return;}
+              out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" size="+f.getBody().getNumAddresses());
+              DecompileResults dr=dc.decompileFunction(f,45,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+              while(it.hasNext()){PcodeOp op=it.next();int k=op.getOpcode();
+                if(k==PcodeOp.CALL||k==PcodeOp.CALLIND||k==PcodeOp.LOAD||k==PcodeOp.STORE||k==PcodeOp.PTRADD||k==PcodeOp.INT_ADD)
+                  out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);
+              }
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to));}
+            }
+            public void run()throws Exception{
+              long[] targets={
+                0x274096cL,0x27409f0L,0x2740af4L,0x2740e50L,0x27418a4L,0x27419b8L,0x2742550L,
+                0x2744058L,0x274486cL,0x2743ee0L,0x28af180L,0x27447a8L,0x2744d58L,0x2745494L,
+                0x2744c28L,0x2744518L,0x2743f5cL,0x2744cbcL,0x2743ee8L,0x2743fa0L,0x2744dd0L,
+                0x2745900L,0x2745cbcL,0x2745514L,0x2745d0cL,0x2745540L,0x274556cL,0x2745520L,
+                0x2745528L,0x2745c44L,0x2745c74L,0x2745c5cL,0x2745c8cL,0x274583cL,0x2745ca4L,
+                0x2745530L,0x2745538L,0x2745948L,0x2746310L,0x2746378L,0x2746388L,0x27463b8L,
+                0x2746308L,0x2744dc8L,0x274550cL,0x2744864L,0x2740a40L,0x27418fcL,0x2740f80L,
+                0x2740b20L,0x274127cL,0x2741f20L,0x2740964L,0x2743dccL,0x2743ed8L,0x2741274L,
+                0x273f6b0L,0x273f3fcL,0x273f29cL,0x273f504L,0x273f084L,0x273f744L,0x273ff90L,
+                0x2740084L,0x273f8bcL,0x273f0fcL,0x273f8c4L,0x273f08cL,0x273f140L,0x273f4d8L
+              };
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("Polyline command dispatch and Finish/Cancel targeted trace");
+                out.println("targets="+targets.length);
+                for(int i=0;i<targets.length;i++){monitor.checkCancelled();dump(targets[i],"command-jig-vtable-target",dc,out);}
+                out.println("DECOMPILED_ATTEMPTS="+targets.length);
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run targeted command and jig decompilation
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project FinishCommandTrace \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript FinishCommandTrace.java "$GITHUB_WORKSPACE/analysis-output/polyline-finish-command-trace.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/polyline-finish-command.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-finish-command-script.log"
+          test -s analysis-output/polyline-finish-command-trace.txt
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/polyline-finish-command-trace.txt analysis-output/polyline-finish-command.log analysis-output/polyline-finish-command-script.log
+          git commit -m "Trace polyline Finish and Cancel command dispatch" || echo "No report changes"
+          git pull --rebase origin main
+          git push
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: polyline-finish-command-trace
+          path: |
+            analysis-output/polyline-finish-command-trace.txt
+            analysis-output/polyline-finish-command.log
+            analysis-output/polyline-finish-command-script.log
+          retention-days: 14
