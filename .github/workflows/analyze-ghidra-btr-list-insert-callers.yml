@@ -74,7 +74,7 @@ jobs:
               long[] calls={0x2738d80L,0x2748f88L,0x2792d7cL,0x2792ed0L,0x2793448L,0x2793548L,0x279371cL,0x27acc38L,0x27c15a4L,0x27c1a90L,0x27c2c98L,0x27c39b0L,0x27c3c0cL,0x27c6234L,0x27c7824L,0x27c78f0L,0x27cb07cL,0x27cb090L,0x27cdd44L,0x27cdf28L,0x27d0e3cL,0x27df6e0L,0x27f0620L};
               DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
-                out.println("Candidate callsites for BlockTableRecordImpl list-insert method at vtable slot +0xa0; slot identity is not assumed until function context is reviewed.");
+                out.println("Candidate callsites for BlockTableRecordImpl list-insert method at vtable slot +0xa0; prioritize the Pline/Line command callsites 0x2738d80 and 0x2748f88, and verify receiver type before classifying as persistent append.");
                 Set<String> seen=new LinkedHashSet<>();
                 for(long call:calls){
                   monitor.checkCancelled();Address ca=toAddr(call);MemoryBlock block=currentProgram.getMemory().getBlock(ca);
