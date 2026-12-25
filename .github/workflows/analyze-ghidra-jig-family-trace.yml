@@ -1,0 +1,127 @@
+name: Ghidra PlineJig and LineJig Temporary Geometry Trace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-jig-family-trace.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-jig-family-trace
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Java and archive tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          GHIDRA_DIR="$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)"
+          echo "GHIDRA_DIR=$GHIDRA_DIR" >> "$GITHUB_ENV"
+      - name: Create PlineJig and LineJig trace
+        run: |
+          cat > ghidra_scripts/JigFamilyTrace.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class JigFamilyTrace extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function fn(Address a){Function f=getFunctionAt(a);return f==null?getFunctionContaining(a):f;}
+            private String fname(Address a){Function f=fn(a);return f==null?"<no-function>":f.getName()+" @ "+hx(f.getEntryPoint());}
+            private Function ensure(Address a,PrintWriter out)throws Exception{
+              Function f=fn(a);
+              if(f==null){try{disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+hx(a)+" "+e);}
+                f=fn(a);if(f==null)try{f=createFunction(a,null);}catch(Exception e){out.println("[CREATE-ERR] "+hx(a)+" "+e);}}
+              return f;
+            }
+            private void dump(long v,String family,DecompInterface dc,PrintWriter out,Set<String> seen)throws Exception{
+              Address a=toAddr(v);Function f=ensure(a,out);
+              out.println("\n========== "+family+" "+hx(a)+" ==========");
+              if(f==null){out.println("[NO-FUNCTION]");return;}
+              if(!seen.add(f.getEntryPoint().toString())){out.println("[ALREADY-DUMPED] "+f.getName());return;}
+              out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" bytes="+f.getBody().getNumAddresses());
+              ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());
+              int n=0;while(refs.hasNext()&&n<100){Reference r=refs.next();Address from=r.getFromAddress();out.println("[XREF] "+hx(from)+" type="+r.getReferenceType()+" caller="+fname(from));n++;}
+              out.println("[XREFS_SHOWN] "+n);
+              DecompileResults dr=dc.decompileFunction(f,45,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+              while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to)+" "+fname(to));}
+            }
+            public void run()throws Exception{
+              long[][] pline={
+                {0x2742ee0L,0x274127cL,0x2740b20L,0x2741f20L,0x2740f88L,0x2743dccL,0x2743ed8L,0x2741274L,0x27419b8L,0x27418a4L,0x2740af4L,0x2740e50L,0x2740964L,0x2743ee8L,0x2743fa0L,0x2740a40L,0x27418fcL},
+                {0x273f6b0L,0x273f3fcL,0x273f29cL,0x273f504L,0x273f084L,0x273ff90L,0x273f8bcL,0x273f0fcL,0x273f140L,0x273f4d8L,0x273f744L,0x273f8c4L,0x273f08cL,0x273f3ccL,0x273f8f8L,0x2740084L,0x274008cL},
+                {0x2743178L,0x2742140L,0x2743594L,0x2037f7cL,0x1f38150L}
+              };
+              String[] names={"PlineJig","LineJig","SharedLifecycleAndDBCandidates"};
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("PlineJig versus LineJig: temporary vertex arrays, event handlers, cleanup, and candidate DB boundary.");
+                Set<String> seen=new LinkedHashSet<>();
+                for(int g=0;g<pline.length;g++){out.println("\n######## FAMILY "+names[g]+" ########");for(long v:pline[g]){monitor.checkCancelled();dump(v,names[g],dc,out,seen);}}
+                out.println("\nUNIQUE_FUNCTIONS="+seen.size());
+                out.println("[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run jig-family analysis
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project JigFamilyTrace \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript JigFamilyTrace.java "$GITHUB_WORKSPACE/analysis-output/pline-line-jig-family-trace.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/pline-line-jig-family.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/pline-line-jig-family-script.log"
+          test -s analysis-output/pline-line-jig-family-trace.txt
+      - name: Publish jig-family report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/pline-line-jig-family-trace.txt analysis-output/pline-line-jig-family.log analysis-output/pline-line-jig-family-script.log
+          git commit -m "Trace PlineJig and LineJig temporary geometry families" || echo "No report changes"
+          git pull --rebase origin main
+          git push
+      - name: Upload trace artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pline-line-jig-family-trace
+          path: |
+            analysis-output/pline-line-jig-family-trace.txt
+            analysis-output/pline-line-jig-family.log
+            analysis-output/pline-line-jig-family-script.log
+          retention-days: 14
