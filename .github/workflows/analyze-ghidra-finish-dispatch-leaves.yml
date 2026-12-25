@@ -97,6 +97,8 @@ jobs:
                 0xa07924L,0x1bba1f4L,0x1bba06cL,0x1b6ba08L,0x1d88fe4L,
                 // Trace the global manager dispatch and object-registration handoff
                 0x2701510L,0x2701378L,0x19498ccL,0x277d248L,0x1b6b7b8L,0x1d8907cL,
+                // Trace the next object-manager handoff after 0x19498cc
+                0x213c300L,0x1d8b3e4L,0x1b43aa0L,0x1b435c8L,0x1856ca0L,0xa07924L,
                 0x19499f0L,0x19499f8L,0x1949a0cL,0x0193b08cL,0x213c300L,0x1d8b3e4L,0x1b6ba08L,0x1b6b50cL,
                 0x1e8c108L,0x1e8c13cL,0x1e61360L,0x1e8c108L,0x1e613c0L,
                 // Helpers called by the command's geometry/finalization branch
@@ -130,10 +132,10 @@ jobs:
           "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project FinishDispatchLeaves \
             -import extracted/libgstarcadmc.so -noanalysis \
             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
-            -postScript FinishDispatchLeaves.java "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf-trace-${GITHUB_RUN_ID}.txt" \
+            -postScript FinishDispatchLeaves.java "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf-trace-${{ github.run_id }}.txt" \
             -deleteProject \
-            -log "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf-${GITHUB_RUN_ID}.log" \
-            -scriptlog "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf-script-${GITHUB_RUN_ID}.log"
+            -log "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf-${{ github.run_id }}.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf-script-${{ github.run_id }}.log"
           test -s analysis-output/finish-dispatch-leaf-trace-${GITHUB_RUN_ID}.txt
       - name: Publish dispatch leaf report
         run: |
