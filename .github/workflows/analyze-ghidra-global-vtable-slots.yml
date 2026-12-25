@@ -55,13 +55,12 @@ jobs:
             private boolean blr(int v){return (v&0xfffffc1f)==0xd63f0000;}
             public void run() throws Exception {
               String outPath=getScriptArgs()[0];
-              long[] offsets={0x48L,0x128L};
-              long[] counts={0,0};
+              long[] offsets={0x38L,0x198L,0x118L,0x260L,0x268L};
+              long[] counts={0,0,0,0,0};
               long scanned=0, matched=0;
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))){
                 out.println("Global raw AArch64 virtual-call scan for selected vtable slots");
-                out.println("OdDbBlockTableRecordImpl secondary vtable candidate: slot offset +0x48 -> 0x2037f7c");
-                out.println("OdDbPolyline secondary vtable candidate: slot offset +0x128 -> 0x1f38150");
+                out.println("ABI-adjusted vtable slots: OdDbBlockTableRecordImpl +0x38/+0x198 -> 0x2037f7c; OdDbPolyline +0x118 -> 0x1f38150; OdDbBlockTableRecord +0x260/+0x268 -> 0x1a50cf8/0x1a50d40.");
                 MemoryBlock[] blocks=currentProgram.getMemory().getBlocks();
                 for(MemoryBlock block:blocks){
                   if(!block.isExecute())continue;
@@ -75,7 +74,8 @@ jobs:
                     if(!ldr64u(ins))continue;
                     long off=((long)(ins>>>10)&0xfffL)*8L;
                     int rt=ins&31;
-                    int which=off==offsets[0]?0:(off==offsets[1]?1:-1);
+                    int which=-1;
+                    for(int oi=0;oi<offsets.length;oi++)if(off==offsets[oi]){which=oi;break;}
                     if(which<0)continue;
                     for(int k=1;k<=3&&p+4*k+4<=data.length;k++){
                       int next=word(data,p+4*k);
@@ -84,7 +84,8 @@ jobs:
                         long call=load+4L*k;
                         Address ca=toAddr(call);
                         Function fn=getFunctionContaining(ca);
-                        out.println("[VIRTUAL_SLOT_CALL] slot="+hx(off)+" reg=x"+rt+
+                        String target=(which==0||which==1)?"0x2037f7c":(which==2?"0x1f38150":(which==3?"0x1a50cf8":"0x1a50d40"));
+                        out.println("[VIRTUAL_SLOT_CALL] target="+target+" slot="+hx(off)+" reg=x"+rt+
                           " load="+hx(load)+" call="+hx(call)+
                           " caller="+(fn==null?"<function-not-defined>":fn.getName()+"@"+hx(fn.getEntryPoint().getOffset())));
                         int from=Math.max(0,p-8),to=Math.min(data.length,p+4*k+8);
@@ -104,8 +105,9 @@ jobs:
                   }
                 }
                 out.println("[SUMMARY] executable_ldr_candidates="+scanned+
-                  " slot_0x48_calls="+counts[0]+" slot_0x128_calls="+counts[1]+
-                  " total_virtual_calls="+matched);
+                  " BTRImpl_0x38_calls="+counts[0]+" BTRImpl_0x198_calls="+counts[1]+
+                  " Polyline_0x118_calls="+counts[2]+" BTR_0x260_calls="+counts[3]+
+                  " BTR_0x268_calls="+counts[4]+" total_virtual_calls="+matched);
                 out.println("[END]");
               }
             }
