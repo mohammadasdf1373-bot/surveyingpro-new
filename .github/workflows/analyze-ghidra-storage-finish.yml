@@ -170,6 +170,27 @@ jobs:
               targets.put("0x27419b8","PlineJig geometry/render path candidate");
               targets.put("0x2740af4","PlineJig input/state handler");
               targets.put("0x27409f0","PlineJig input/state handler");
+              targets.put("0x274d67c","PlineJig virtual-dispatch hub candidate");
+              targets.put("0x2748f48","PlineJig virtual-dispatch hub candidate");
+              targets.put("0x274209c","PlineJig geometry/state handler candidate");
+              targets.put("0x2745738","McEdPlineCmd lifecycle/finish candidate");
+              targets.put("0x2740570","PlineJig IcGePolyline2d virtual-method caller");
+              targets.put("0x2743178","PlineJig IcGePolyline2d virtual-method caller");
+              targets.put("0x2742140","PlineJig IcGePolyline2d virtual-method caller");
+              targets.put("0x2744084","McEdPlineCmd virtual-method caller");
+              targets.put("0x2742608","PlineJig IcGePolyline2d virtual-method caller");
+              targets.put("0x2743594","PlineJig lifecycle candidate");
+              targets.put("0x27447c8","McEdPlineCmd lifecycle candidate");
+              targets.put("0x2748c50","PlineJig virtual-dispatch caller");
+              targets.put("0x27495ac","PlineJig virtual-dispatch caller");
+              targets.put("0x273bcd0","Shared polyline geometry helper");
+              targets.put("0x2746cac","McEdPlineCmd lifecycle candidate");
+              targets.put("0x2747138","McEdPlineCmd lifecycle candidate");
+              targets.put("0x27472bc","McEdPlineCmd lifecycle candidate");
+              targets.put("0x2748368","McEdPlineCmd lifecycle candidate");
+              targets.put("0x2749520","PlineJig virtual-dispatch caller");
+              targets.put("0x274ea00","PlineJig virtual-dispatch/finish candidate");
+
 
 
 
@@ -398,11 +419,11 @@ jobs:
                 out.println("\n===== FUNCTION DECOMPILES AND MEMORY-FIELD/P-CODE =====");
                 int count=0;
                 for(Function f:selected.values()) {
-                  monitor.checkCancelled(); if(count++>=360) { out.println("[LIMIT] selected functions capped at 115"); break; }
+                  monitor.checkCancelled(); if(count++>=400) { out.println("[LIMIT] selected functions capped at 115"); break; }
                   dumpFunction(out,f,dc,"target-or-direct-caller");
                 }
                 out.println("\n===== SUMMARY =====");
-                out.println("target_addresses="+targets.size()+" selected_functions="+selected.size()+" decompiled_attempts="+Math.min(count,360));
+                out.println("target_addresses="+targets.size()+" selected_functions="+selected.size()+" decompiled_attempts="+Math.min(count,400));
                 out.println("NOTE: CALLIND and unresolved indirect dispatch must not be treated as a proven call edge. Struct field offsets are reported only when visible in decompile/P-code.");
               } finally { dc.dispose(); }
             }
