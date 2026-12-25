@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-btr-list-insert-callers-v3
+  group: ghidra-btr-list-insert-callers-v4
   cancel-in-progress: false
 
 jobs:
