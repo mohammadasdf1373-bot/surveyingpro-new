@@ -78,7 +78,11 @@ jobs:
                 // Pline/BlockTableRecord insertion candidate and its helper chain
                 0x2762ab4L,0x188fa2cL,0x27621a0L,0x275f8ecL,0x275faccL,
                 0x27df6acL,0x213c300L,0x213b56cL,0x19498ccL,0x1d8907cL,0x1d8b3e4L,
-                0x1845ca4L,0x18452fcL,0x289727cL,0x28951c0L,0x288b4fcL,0x29a3d1cL};
+                0x1845ca4L,0x18452fcL,0x289727cL,0x28951c0L,0x288b4fcL,0x29a3d1cL,
+                // PlineJig constructor, temporary-vertex callbacks, and Finish/cleanup candidates
+                0x273b568L,0x273d490L,0x2734648L,0x2737a24L,0x2737304L,0x2737610L,0x2736dc8L,
+                0x274096cL,0x2740af4L,0x2740e50L,0x27419b8L,0x2742550L,0x2744518L,
+                0x2745c44L,0x2745608L,0x2746378L,0x27495acL,0x2748f48L};
               for(long v:extra)targets.add(v);
               var blocks=currentProgram.getMemory().getBlocks();
               long bytesScanned=0, blCount=0;
