@@ -81,7 +81,7 @@ jobs:
               Pattern p=Pattern.compile("slot 0x([0-9a-fA-F]+) -> code 0x([0-9a-fA-F]+)");
               for(String line:map.split("\\r?\\n")){
                 if(line.startsWith("### ")){active=line.substring(4).split(" ")[0];vt=0;}
-                if(!Arrays.asList("20OdDbBlockTableRecord","24OdDbBlockTableRecordImpl","12OdDbDatabase","16OdDbDatabaseImpl","16OdDbPolylineImpl","15OdDbDxfPolyline","29OdGiPolylineImplForDbPolyline").contains(active))continue;
+                if(!Arrays.asList("16OdObjectWithImplI20OdDbBlockTableRecord24OdDbBlockTableRecordImplE","20OdDbBlockTableRecord","24OdDbBlockTableRecordImpl","12OdDbDatabase","16OdDbDatabaseImpl","16OdObjectWithImplI12OdDbPolyline16OdDbPolylineImplE","16OdDbPolylineImpl","15OdDbDxfPolyline","29OdGiPolylineImplForDbPolyline").contains(active))continue;
                 Matcher m=p.matcher(line);if(!m.find())continue;
                 long slot=Long.parseUnsignedLong(m.group(1),16),code=Long.parseUnsignedLong(m.group(2),16);
                 // Keep implementation slots after common ABI prefix; deduplicate code pointers.
@@ -93,8 +93,8 @@ jobs:
                 out.println("Database/polyline commit-path decompilation");
                 LinkedHashSet<Long> ordered=new LinkedHashSet<>();for(long x:priority)ordered.add(x);ordered.addAll(targets);
                 out.println("unique_vtable_targets="+targets.size()+" total_targets="+ordered.size());
-                int n=0;for(long x:ordered){monitor.checkCancelled();if(n++>=260){out.println("[LIMIT] 260 targets");break;}dump(x,"db-vtable-or-command-target",dc,out);}
-                out.println("DECOMPILED_ATTEMPTS="+Math.min(n,260));
+                int n=0;for(long x:ordered){monitor.checkCancelled();if(n++>=400){out.println("[LIMIT] 400 targets");break;}dump(x,"db-vtable-or-command-target",dc,out);}
+                out.println("DECOMPILED_ATTEMPTS="+Math.min(n,400));
               }finally{dc.dispose();}
             }
           }
