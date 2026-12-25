@@ -1,0 +1,19 @@
+## Candidate symbol matches
+00000000007b8b0c T JNI_OnLoad
+00000000007b8cc8 T JNI_OnUnload
+
+## Candidate JNI strings
+   c539 JNI_OnLoad
+   c567 JNI_OnUnload
+  15294 _ZNSt8__detail9_CompilerISt12regex_traitsIcEE14_M_alternativeEv
+2a7c390 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/relaxng.c
+2a7ef88 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/schematron.c
+2a82ab0 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xmlreader.c
+2a83420 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xmlregexp.c
+2a841c8 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xmlschemas.c
+2a8b750 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xmlschemastypes.c
+2a90100 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xpath.c
+2a91198 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xpointer.c
+2a9fb20 N4ACIS25AUXLogicalVDirAlternativeE
+
+## Candidate relocation matches

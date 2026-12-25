@@ -1,0 +1,5 @@
+
+extracted/libgstarcadmc.so:     file format elf64-little
+
+objdump: can't disassemble for architecture UNKNOWN!
+
