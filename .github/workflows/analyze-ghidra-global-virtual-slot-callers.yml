@@ -110,13 +110,13 @@ jobs:
       - name: Run global virtual slot scan
         run: |
           mkdir -p /tmp/ghidra-project
-          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project GlobalVirtualSlotCallers             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript GlobalVirtualSlotCallers.java "$GITHUB_WORKSPACE/analysis-output/global-virtual-slot-callers.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/global-virtual-slot-callers.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/global-virtual-slot-callers-script.log"
-          test -s analysis-output/global-virtual-slot-callers.txt
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project GlobalVirtualSlotCallers             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript GlobalVirtualSlotCallers.java "$GITHUB_WORKSPACE/analysis-output/global-virtual-slot-callers-extended.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/global-virtual-slot-callers-extended.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/global-virtual-slot-callers-extended-script.log"
+          test -s analysis-output/global-virtual-slot-callers-extended.txt
       - name: Publish global virtual slot report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/global-virtual-slot-callers.txt analysis-output/global-virtual-slot-callers.log analysis-output/global-virtual-slot-callers-script.log
+          git add analysis-output/global-virtual-slot-callers-extended.txt analysis-output/global-virtual-slot-callers-extended.log analysis-output/global-virtual-slot-callers-extended-script.log
           git commit -m "Scan global callers of database virtual slots" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
@@ -125,11 +125,12 @@ jobs:
             sleep $((attempt * 3))
           done
       - name: Upload virtual slot report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: global-virtual-slot-callers
+          name: global-virtual-slot-callers-extended
           path: |
-            analysis-output/global-virtual-slot-callers.txt
-            analysis-output/global-virtual-slot-callers.log
-            analysis-output/global-virtual-slot-callers-script.log
+            analysis-output/global-virtual-slot-callers-extended.txt
+            analysis-output/global-virtual-slot-callers-extended.log
+            analysis-output/global-virtual-slot-callers-extended-script.log
           retention-days: 14
