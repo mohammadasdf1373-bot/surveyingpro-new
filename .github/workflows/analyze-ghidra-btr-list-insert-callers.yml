@@ -60,8 +60,7 @@ jobs:
               out.println("\n===== FUNCTION "+hx(start)+" =====");
               if(f==null){out.println("[NO-FUNCTION] "+getInstructionAt(start));return;}
               out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" bytes="+f.getBody().getNumAddresses());
-              ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());int n=0;
-              while(refs.hasNext()&&n<100){Reference r=refs.next();out.println("[XREF] "+hx(r.getFromAddress())+" "+r.getReferenceType());n++;}
+              out.println("[XREFS_OMITTED] no-analysis mode");
               DecompileResults dr=dc.decompileFunction(f,60,monitor);
               if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));return;}
               out.println("[C]\n"+dr.getDecompiledFunction().getC());
