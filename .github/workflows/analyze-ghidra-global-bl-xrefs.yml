@@ -47,6 +47,7 @@ jobs:
           import ghidra.program.model.listing.*;
           import ghidra.program.model.mem.MemoryBlock;
           import ghidra.program.model.mem.MemoryBlock;
+          import ghidra.program.model.mem.MemoryBlock;
           import java.io.*;
           import java.util.*;
           import java.util.regex.*;
