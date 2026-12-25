@@ -1,0 +1,54 @@
+name: Search Decompiled Java for Native CAD Bridge
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-java-native-bridge.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analyze-java-native-bridge
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search Java and Kotlin bridge sources
+        run: |
+          mkdir -p analysis-output
+          REPORT=analysis-output/java-native-bridge-search.txt
+          : > "$REPORT"
+          echo "===== NATIVE DECLARATIONS AND LIBRARY LOADS =====" >> "$REPORT"
+          grep -RInE --include='*.java' --include='*.kt' --include='*.xml' --include='*.cpp' --include='*.h'             'System\.loadLibrary|System\.load\(|native[[:space:]]+[A-Za-z0-9_<>,?\[\]]+[[:space:]]+[A-Za-z0-9_]+[[:space:]]*\(|gstarcad|gstarcadmc|McEdPlineCmd|PlineJig|OdDbPolyline|OdDbBlockTableRecord|appendOdDbEntity|Polyline|polyline|Finish|finish|Cancel|cancel|Close|close'             . --exclude-dir=.git --exclude-dir=.github --exclude-dir=analysis-output >> "$REPORT" || true
+          echo >> "$REPORT"
+          echo "===== APP JAVA/KOTLIN SOURCE FILES =====" >> "$REPORT"
+          find app -type f \( -name '*.java' -o -name '*.kt' -o -name '*.xml' \) -print | sort >> "$REPORT" || true
+          echo >> "$REPORT"
+          echo "===== REPOSITORY NATIVE LIBRARIES =====" >> "$REPORT"
+          find . -type f -name '*.so' -printf '%p %s bytes\n' | sort >> "$REPORT"
+          test -s "$REPORT"
+      - name: Publish Java bridge report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/java-native-bridge-search.txt
+          git commit -m "Search decompiled Java for native CAD bridge" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 3))
+          done
+      - name: Upload Java bridge report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-native-bridge-search
+          path: analysis-output/java-native-bridge-search.txt
+          retention-days: 14
