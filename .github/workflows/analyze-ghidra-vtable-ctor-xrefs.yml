@@ -111,7 +111,7 @@ jobs:
                         boolean stored=false;String storeAt="";
                         for(int z=1;z<=4&&p+4*(k+z)+4<=data.length;z++){
                           int st=word(data,p+4*(k+z));
-                          if(str64(st)&&(st&31)==dest){stored=true;storeAt=hx(at+4L*z);storeHits++;break;}
+                          if(str64(st)&&(st&31)==dest){stored=true;storeAt=hx(toAddr(at+4L*z));storeHits++;break;}
                           if(stopFlow(st)||(st&31)==dest)break;
                         }
                         out.println("[ADRP_ADD_VPTR] class="+cls+" vptr="+hx(toAddr(target))+" adrp="+hx(toAddr(pc))+" add="+hx(toAddr(at))+" reg=x"+dest+" stored="+stored+" store="+storeAt);
