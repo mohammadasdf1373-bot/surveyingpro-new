@@ -1,0 +1,222 @@
+Polyline vertex storage / finish / cancel trace
+Library=libgstarcadmc.so; targeted disassembly, no whole-program auto-analysis
+Targets include append/erase/compact/copy candidates and RTTI/vtable entries for PlineJig, McEdPlineCmd, LineJig.
+
+===== TARGET 0x273ff90 label=LineJig vertex-array append candidate function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x273f084 label=LineJig array erase candidate function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x273f6b0 label=LineJig array compaction candidate function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x273f3fc label=LineJig array copy/reset candidate function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x274096c label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2897270 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2893240 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2893248 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2893250 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x27419b8 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x26df488 label=LineJig vtable target function=<no-function> =====
+[XREF-TO-TARGET] 0x26df2fc type=CONDITIONAL_JUMP caller=<unknown>
+[XREF-TO-TARGET] 0x26df890 type=UNCONDITIONAL_JUMP caller=<unknown>
+[XREF-COUNT-CAPPED] 2
+
+===== TARGET 0x289329c label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x26df490 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2893224 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2893234 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2740af4 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x289727c label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2740e50 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x289728c label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2897294 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x289729c label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x28972a4 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x28972ac label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x28972b4 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x28972bc label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x28972c4 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x28972cc label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x28972d4 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2740f80 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x26f0c44 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x26f0c4c label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x26f0c54 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x26f0c5c label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x26f0c64 label=LineJig vtable target function=<no-function> =====
+[XREF-TO-TARGET] 0x26f0ce0 type=CONDITIONAL_JUMP caller=<unknown>
+[XREF-COUNT-CAPPED] 1
+
+===== TARGET 0x2744d58 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2745494 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2744c28 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2744518 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2744058 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x274486c label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2743ee0 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x28af180 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x27447a8 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2744dc8 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x274550c label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2744864 label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2743f5c label=McEdPlineCmd vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2742ee0 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x274127c label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2740b20 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2741f20 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2740964 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2740f88 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2743dcc label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2743ed8 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2741274 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x27409f0 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x27418a4 label=PlineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x273f29c label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x273f504 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x273f744 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2740084 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x273f8bc label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x273f0fc label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x273f8c4 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x273f08c label=LineJig vtable target function=<no-function> =====
+[XREF-TO-TARGET] 0x273f084 type=CONDITIONAL_JUMP caller=<unknown>
+[XREF-TO-TARGET] 0x273f074 type=CONDITIONAL_JUMP caller=<unknown>
+[XREF-COUNT-CAPPED] 2
+
+===== TARGET 0x273f140 label=LineJig vtable target function=<no-function> =====
+[XREF-TO-TARGET] 0x273f154 type=CONDITIONAL_JUMP caller=<unknown>
+[XREF-COUNT-CAPPED] 1
+
+===== TARGET 0x273f4d8 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== TARGET 0x2897284 label=LineJig vtable target function=<no-function> =====
+[XREF-COUNT-CAPPED] 0
+
+===== FUNCTION DECOMPILES AND MEMORY-FIELD/P-CODE =====
+
+===== SUMMARY =====
+target_addresses=69 selected_functions=0 decompiled_attempts=0
+NOTE: CALLIND and unresolved indirect dispatch must not be treated as a proven call edge. Struct field offsets are reported only when visible in decompile/P-code.
