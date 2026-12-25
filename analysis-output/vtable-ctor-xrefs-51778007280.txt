@@ -1,0 +1,74 @@
+RTTI-derived vptr xrefs. vtable candidate + 0x10 is treated as the object vptr; every reference remains a candidate until caller context is verified.
+VPT​​R_TARGETS=21
+
+===== VTABLE 0x351dfa0 class=N3ocs12McEdPlineCmdE (type-name occurrences: 1) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x351e098 class=N3ocs12McEdPlineCmdE (type-name occurrences: 1) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x351def0 class=N3ocs8PlineJigE (type-name occurrences: 1) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x351df48 class=N3ocs8PlineJigE (type-name occurrences: 1) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x351dcb0 class=N3ocs7LineJigE (type-name occurrences: 1) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x351dd08 class=N3ocs7LineJigE (type-name occurrences: 1) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x342dc00 class=12OdDbPolyline (type-name occurrences: 2) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x342f290 class=12OdDbPolyline (type-name occurrences: 2) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x3411138 class=20OdDbBlockTableRecord (type-name occurrences: 2) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x341c7d0 class=20OdDbBlockTableRecord (type-name occurrences: 2) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x343f240 class=12OdDbDatabase (type-name occurrences: 5) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x34e20d0 class=12OdDbDatabase (type-name occurrences: 5) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x3443030 class=16OdDbDatabaseImpl (type-name occurrences: 1) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x3443060 class=16OdDbDatabaseImpl (type-name occurrences: 1) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x3495250 class=16OdDbPolylineImpl (type-name occurrences: 2) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x34953c0 class=16OdDbPolylineImpl (type-name occurrences: 2) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x343fe20 class=18OdDbDatabaseHelper (type-name occurrences: 1) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x33eb880 class=24OdDbBlockTableRecordImpl (type-name occurrences: 2) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x33eb9e0 class=24OdDbBlockTableRecordImpl (type-name occurrences: 2) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x341ca40 class=16OdObjectWithImplI20OdDbBlockTableRecord24OdDbBlockTableRecordImplE (type-name occurrences: 1) =====
+[VPTR_REF_COUNT] 0
+
+===== VTABLE 0x342f7e0 class=16OdObjectWithImplI12OdDbPolyline16OdDbPolylineImplE (type-name occurrences: 1) =====
+[VPTR_REF_COUNT] 0
+
+===== CONSTRUCTOR / FACTORY CANDIDATES =====
+
+===== FACTORY / PARENT CALLERS =====
+
+UNIQUE_FUNCTIONS_DECOMPILED=0
+CONSTRUCTOR_FUNCTIONS=0
+PARENT_FUNCTIONS=0
+[END]
