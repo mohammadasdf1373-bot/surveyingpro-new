@@ -1,0 +1,162 @@
+name: Ghidra Vtable Constructor and Factory Xrefs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-vtable-ctor-xrefs.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-vtable-ctor-xrefs
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create vtable constructor trace
+        run: |
+          cat > ghidra_scripts/VtableCtorXrefs.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+          import java.util.regex.*;
+
+          public class VtableCtorXrefs extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function containing(Address a){Function f=getFunctionAt(a);return f!=null?f:getFunctionContaining(a);}
+            private void dump(Function f,DecompInterface dc,PrintWriter out,Set<String> seen,String tag)throws Exception{
+              if(f==null||!seen.add(f.getEntryPoint().toString()))return;
+              out.println("\n===== FUNCTION "+hx(f.getEntryPoint())+" tag="+tag+" name="+f.getName()+" bytes="+f.getBody().getNumAddresses()+" =====");
+              ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());
+              int n=0;while(refs.hasNext()&&n<80){Reference r=refs.next();Address from=r.getFromAddress();Function caller=containing(from);
+                out.println("[INREF] from="+hx(from)+" type="+r.getReferenceType()+" caller="+(caller==null?"<data-or-no-function>":caller.getName()+"@"+hx(caller.getEntryPoint())));n++;}
+              DecompileResults dr=dc.decompileFunction(f,45,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())
+                for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to));}
+            }
+            public void run()throws Exception{
+              String mapPath="analysis-output/rtti-vtable-function-map.txt";
+              String outPath=getScriptArgs()[0];
+              String map=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(mapPath)),"UTF-8");
+              String[] wanted={"McEdPlineCmd","PlineJig","LineJig","OdDbPolyline","OdDbBlockTableRecord","OdDbDatabase"};
+              LinkedHashMap<Long,String> vptrs=new LinkedHashMap<>();
+              String active="";
+              Pattern p=Pattern.compile("vtable candidate=0x([0-9a-fA-F]+)");
+              for(String line:map.split("\\r?\\n")){
+                if(line.startsWith("### "))active=line.substring(4);
+                boolean match=false;for(String w:wanted)if(active.contains(w)){match=true;break;}
+                if(!match)continue;
+                Matcher m=p.matcher(line);if(m.find()){
+                  long candidate=Long.parseUnsignedLong(m.group(1),16);
+                  long vptr=candidate+0x10L;
+                  vptrs.put(vptr,active);
+                }
+              }
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))){
+                out.println("RTTI-derived vptr xrefs. vtable candidate + 0x10 is treated as the object vptr; every reference remains a candidate until caller context is verified.");
+                out.println("VPT​​R_TARGETS="+vptrs.size());
+                LinkedHashSet<String> ctorFunctions=new LinkedHashSet<>();
+                for(Map.Entry<Long,String> e:vptrs.entrySet()){
+                  Address vptr=toAddr(e.getKey());
+                  out.println("\n===== VTABLE "+hx(vptr)+" class="+e.getValue()+" =====");
+                  ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(vptr);
+                  int n=0;
+                  while(refs.hasNext()&&n<100){
+                    Reference ref=refs.next();Address from=ref.getFromAddress();Function f=containing(from);
+                    out.println("[VPTR_REF] from="+hx(from)+" type="+ref.getReferenceType()+" function="+(f==null?"<data-or-no-function>":f.getName()+"@"+hx(f.getEntryPoint())));
+                    if(f!=null)ctorFunctions.add(f.getEntryPoint().toString());
+                    n++;
+                  }
+                  out.println("[VPTR_REF_COUNT] "+n);
+                }
+                out.println("\n===== CONSTRUCTOR / FACTORY CANDIDATES =====");
+                LinkedHashSet<String> parents=new LinkedHashSet<>();
+                Set<String> seen=new LinkedHashSet<>();
+                for(String key:ctorFunctions){
+                  Address a=toAddr(Long.parseUnsignedLong(key.substring(2),16));Function f=containing(a);
+                  if(f==null)continue;
+                  dump(f,dc,out,seen,"vptr-store");
+                  ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());
+                  int n=0;while(refs.hasNext()&&n<80){Reference ref=refs.next();Function parent=containing(ref.getFromAddress());
+                    out.println("[CTOR_CALLER] ctor="+hx(f.getEntryPoint())+" from="+hx(ref.getFromAddress())+" parent="+(parent==null?"<data-or-no-function>":parent.getName()+"@"+hx(parent.getEntryPoint())));
+                    if(parent!=null&&!parent.getEntryPoint().equals(f.getEntryPoint()))parents.add(parent.getEntryPoint().toString());
+                    n++;}
+                }
+                out.println("\n===== FACTORY / PARENT CALLERS =====");
+                for(String key:parents){Address a=toAddr(Long.parseUnsignedLong(key.substring(2),16));dump(containing(a),dc,out,seen,"caller-of-constructor");}
+                out.println("\nUNIQUE_FUNCTIONS_DECOMPILED="+seen.size());
+                out.println("CONSTRUCTOR_FUNCTIONS="+ctorFunctions.size());
+                out.println("PARENT_FUNCTIONS="+parents.size());
+                out.println("[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run vtable constructor and factory xrefs
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project VtableCtorXrefs \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript VtableCtorXrefs.java "$GITHUB_WORKSPACE/analysis-output/vtable-ctor-xrefs-${GITHUB_RUN_ID}.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/vtable-ctor-xrefs-${GITHUB_RUN_ID}.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/vtable-ctor-xrefs-script-${GITHUB_RUN_ID}.log"
+          test -s "analysis-output/vtable-ctor-xrefs-${GITHUB_RUN_ID}.txt"
+      - name: Publish vtable constructor trace
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "analysis-output/vtable-ctor-xrefs-${GITHUB_RUN_ID}.txt" "analysis-output/vtable-ctor-xrefs-${GITHUB_RUN_ID}.log" "analysis-output/vtable-ctor-xrefs-script-${GITHUB_RUN_ID}.log"
+          git commit -m "Trace polyline and database vtable constructors"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then echo "Published vtable constructor trace"; break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 3))
+          done
+      - name: Upload vtable constructor artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vtable-constructor-xrefs
+          path: |
+            analysis-output/vtable-ctor-xrefs-${GITHUB_RUN_ID}.txt
+            analysis-output/vtable-ctor-xrefs-${GITHUB_RUN_ID}.log
+            analysis-output/vtable-ctor-xrefs-script-${GITHUB_RUN_ID}.log
+          retention-days: 14
