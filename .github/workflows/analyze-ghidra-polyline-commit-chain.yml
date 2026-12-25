@@ -1,0 +1,148 @@
+name: Ghidra Polyline Finish to Database Commit Chain
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-polyline-commit-chain.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-polyline-commit-chain
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Java and archive tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          GHIDRA_DIR="$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)"
+          echo "GHIDRA_DIR=$GHIDRA_DIR" >> "$GITHUB_ENV"
+      - name: Create targeted commit-chain decompiler
+        run: |
+          cat > ghidra_scripts/PolylineCommitChain.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class PolylineCommitChain extends GhidraScript {
+            private String hx(Address a) { return "0x" + a.toString().replaceFirst("^0+","").toLowerCase(); }
+            private Function fn(Address a) { Function f=getFunctionAt(a); return f==null?getFunctionContaining(a):f; }
+            private String fname(Address a) { Function f=fn(a); return f==null?"<no-function>":f.getName()+" @ "+hx(f.getEntryPoint()); }
+            private Function ensure(Address a, PrintWriter out) throws Exception {
+              Function f=fn(a);
+              if(f==null) {
+                try { disassemble(a); } catch(Exception e) { out.println("[DISASM-ERROR] "+hx(a)+" "+e); }
+                f=fn(a);
+                if(f==null) try { f=createFunction(a,null); } catch(Exception e) { out.println("[CREATE-ERROR] "+hx(a)+" "+e); }
+              }
+              return f;
+            }
+            private void dump(long value,String label,DecompInterface dc,PrintWriter out) throws Exception {
+              Address a=toAddr(value); Function f=ensure(a,out);
+              out.println("\n========== TARGET "+hx(a)+" "+label+" ==========");
+              ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(a);
+              int rc=0;
+              while(refs.hasNext() && rc<80) {
+                Reference r=refs.next(); Address from=r.getFromAddress();
+                out.println("[XREF] "+hx(from)+" type="+r.getReferenceType()+" caller="+fname(from));
+                rc++;
+              }
+              out.println("[XREF_COUNT_SHOWN] "+rc);
+              if(f==null) { out.println("[NO_FUNCTION]"); return; }
+              out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" bytes="+f.getBody().getNumAddresses());
+              DecompileResults dr=dc.decompileFunction(f,45,monitor);
+              if(dr==null || !dr.decompileCompleted() || dr.getHighFunction()==null) {
+                out.println("[DECOMPILE_ERROR] "+(dr==null?"null":dr.getErrorMessage())); return;
+              }
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+              while(it.hasNext()) {
+                PcodeOp op=it.next(); int k=op.getOpcode();
+                if(k==PcodeOp.CALL || k==PcodeOp.CALLIND) {
+                  String target="?";
+                  if(op.getNumInputs()>0 && op.getInput(0).isConstant()) target=hx(toAddr(op.getInput(0).getOffset()));
+                  out.println("[PCODE_CALL "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] target="+target+" "+op);
+                }
+              }
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()) {
+                Instruction ins=ii.next();
+                if(ins.getFlowType()!=null && ins.getFlowType().isCall()) {
+                  for(Address to:ins.getFlows()) out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to)+" "+fname(to));
+                }
+              }
+            }
+            public void run() throws Exception {
+              long[] targets={
+                0x2740570L,0x24875a4L,0x245ab34L,0x2743178L,0x2742140L,0x2745738L,0x27443594L,0x27447c8L,0x2746cacL,0x2747138L,0x27472bcL,0x2748368L,0x2749520L,0x27495acL,0x274ea00L,
+                0x1f38150L,0x1f387bcL,0x1f386e0L,0x1f36800L,0x1f39bbcL,0x1f388a0L,0x1f39188L,0x1f3a1b0L,0x1f2e4ecL,0x1f2e4f4L,0x1f3a578L,0x1f3a58cL,0x1f3b478L,0x1f3a228L,0x1f3a4d0L,0x1f3a710L,0x1f3a8f4L,0x1f3aa30L,0x1f3a5c0L,0x1f3b418L,0x1f3ace8L,0x1f3ad4cL,0x1f3af40L,0x1f3af90L,0x1f3afecL,0x1f3b03cL,0x1f3b08cL,0x1f3b0e4L,0x1f3b148L,0x1f3b1acL,0x1f3b1fcL,0x1f3b33cL,0x1f3b38cL,0x1f3b24cL,0x1f3b2ecL,
+                0x18452fcL,0x1844ec0L,0x184efe8L,0x1848bf0L,0x184b410L,0x1845ca4L,0x1897a5cL,0x183a054L,0x1897440L,0x1852b08L,0x184508cL,0x18981e8L,0x18453f8L,0x189ba10L,0x1846aecL,0x1857510L,0x18574a8L,0x18451f0L,0x20366b4L,0x203c018L,0x2037488L,0x2037748L,0x2037cc0L,0x20371dcL,0x2037a04L,0x2037f7cL,0x2038240L,0x20384fcL,0x20387b8L,0x2038a94L,0x2038d70L,0x203902cL,0x20392f8L,0x20395a4L,0x2039860L,0x2039b0cL,0x2039e48L,
+                0x1b9a464L,0x1b9e120L,0x1b9a45cL,0x1b9a488L,0x207c51cL,0x207b468L,0x207cb34L,0x207bd70L,0x207c9d4L,0x207b488L,0x207ca84L,0x207b4b4L,0x207c874L,0x207b4bcL,0x207b4c4L,0x207c924L,0x171d14cL,0x171d3acL,0x171d1d0L,0x171d260L,0x207ba50L,0x207bf3cL,0x207b474L,0x207ba4cL,0x207ba84L,0x207bca8L,0x207c14cL,0x207c1a8L,0x207bc04L,0x171d19cL,0x171d078L,0x1ab5d28L,0x1b4c968L,0x1baea58L,0x1baeae8L,0x1b80b18L,0x1b80920L,0x207bffcL,0x1b80f40L,0x1b80eacL,
+                0x1a3cba0L,0x1a3ca88L,0x1a3caccL,0x1a93c70L,0x1727700L,0x23e0030L
+              };
+              DecompInterface dc=new DecompInterface(); dc.setOptions(new DecompileOptions()); dc.toggleCCode(true); dc.toggleSyntaxTree(true); dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))) {
+                out.println("Targeted polyline Finish-to-DB commit chain; no whole-program auto-analysis.");
+                out.println("Targets="+targets.length);
+                for(long x:targets) { monitor.checkCancelled(); dump(x,"candidate",dc,out); }
+                out.println("\n[END]");
+              } finally { dc.dispose(); }
+            }
+          }
+          JAVA
+      - name: Run targeted Ghidra analysis
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project PolylineCommitChain \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript PolylineCommitChain.java "$GITHUB_WORKSPACE/analysis-output/polyline-finish-commit-chain.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/polyline-finish-commit-chain.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-finish-commit-chain-script.log"
+          test -s analysis-output/polyline-finish-commit-chain.txt
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/polyline-finish-commit-chain.txt analysis-output/polyline-finish-commit-chain.log analysis-output/polyline-finish-commit-chain-script.log
+          git commit -m "Trace polyline finish to database commit chain" || echo "No report changes"
+          git pull --rebase origin main
+          git push
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: polyline-finish-commit-chain
+          path: |
+            analysis-output/polyline-finish-commit-chain.txt
+            analysis-output/polyline-finish-commit-chain.log
+            analysis-output/polyline-finish-commit-chain-script.log
+          retention-days: 14
