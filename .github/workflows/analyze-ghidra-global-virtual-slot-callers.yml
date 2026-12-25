@@ -58,7 +58,7 @@ jobs:
             private int blrRn(long w){return (int)((w>>>5)&31);}
             private String hx(long v){return "0x"+Long.toHexString(v);}
             public void run() throws Exception {
-              long[] wanted={0x48L,0x128L};
+              long[] wanted={0x48L,0x68L,0x80L,0x108L,0x110L,0x118L,0x128L,0x198L,0x1c0L};
               long bytes=0,blrCount=0,slotLoadCount=0,pairCount=0;
               List<String> hits=new ArrayList<>();
               for(MemoryBlock block:currentProgram.getMemory().getBlocks()){
@@ -72,7 +72,7 @@ jobs:
                   for(int back=1;back<=6;back++){
                     int p=i-back*4;if(p<0)break;long load=word(data,p);
                     if(!ldr64(load)||rt(load)!=target)continue;
-                    long off=imm(load);if(off!=0x48L&&off!=0x128L)continue;
+                    long off=imm(load);if(off!=0x48L&&off!=0x68L&&off!=0x80L&&off!=0x108L&&off!=0x110L&&off!=0x118L&&off!=0x128L&&off!=0x198L&&off!=0x1c0L)continue;
                     slotLoadCount++;
                     int baseReg=rn(load);boolean vtableLoad=false;int vtableAt=-1;
                     for(int b=1;b<=4;b++){
@@ -94,7 +94,7 @@ jobs:
               }
               Collections.sort(hits);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
-                out.println("Whole executable-memory ARM64 BLR scan; slot offsets target BlockTableRecordImpl secondary vtable +0x48 and OdDbPolyline wrapper vtable +0x128.");
+                out.println("Whole executable-memory ARM64 BLR scan; slot offsets include BlockTableRecord/Database/Polyline candidates: +0x48,+0x68,+0x80,+0x108,+0x110,+0x118,+0x128,+0x198,+0x1c0.");
                 out.println("executable_bytes_scanned="+bytes);
                 out.println("blr_instructions_scanned="+blrCount);
                 out.println("matching_slot_loads="+slotLoadCount);
