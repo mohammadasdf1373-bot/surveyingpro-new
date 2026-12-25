@@ -121,6 +121,8 @@ jobs:
                   Address a=toAddr(Long.parseUnsignedLong(t.getKey().substring(2),16));
                   try { if(getInstructionAt(a)==null) disassemble(a); } catch(Exception ex) { out.println("[DISASSEMBLE] "+t.getKey()+" "+safe(ex.toString())); }
                   Function f=fn(a);
+                  if(f==null) { try { f=createFunction(a,null); } catch(Exception ex) { out.println("[CREATE_FUNCTION] "+t.getKey()+" "+safe(ex.toString())); } }
+                  f=fn(a);
                   out.println("\n===== TARGET "+t.getKey()+" label="+t.getValue()+" function="+fname(a)+" =====");
                   if(f!=null) selected.put(hx(f.getEntryPoint()),f);
                   ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(a);
