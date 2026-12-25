@@ -46,6 +46,7 @@ jobs:
           import ghidra.app.decompiler.*;
           import ghidra.program.model.address.*;
           import ghidra.program.model.listing.*;
+          import ghidra.program.model.mem.MemoryBlock;
           import ghidra.program.model.mem.*;
           import ghidra.program.model.pcode.*;
           import java.io.*;
@@ -117,16 +118,16 @@ jobs:
           "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project PolylineDbImplHandoff \
             -import extracted/libgstarcadmc.so -noanalysis \
             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
-            -postScript PolylineDbImplHandoff.java "$GITHUB_WORKSPACE/analysis-output/polyline-dbimpl-handoff-trace.txt" \
+            -postScript PolylineDbImplHandoff.java "$GITHUB_WORKSPACE/analysis-output/polyline-dbimpl-handoff-trace-${{ github.run_id }}.txt" \
             -deleteProject \
-            -log "$GITHUB_WORKSPACE/analysis-output/polyline-dbimpl-handoff.log" \
-            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-dbimpl-handoff-script.log"
-          test -s analysis-output/polyline-dbimpl-handoff-trace.txt
+            -log "$GITHUB_WORKSPACE/analysis-output/polyline-dbimpl-handoff-${{ github.run_id }}.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-dbimpl-handoff-script-${{ github.run_id }}.log"
+          test -s analysis-output/polyline-dbimpl-handoff-trace-${{ github.run_id }}.txt
       - name: Publish focused handoff trace
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/polyline-dbimpl-handoff-trace.txt analysis-output/polyline-dbimpl-handoff.log analysis-output/polyline-dbimpl-handoff-script.log
+          git add analysis-output/polyline-dbimpl-handoff-trace-${{ github.run_id }}.txt analysis-output/polyline-dbimpl-handoff-${{ github.run_id }}.log analysis-output/polyline-dbimpl-handoff-script-${{ github.run_id }}.log
           git commit -m "Trace adjacent polyline and database implementation handoff" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
@@ -145,7 +146,7 @@ jobs:
         with:
           name: polyline-dbimpl-handoff-trace
           path: |
-            analysis-output/polyline-dbimpl-handoff-trace.txt
-            analysis-output/polyline-dbimpl-handoff.log
-            analysis-output/polyline-dbimpl-handoff-script.log
+            analysis-output/polyline-dbimpl-handoff-trace-${{ github.run_id }}.txt
+            analysis-output/polyline-dbimpl-handoff-${{ github.run_id }}.log
+            analysis-output/polyline-dbimpl-handoff-script-${{ github.run_id }}.log
           retention-days: 14
