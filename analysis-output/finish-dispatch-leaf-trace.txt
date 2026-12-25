@@ -1,5 +1,5 @@
 Finish dispatch leaf trace; focus on 0x2743178 -> 0x27495ac / 0x273875c and block-record append candidate 0x2037f7c.
-Target_count=76
+Target_count=86
 
 ========== 0x2897160 ==========
 [FUNCTION] FUN_02897160 entry=0x2897160 bytes=472
@@ -1069,6 +1069,380 @@ LAB_0289300c:
 [CALLREF] 0x2893188 -> 0x254bc44 <no-function>
 [CALLREF] 0x28931a0 -> 0x2a40c24 __cxa_throw @ 0x2a40c24
 
+========== 0x288b4fc ==========
+[FUNCTION] FUN_0288b4fc entry=0x288b4fc bytes=36
+[XREF] 0x28952f0 type=UNCONDITIONAL_CALL caller=FUN_028951c0 @ 0x28951c0
+[XREFS_SHOWN] 1
+[C]
+
+void FUN_0288b4fc(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  
+  func_0x0277bb78();
+  uVar1 = func_0x0277bbd0();
+  func_0x029a3d1c(uVar1,param_2);
+  return;
+}
+
+
+[PCODE CALL @0x288b508]  ---  CALL (ram, 0x277bb78, 8)
+[PCODE CALL @0x288b50c] (register, 0x4000, 8) CALL (ram, 0x277bbd0, 8)
+[PCODE CALL @0x288b514]  ---  CALL (ram, 0x29a3d1c, 8) , (register, 0x4000, 8) , (register, 0x4008, 8)
+[CALLREF] 0x288b508 -> 0x277bb78 <no-function>
+[CALLREF] 0x288b50c -> 0x277bbd0 <no-function>
+[CALLREF] 0x288b514 -> 0x29a3d1c <no-function>
+
+========== 0x1f07cec ==========
+[FUNCTION] FUN_01f07cec entry=0x1f07cec bytes=332
+[XREF] 0x2890a0c type=UNCONDITIONAL_CALL caller=FUN_028908ac @ 0x28908ac
+[XREFS_SHOWN] 1
+[C]
+
+ulong FUN_01f07cec(long *param_1,long *param_2,undefined4 param_3,long *param_4,undefined8 param_5,
+                  undefined8 param_6)
+
+{
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  long lVar4;
+  long *plVar5;
+  ulong uVar6;
+  long *plVar7;
+  
+  if (DAT_0367a128 != '\0') {
+    lVar4 = (**(code **)(*param_1 + 0x20))();
+    plVar5 = *(long **)(lVar4 + 0x38);
+    if (plVar5 != (long *)0x0) {
+      plVar7 = (long *)*plVar5;
+      plVar7[1] = plVar5[1];
+      uVar6 = (**(code **)(*plVar7 + 0x70))(plVar7,param_1,param_2,param_3,param_4,param_5,param_6);
+      return uVar6;
+    }
+  }
+  uVar1 = *(uint *)(*param_4 + -4);
+  iVar2 = (**(code **)(*param_1 + 0x3c0))(param_1,param_2,param_3,param_4,param_5,param_6);
+  if (iVar2 == 3) {
+    switch(param_3) {
+    case 0:
+    case 3:
+      break;
+    case 1:
+      param_3 = 2;
+      break;
+    case 2:
+      param_3 = 1;
+      break;
+    default:
+      param_3 = 0;
+    }
+    (**(code **)(*param_2 + 0x3c0))(param_2,param_1,param_3,param_4,param_6,param_5);
+  }
+  uVar3 = 0;
+  if (*(uint *)(*param_4 + -4) <= uVar1) {
+    uVar3 = 0x1c0;
+  }
+  return (ulong)uVar3;
+}
+
+
+[PCODE CALLIND @0x1f07d34] (register, 0x4000, 8) CALLIND (register, 0x4008, 8)
+[PCODE CALLIND @0x1f07d70] (register, 0x4000, 8) CALLIND (register, 0x4038, 8) , (register, 0x4028, 8) , (register, 0x4000, 8) , (register, 0x4008, 8) , (register, 0x4010, 4) , (register, 0x4018, 8) , (register, 0x4020, 8) , (register, 0x4028, 8)
+[PCODE CALLIND @0x1f07db4] (register, 0x4000, 4) CALLIND (register, 0x4030, 8) , (register, 0x4000, 8) , (register, 0x4008, 8) , (register, 0x4010, 4) , (register, 0x4018, 8) , (register, 0x4020, 8) , (register, 0x4028, 8)
+[PCODE CALLIND @0x1f07e18]  ---  CALLIND (register, 0x4030, 8) , (register, 0x4008, 8) , (register, 0x4000, 8) , (register, 0x40a8, 4) , (register, 0x4018, 8) , (register, 0x4028, 8) , (register, 0x4020, 8)
+
+========== 0x1f00470 ==========
+[FUNCTION] FUN_01f00470 entry=0x1f00470 bytes=672
+[XREF] 0x192d388 type=UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x192d464 type=UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2895224 type=UNCONDITIONAL_CALL caller=FUN_028951c0 @ 0x28951c0
+[XREF] 0x2895230 type=UNCONDITIONAL_CALL caller=FUN_028951c0 @ 0x28951c0
+[XREF] 0x2895340 type=UNCONDITIONAL_CALL caller=FUN_028951c0 @ 0x28951c0
+[XREFS_SHOWN] 5
+[C]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_01f00470(long param_1,undefined8 param_2,undefined8 param_3,undefined1 param_4)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  long *plVar3;
+  ulong uVar4;
+  long *plVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  code *pcVar8;
+  long lVar9;
+  long lVar10;
+  undefined1 auVar11 [16];
+  undefined8 uStack_58;
+  long *plStack_50;
+  ulong uStack_48;
+  undefined8 uStack_10;
+  ulong uStack_8;
+  
+  uStack_8 = ___stack_chk_guard;
+  func_0x01d88fe4();
+  lVar9 = *(long *)(param_1 + 8);
+  if ((*(long *)(lVar9 + 0xa0) == 0) && (lVar10 = *(long *)(lVar9 + 0x18), lVar10 != 0)) {
+    uStack_10 = func_0x01bb69b0(lVar10);
+    lVar1 = func_0x01b6ad2c(&uStack_10);
+    if (lVar10 == lVar1) {
+      *(undefined8 *)(lVar9 + 0xa0) = uStack_10;
+    }
+  }
+  if (uStack_8 == ___stack_chk_guard) {
+    return;
+  }
+  uVar4 = uStack_8;
+  auVar11 = func_0x008a12b0();
+  uStack_48 = ___stack_chk_guard;
+  lVar9 = func_0x01d89124();
+  if (lVar9 == 0) {
+    plVar3 = (long *)__cxa_allocate_exception(8);
+    func_0x0254b350(plVar3,0x7a);
+    uVar4 = __cxa_throw(plVar3,&UNK_033e45b0,&SUB_0254b54c);
+LAB_01f00648:
+    func_0x008a12b0(uVar4);
+  }
+  else {
+    uStack_58 = func_0x01bba00c();
+    func_0x01b6bdb8(&plStack_50,&uStack_58,0,0);
+    plVar5 = plStack_50;
+    if (plStack_50 == (long *)0x0) {
+      plVar3 = (long *)0x0;
+    }
+    else {
+      pcVar8 = *(code **)(*plStack_50 + 0x10);
+      uVar2 = func_0x01b546b0();
+      plVar3 = (long *)(*pcVar8)(plVar5,uVar2);
+      if (plVar3 == (long *)0x0) goto LAB_01f00694;
+      if (plStack_50 != (long *)0x0) {
+        (**(code **)(*plStack_50 + 0x30))();
+      }
+    }
+    lVar9 = (**(code **)(*plVar3 + 0x248))(plVar3,auVar11._8_8_,0);
+    if (lVar9 != 0) {
+      uVar4 = (**(code **)(*auVar11._0_8_ + 0x280))(auVar11._0_8_,lVar9,uVar4 & 0xff,param_4);
+      uVar4 = uVar4 & 0xffffffff;
+      (**(code **)(*plVar3 + 0x30))(plVar3);
+      if (uStack_48 == ___stack_chk_guard) {
+        return;
+      }
+      goto LAB_01f00648;
+    }
+  }
+  plVar5 = (long *)__cxa_allocate_exception(8);
+  func_0x0254b350(plVar5,0x1a);
+  uVar2 = __cxa_throw(plVar5,&UNK_033e45b0,&SUB_0254b54c);
+  (**(code **)(*plVar3 + 0x30))(plVar3);
+  _Unwind_Resume(uVar2);
+LAB_01f00694:
+  uVar2 = __cxa_allocate_exception(8);
+  uVar6 = (**(code **)(*plVar5 + 0x20))(plVar5);
+  uVar7 = func_0x01b546b0();
+  func_0x0252dbfc(uVar2,uVar6,uVar7);
+  uVar6 = __cxa_throw(uVar2,&UNK_033f5dd0,&DAT_0252ddd8);
+  do {
+    if (plStack_50 != (long *)0x0) {
+      (**(code **)(*plStack_50 + 0x30))();
+    }
+    uVar6 = _Unwind_Resume(uVar6);
+    __cxa_free_exception(uVar2);
+  } while( true );
+}
+
+
+[PCODE CALL @0x1f00494]  ---  CALL (ram, 0x1d88fe4, 8)
+[PCODE CALL @0x1f004d4] (register, 0x4000, 8) CALL (ram, 0x1bb69b0, 8) , (register, 0x40a8, 8)
+[PCODE CALL @0x1f004e4] (register, 0x4000, 8) CALL (ram, 0x1b6ad2c, 8) , (register, 0x4008, 8)
+[PCODE CALL @0x1f004fc] (VARIABLE, 0x0, 16) CALL (ram, 0x8a12b0, 8)
+[PCODE CALL @0x1f00538] (register, 0x4000, 8) CALL (ram, 0x1d89124, 8)
+[PCODE CALL @0x1f00540] (register, 0x4000, 8) CALL (ram, 0x1bba00c, 8)
+[PCODE CALL @0x1f00558]  ---  CALL (ram, 0x1b6bdb8, 8) , (unique, 0x23800, 8) , (unique, 0x23800, 8) , (const, 0x0, 8) , (const, 0x0, 8)
+[PCODE CALL @0x1f0056c] (register, 0x4000, 8) CALL (ram, 0x1b546b0, 8)
+[PCODE CALLIND @0x1f00578] (unique, 0x100001ba, 8) CALLIND (register, 0x4098, 8) , (unique, 0x1000017a, 8) , (register, 0x4000, 8)
+[PCODE CALLIND @0x1f00594]  ---  CALLIND (register, 0x4008, 8)
+[PCODE CALLIND @0x1f005ac] (register, 0x4000, 8) CALLIND (register, 0x4018, 8) , (register, 0x4098, 8) , (register, 0x4008, 8) , (const, 0x0, 8)
+[PCODE CALLIND @0x1f005cc] (register, 0x4000, 8) CALLIND (register, 0x4020, 8) , (register, 0x4000, 8) , (register, 0x4000, 8) , (register, 0x40c0, 8) , (register, 0x4018, 1)
+[PCODE CALLIND @0x1f005e0]  ---  CALLIND (register, 0x4008, 8) , (register, 0x4098, 8)
+[PCODE CALL @0x1f00620] (unique, 0x100001aa, 8) CALL (ram, 0x2a3f8fc, 8) , (const, 0x8, 8)
+[PCODE CALL @0x1f0062c]  ---  CALL (ram, 0x254b350, 8) , (register, 0x4000, 8) , (const, 0x7a, 8)
+[PCODE CALL @0x1f00644] (register, 0x4000, 8) CALL (ram, 0x2a40c24, 8) , (register, 0x4000, 8) , (unique, 0x1000014a, 8) , (unique, 0x1000013a, 8)
+[PCODE CALL @0x1f00648]  ---  CALL (ram, 0x8a12b0, 8) , (register, 0x4000, 8)
+[PCODE CALL @0x1f00650] (unique, 0x100001e2, 8) CALL (ram, 0x2a3f8fc, 8) , (const, 0x8, 8)
+[PCODE CALL @0x1f0065c]  ---  CALL (ram, 0x254b350, 8) , (register, 0x4000, 8) , (const, 0x1a, 8)
+[PCODE CALL @0x1f00674] (register, 0x4000, 8) CALL (ram, 0x2a40c24, 8) , (register, 0x4000, 8) , (unique, 0x10000152, 8) , (unique, 0x10000142, 8)
+[PCODE CALLIND @0x1f00688]  ---  CALLIND (register, 0x4008, 8) , (register, 0x4098, 8)
+[PCODE CALL @0x1f00690]  ---  CALL (ram, 0x2aa7000, 8) , (register, 0x4000, 8)
+[PCODE CALL @0x1f00698] (register, 0x4000, 8) CALL (ram, 0x2a3f8fc, 8) , (const, 0x8, 8)
+[PCODE CALLIND @0x1f006ac] (register, 0x4000, 8) CALLIND (register, 0x4008, 8) , (register, 0x40a8, 8)
+[PCODE CALL @0x1f006b4] (register, 0x4000, 8) CALL (ram, 0x1b546b0, 8)
+[PCODE CALL @0x1f006c4]  ---  CALL (ram, 0x252dbfc, 8) , (register, 0x4000, 8) , (register, 0x4000, 8) , (register, 0x4000, 8)
+[PCODE CALL @0x1f006dc] (register, 0x4000, 8) CALL (ram, 0x2a40c24, 8) , (register, 0x4000, 8) , (unique, 0x1000015a, 8) , (unique, 0x10000132, 8)
+[PCODE CALLIND @0x1f006f4]  ---  CALLIND (register, 0x4008, 8)
+[PCODE CALL @0x1f006fc] (register, 0x4000, 8) CALL (ram, 0x2aa7000, 8) , (register, 0x4098, 8)
+[PCODE CALL @0x1f00708]  ---  CALL (ram, 0x2a3f9f4, 8) , (register, 0x4000, 8)
+[CALLREF] 0x1f00494 -> 0x1d88fe4 <no-function>
+[CALLREF] 0x1f004d4 -> 0x1bb69b0 <no-function>
+[CALLREF] 0x1f004e4 -> 0x1b6ad2c <no-function>
+[CALLREF] 0x1f004fc -> 0x8a12b0 <no-function>
+[CALLREF] 0x1f00538 -> 0x1d89124 <no-function>
+[CALLREF] 0x1f00540 -> 0x1bba00c <no-function>
+[CALLREF] 0x1f00558 -> 0x1b6bdb8 <no-function>
+[CALLREF] 0x1f0056c -> 0x1b546b0 <no-function>
+[CALLREF] 0x1f00620 -> 0x2a3f8fc __cxa_allocate_exception @ 0x2a3f8fc
+[CALLREF] 0x1f0062c -> 0x254b350 <no-function>
+[CALLREF] 0x1f00644 -> 0x2a40c24 __cxa_throw @ 0x2a40c24
+[CALLREF] 0x1f00648 -> 0x8a12b0 <no-function>
+[CALLREF] 0x1f00650 -> 0x2a3f8fc __cxa_allocate_exception @ 0x2a3f8fc
+[CALLREF] 0x1f0065c -> 0x254b350 <no-function>
+[CALLREF] 0x1f00674 -> 0x2a40c24 __cxa_throw @ 0x2a40c24
+[CALLREF] 0x1f00690 -> 0x2aa7000 _Unwind_Resume @ 0x2aa7000
+[CALLREF] 0x1f00698 -> 0x2a3f8fc __cxa_allocate_exception @ 0x2a3f8fc
+[CALLREF] 0x1f006b4 -> 0x1b546b0 <no-function>
+[CALLREF] 0x1f006c4 -> 0x252dbfc <no-function>
+[CALLREF] 0x1f006dc -> 0x2a40c24 __cxa_throw @ 0x2a40c24
+[CALLREF] 0x1f006fc -> 0x2aa7000 _Unwind_Resume @ 0x2aa7000
+[CALLREF] 0x1f00708 -> 0x2a3f9f4 __cxa_free_exception @ 0x2a3f9f4
+
+========== 0x1f7fcb4 ==========
+[FUNCTION] FUN_01f7fcb4 entry=0x1f7fcb4 bytes=68
+[XREF] 0x28952c8 type=UNCONDITIONAL_CALL caller=FUN_028951c0 @ 0x28951c0
+[XREFS_SHOWN] 1
+[C]
+
+void FUN_01f7fcb4(undefined8 param_1,long param_2)
+
+{
+  func_0x01856ca0(param_2,1,1);
+  (**(code **)(**(long **)(param_2 + 8) + 0x110))(param_1,*(long **)(param_2 + 8));
+  return;
+}
+
+
+[PCODE CALL @0x1f7fcd0]  ---  CALL (ram, 0x1856ca0, 8) , (register, 0x4000, 8) , (const, 0x1, 8) , (const, 0x1, 8)
+[PCODE CALLIND @0x1f7fce8]  ---  CALLIND (register, 0x4008, 8) , (register, 0x5000, 8) , (register, 0x4008, 8)
+[CALLREF] 0x1f7fcd0 -> 0x1856ca0 <no-function>
+
+========== 0x1f7fc80 ==========
+[FUNCTION] FUN_01f7fc80 entry=0x1f7fc80 bytes=52
+[XREF] 0x2895290 type=UNCONDITIONAL_CALL caller=FUN_028951c0 @ 0x28951c0
+[XREFS_SHOWN] 1
+[C]
+
+void FUN_01f7fc80(long param_1)
+
+{
+  func_0x01d88fe4();
+  (**(code **)(**(long **)(param_1 + 8) + 0x108))(*(long **)(param_1 + 8));
+  return;
+}
+
+
+[PCODE CALL @0x1f7fc90]  ---  CALL (ram, 0x1d88fe4, 8)
+[PCODE CALLIND @0x1f7fca4]  ---  CALLIND (register, 0x4008, 8) , (register, 0x4008, 8)
+[CALLREF] 0x1f7fc90 -> 0x1d88fe4 <no-function>
+
+========== 0x1e8c108 ==========
+[FUNCTION] FUN_01e8c108 entry=0x1e8c108 bytes=52
+[XREF] 0x2895458 type=UNCONDITIONAL_CALL caller=FUN_028951c0 @ 0x28951c0
+[XREFS_SHOWN] 1
+[C]
+
+void FUN_01e8c108(long param_1)
+
+{
+  func_0x01d88fe4();
+  (**(code **)(**(long **)(param_1 + 8) + 0x108))(*(long **)(param_1 + 8));
+  return;
+}
+
+
+[PCODE CALL @0x1e8c118]  ---  CALL (ram, 0x1d88fe4, 8)
+[PCODE CALLIND @0x1e8c12c]  ---  CALLIND (register, 0x4008, 8) , (register, 0x4008, 8)
+[CALLREF] 0x1e8c118 -> 0x1d88fe4 <no-function>
+
+========== 0x1e8c13c ==========
+[FUNCTION] FUN_01e8c13c entry=0x1e8c13c bytes=68
+[XREF] 0x28954b0 type=UNCONDITIONAL_CALL caller=FUN_028951c0 @ 0x28951c0
+[XREFS_SHOWN] 1
+[C]
+
+void FUN_01e8c13c(undefined8 param_1,long param_2)
+
+{
+  func_0x01856ca0(param_2,1,1);
+  (**(code **)(**(long **)(param_2 + 8) + 0x110))(param_1,*(long **)(param_2 + 8));
+  return;
+}
+
+
+[PCODE CALL @0x1e8c158]  ---  CALL (ram, 0x1856ca0, 8) , (register, 0x4000, 8) , (const, 0x1, 8) , (const, 0x1, 8)
+[PCODE CALLIND @0x1e8c170]  ---  CALLIND (register, 0x4008, 8) , (register, 0x5000, 8) , (register, 0x4008, 8)
+[CALLREF] 0x1e8c158 -> 0x1856ca0 <no-function>
+
+========== 0x1e61360 ==========
+[FUNCTION] FUN_01e61360 entry=0x1e61360 bytes=40
+[XREF] 0x2036934 type=UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2895578 type=UNCONDITIONAL_CALL caller=FUN_028951c0 @ 0x28951c0
+[XREFS_SHOWN] 2
+[C]
+
+undefined1  [16] FUN_01e61360(long param_1)
+
+{
+  undefined1 auVar1 [16];
+  
+  func_0x01d88fe4();
+  auVar1._0_8_ = *(ulong *)(*(long *)(param_1 + 8) + 0x178);
+  auVar1._8_8_ = 0;
+  return auVar1;
+}
+
+
+[PCODE CALL @0x1e61370]  ---  CALL (ram, 0x1d88fe4, 8)
+[CALLREF] 0x1e61370 -> 0x1d88fe4 <no-function>
+
+========== 0x1e8c108 ==========
+[ALREADY-DUMPED] FUN_01e8c108
+
+========== 0x1e613c0 ==========
+[FUNCTION] FUN_01e613c0 entry=0x1e613c0 bytes=76
+[XREF] 0x288ce48 type=UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x288d7cc type=UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28c1370 type=UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28c14e4 type=UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x28c166c type=UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x2036948 type=UNCONDITIONAL_CALL caller=<no-function>
+[XREFS_SHOWN] 6
+[C]
+
+undefined8 * FUN_01e613c0(undefined8 *param_1,long param_2)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  undefined8 uVar3;
+  
+  func_0x01d88fe4();
+  lVar2 = *(long *)(param_2 + 8);
+  uVar3 = *(undefined8 *)(lVar2 + 0x168);
+  uVar1 = *(undefined8 *)(lVar2 + 0x170);
+  *param_1 = *(undefined8 *)(lVar2 + 0x160);
+  param_1[1] = uVar3;
+  param_1[2] = uVar1;
+  return param_1;
+}
+
+
+[PCODE CALL @0x1e613d4]  ---  CALL (ram, 0x1d88fe4, 8)
+[CALLREF] 0x1e613d4 -> 0x1d88fe4 <no-function>
+
 ========== 0x288b5fc ==========
 [FUNCTION] FUN_0288b5fc entry=0x288b5fc bytes=440
 [XREFS_SHOWN] 0
@@ -1440,7 +1814,7 @@ void FUN_0288cde0(undefined8 param_1,undefined8 param_2,undefined8 *param_3,char
   long lStack_8;
   
   lStack_8 = ___stack_chk_guard;
-  func_0x01e613c0(auStack_40,*param_3);
+  FUN_01e613c0(auStack_40,*param_3);
   func_0x026dc288(param_6,auStack_a0,auStack_40,0);
   cVar4 = (**(code **)(*(long *)*param_3 + 0x450))((long *)*param_3);
   if ((cVar4 != '\0') && (iVar5 = func_0x028897f0(param_2,*param_3), iVar5 != 0)) goto LAB_0288cf14;
@@ -1741,7 +2115,7 @@ LAB_0288cf14:
 [PCODE CALL @0x288d680]  ---  CALL (ram, 0x1d88c60, 8) , (unique, 0x23800, 8)
 [PCODE CALL @0x288d688]  ---  CALL (ram, 0x288a08c, 8) , (unique, 0x23800, 8)
 [PCODE CALL @0x288d690] (register, 0x4000, 8) CALL (ram, 0x2aa7000, 8) , (register, 0x4098, 8)
-[CALLREF] 0x288ce48 -> 0x1e613c0 <no-function>
+[CALLREF] 0x288ce48 -> 0x1e613c0 FUN_01e613c0 @ 0x1e613c0
 [CALLREF] 0x288ce5c -> 0x26dc288 <no-function>
 [CALLREF] 0x288ce84 -> 0x28897f0 <no-function>
 [CALLREF] 0x288ce90 -> 0x28c0b78 <no-function>
@@ -1871,7 +2245,7 @@ void FUN_0288d6a8(undefined8 param_1,long *param_2,char *param_3,long *param_4,c
             uStack_60 = 0;
             uStack_68 = 0;
             uStack_70 = 0;
-            func_0x01e613c0(&uStack_58,param_2);
+            FUN_01e613c0(&uStack_58,param_2);
             cVar1 = func_0x026dc288(lVar10 + (long)(int)uVar9 * 0x18,&uStack_70,&uStack_58,0);
             if (cVar1 == '\0') {
               uVar7 = 5;
@@ -2021,7 +2395,7 @@ LAB_0288d8ac:
 [CALLREF] 0x288d720 -> 0x28c0ca0 <no-function>
 [CALLREF] 0x288d734 -> 0x28c10a8 <no-function>
 [CALLREF] 0x288d77c -> 0x1e62504 <no-function>
-[CALLREF] 0x288d7cc -> 0x1e613c0 <no-function>
+[CALLREF] 0x288d7cc -> 0x1e613c0 FUN_01e613c0 @ 0x1e613c0
 [CALLREF] 0x288d7e0 -> 0x26dc288 <no-function>
 [CALLREF] 0x288d840 -> 0x22799f0 <no-function>
 [CALLREF] 0x288d850 -> 0x2a1d43c <no-function>
@@ -3221,7 +3595,7 @@ LAB_01869aec:
 [XREF] 0x193b110 type=UNCONDITIONAL_CALL caller=<no-function>
 [XREF] 0x193b198 type=UNCONDITIONAL_CALL caller=<no-function>
 [XREF] 0x19b6c40 type=UNCONDITIONAL_CALL caller=<no-function>
-[XREF] 0x1f00494 type=UNCONDITIONAL_CALL caller=<no-function>
+[XREF] 0x1f00494 type=UNCONDITIONAL_CALL caller=FUN_01f00470 @ 0x1f00470
 [XREF] 0x117d740 type=UNCONDITIONAL_CALL caller=<no-function>
 [XREF] 0x1174750 type=UNCONDITIONAL_CALL caller=<no-function>
 [XREF] 0x1185b08 type=UNCONDITIONAL_CALL caller=<no-function>
@@ -11988,5 +12362,5 @@ LAB_01e129a4:
 [CALLREF] 0x1e12b5c -> 0x8a12b0 <no-function>
 [CALLREF] 0x1e12b68 -> 0x2a3f9f4 __cxa_free_exception @ 0x2a3f9f4
 
-UNIQUE_FUNCTIONS=62
+UNIQUE_FUNCTIONS=71
 [END]
