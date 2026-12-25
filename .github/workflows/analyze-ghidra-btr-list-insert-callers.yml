@@ -90,6 +90,12 @@ jobs:
                   while(ii.hasNext()){Instruction ins=ii.next();if(ins.getAddress().compareTo(hi)>0)break;out.println("[INSN] "+hx(ins.getAddress())+" "+ins);}
                 }
                 out.println("\n===== BLOCKTABLE RECORD LIST METHODS =====");
+                dumpFunction(toAddr(0x29efeacL),dc,out);
+                dumpFunction(toAddr(0x2792d50L),dc,out);
+                dumpFunction(toAddr(0x2792ea8L),dc,out);
+                dumpFunction(toAddr(0x2793400L),dc,out);
+                dumpFunction(toAddr(0x2793504L),dc,out);
+                dumpFunction(toAddr(0x27936f0L),dc,out);
                 dumpFunction(toAddr(0x1845ca4L),dc,out);
                 dumpFunction(toAddr(0x18452fcL),dc,out);
                 out.println("[END]");
