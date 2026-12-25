@@ -1,0 +1,137 @@
+name: Ghidra IcGePolyline2d Targeted Decompile
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-icge-polyline.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Java and archive tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          GHIDRA_DIR="$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)"
+          echo "GHIDRA_DIR=$GHIDRA_DIR" >> "$GITHUB_ENV"
+      - name: Create forced targeted decompiler
+        run: |
+          cat > ghidra_scripts/IcGePolylineTargeted.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class IcGePolylineTargeted extends GhidraScript {
+            private String hx(Address a) { return "0x"+a.toString().replaceFirst("^0+","").toLowerCase(); }
+            private void dump(PrintWriter out, long value, String label, DecompInterface dc) throws Exception {
+              Address a=toAddr(value);
+              out.println("\n===== TARGET "+hx(a)+" "+label+" =====");
+              Function f=getFunctionAt(a);
+              if(f==null) f=getFunctionContaining(a);
+              if(f==null) {
+                try { currentProgram.getListing().clearCodeUnits(a,a.add(0x180),false); } catch(Exception ignored) {}
+                boolean ok=false;
+                try { ok=disassemble(a); } catch(Exception ex) { out.println("[DISASSEMBLE-ERROR] "+ex); }
+                out.println("[FORCED-DISASSEMBLE] ok="+ok+" instruction="+getInstructionAt(a));
+                try { f=createFunction(a,null); } catch(Exception ex) { out.println("[CREATE-ERROR] "+ex); }
+              }
+              if(f==null) { out.println("[NO-FUNCTION]"); return; }
+              out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" size="+f.getBody().getNumAddresses());
+              DecompileResults dr=dc.decompileFunction(f,50,monitor);
+              if(dr==null || !dr.decompileCompleted() || dr.getHighFunction()==null) {
+                out.println("[DECOMPILE-ERROR] "+(dr==null?"null":dr.getErrorMessage())); return;
+              }
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+              while(it.hasNext()) {
+                PcodeOp op=it.next();
+                if(op.getOpcode()==PcodeOp.CALL || op.getOpcode()==PcodeOp.CALLIND ||
+                   op.getOpcode()==PcodeOp.LOAD || op.getOpcode()==PcodeOp.STORE ||
+                   op.getOpcode()==PcodeOp.PTRADD || op.getOpcode()==PcodeOp.INT_ADD ||
+                   op.getOpcode()==PcodeOp.MULTIEQUAL) {
+                  out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);
+                }
+              }
+            }
+            public void run() throws Exception {
+              long[] targets={
+                0x81e118L,0x821d78L,0x826e4cL,0x82684cL,0x8210ccL,0x822d00L,
+                0x844278L,0x820f90L,0x820f6cL,0x822da4L,0x820f68L,0x8437ccL,
+                0x8491a4L,0x844c24L,0x824460L,0x8200f8L,0x820168L,0x855214L,
+                0x849270L,0x884dc0L,0x8010c8L,0x84c090L,0x84c0bcL,0x82287cL,
+                0x824df0L,0x825698L,0x824fb4L,0x884ca0L,0x884d30L,0x823624L,
+                0x824ab4L,0x8868c0L,0x8224d4L,0x822a38L,0x8868dcL,0x886538L,
+                0x82422cL,0x823c10L,0x826d14L,0x84e190L,0x8858d0L,0x825b6cL,
+                0x885058L,0x886efcL,0x855084L,0x82b828L,0x823a48L,0x81e1e0L,
+                0x81e254L,0x81e2e4L,0x8251e4L,0x81e1c8L,0x8269b8L,0x8490d8L,
+                0x82c3f8L,0x81de4cL,0x81e198L,0x9396c8L,0x939798L,0x937b60L,
+                0x935290L,0x8af0a8L,0x8af958L,0x8af974L,0x8af990L,0x8af9acL,
+                0x8af9c8L,0x8afa1cL,
+                0x2740570L,0x27409f0L,0x2740af4L,0x27418a4L,0x27419b8L,
+                0x2742140L,0x2743178L,0x274d67cL,0x2748f48L,0x274ea00L,
+                0x2744518L,0x2745494L,0x2744d58L,0x2744c28L
+              };
+              DecompInterface dc=new DecompInterface(); dc.setOptions(new DecompileOptions());
+              dc.toggleCCode(true); dc.toggleSyntaxTree(true); dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))) {
+                out.println("Forced targeted Ghidra decompilation of IcGePolyline2d, its containers, and PlineJig callers.");
+                int n=0;
+                for(long a:targets) { monitor.checkCancelled(); dump(out,a,"target-"+(n++),dc); }
+                out.println("\nTARGET_COUNT="+n);
+              } finally { dc.dispose(); }
+            }
+          }
+          JAVA
+      - name: Run targeted Ghidra decompilation
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project IcGePolylineTrace \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript IcGePolylineTargeted.java "$GITHUB_WORKSPACE/analysis-output/icge-polyline-ghidra-decompiled.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/icge-polyline-ghidra.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/icge-polyline-ghidra-script.log"
+          test -s analysis-output/icge-polyline-ghidra-decompiled.txt
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/icge-polyline-ghidra-decompiled.txt analysis-output/icge-polyline-ghidra.log analysis-output/icge-polyline-ghidra-script.log
+          git commit -m "Decompile IcGePolyline2d and PlineJig targets" || echo "No report changes"
+          git push
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: icge-polyline-ghidra-decompiled
+          path: |
+            analysis-output/icge-polyline-ghidra-decompiled.txt
+            analysis-output/icge-polyline-ghidra.log
+            analysis-output/icge-polyline-ghidra-script.log
+          retention-days: 14
