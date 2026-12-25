@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-entity-append-trace-v2
+  group: ghidra-entity-append-trace-v3
   cancel-in-progress: false
 
 jobs:
@@ -216,7 +216,7 @@ jobs:
                   try{disassemble(a);}catch(Exception ex){out.println("[SPLIT_DISASM_ERR] "+hx(a)+" "+ex);}
                   Function fresh=currentProgram.getFunctionManager().getFunctionAt(a);
                   if(fresh==null){try{fresh=createFunction(a,null);}catch(Exception ex){out.println("[SPLIT_CREATE_ERR] "+hx(a)+" "+ex);}}
-                  if(fresh!=null){out.println("\n===== SPLIT_FUNCTION "+hx(a)+" entry="+hx(fresh.getEntryPoint())+" =====");dump(v,dc,out,seen);}
+                  if(fresh!=null){out.println("\n===== SPLIT_FUNCTION "+hx(a)+" entry="+hx(fresh.getEntryPoint())+" =====");dump(fresh,dc,out,seen);}
                   else{out.println("[SPLIT_NO_FUNCTION] "+hx(a)+" instruction="+getInstructionAt(a));}
                 }
                 out.println("\nUNIQUE_FUNCTIONS_DECOMPILED="+seen.size());
@@ -228,13 +228,13 @@ jobs:
       - name: Run focused entity append trace
         run: |
           mkdir -p /tmp/ghidra-project
-          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project EntityAppendTrace             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript EntityAppendTrace.java "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" "$GITHUB_WORKSPACE/analysis-output/entity-append-xref-trace.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/entity-append-xref.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/entity-append-xref-script.log"
-          test -s analysis-output/entity-append-xref-trace.txt
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project EntityAppendTrace             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript EntityAppendTrace.java "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" "$GITHUB_WORKSPACE/analysis-output/entity-append-xref-trace-${GITHUB_RUN_ID}.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/entity-append-xref-${GITHUB_RUN_ID}.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/entity-append-xref-script-${GITHUB_RUN_ID}.log"
+          test -s analysis-output/entity-append-xref-trace-${GITHUB_RUN_ID}.txt
       - name: Publish focused trace
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/entity-append-xref-trace.txt analysis-output/entity-append-xref.log analysis-output/entity-append-xref-script.log
+          git add analysis-output/entity-append-xref-trace-${GITHUB_RUN_ID}.txt analysis-output/entity-append-xref-${GITHUB_RUN_ID}.log analysis-output/entity-append-xref-script-${GITHUB_RUN_ID}.log
           git commit -m "Publish focused entity append trace" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
@@ -250,7 +250,7 @@ jobs:
         with:
           name: polyline-entity-append-xref-trace
           path: |
-            analysis-output/entity-append-xref-trace.txt
-            analysis-output/entity-append-xref.log
-            analysis-output/entity-append-xref-script.log
+            analysis-output/entity-append-xref-trace-${{ github.run_id }}.txt
+            analysis-output/entity-append-xref-${{ github.run_id }}.log
+            analysis-output/entity-append-xref-script-${{ github.run_id }}.log
           retention-days: 14
