@@ -1,0 +1,175 @@
+name: Ghidra Polyline to BlockRecord Database Call Graph
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-polyline-db-callgraph.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-polyline-db-callgraph
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create full-analysis call graph script
+        run: |
+          cat > ghidra_scripts/PolylineDbCallGraph.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class PolylineDbCallGraph extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function at(long x){Address a=toAddr(x);Function f=getFunctionAt(a);return f!=null?f:getFunctionContaining(a);}
+            private void dump(Function f,DecompInterface dc,PrintWriter out,Set<String> done)throws Exception{
+              if(f==null)return;
+              String key=f.getEntryPoint().toString();
+              if(!done.add(key)){out.println("[ALREADY] "+hx(f.getEntryPoint()));return;}
+              out.println("\n===== FUNCTION "+hx(f.getEntryPoint())+" "+f.getName()+" bytes="+f.getBody().getNumAddresses()+" =====");
+              DecompileResults dr=dc.decompileFunction(f,90,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE_ERROR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              Iterator<PcodeOpAST> pi=dr.getHighFunction().getPcodeOps();
+              while(pi.hasNext()){
+                PcodeOp op=pi.next();
+                if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)
+                  out.println("[PCODE_"+op.getMnemonic()+"] "+hx(op.getSeqnum().getTarget())+" "+op);
+              }
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){
+                Instruction ins=ii.next();
+                if(ins.getFlowType()!=null&&ins.getFlowType().isCall())
+                  for(Address to:ins.getFlows())out.println("[DIRECT_CALL] "+hx(ins.getAddress())+" -> "+hx(to));
+              }
+            }
+            private void refs(Function target,DecompInterface dc,PrintWriter out,Set<String> done,Set<Function> callers)throws Exception{
+              if(target==null)return;
+              out.println("\n===== XREF TARGET "+hx(target.getEntryPoint())+" "+target.getName()+" =====");
+              ReferenceIterator it=currentProgram.getReferenceManager().getReferencesTo(target.getEntryPoint());
+              int n=0;
+              while(it.hasNext()&&n++<500){
+                Reference r=it.next(); Function caller=getFunctionContaining(r.getFromAddress());
+                out.println("[XREF] "+hx(r.getFromAddress())+" -> "+hx(target.getEntryPoint())+" type="+r.getReferenceType()+" caller="+(caller==null?"NONE":caller.getName()+"@"+hx(caller.getEntryPoint())));
+                if(caller!=null)callers.add(caller);
+              }
+            }
+            public void run()throws Exception{
+              long[] seeds={
+                // PlineJig / command lifecycle / Finish candidates
+                0x274096cL,0x27409f0L,0x2740af4L,0x2740e50L,0x27418a4L,0x27419b8L,
+                0x2742550L,0x2744058L,0x274486cL,0x2743ee0L,0x27447a8L,0x2744d58L,
+                0x2745494L,0x2744c28L,0x2744518L,0x2745738L,0x27450d0L,0x2743594L,
+                0x274ea00L,0x2740570L,0x24875a4L,0x245ab34L,0x2748f48L,0x2748fbcL,
+                0x27495acL,0x273875cL,0x2743178L,
+                // LineJig control path for comparison
+                0x273ff90L,0x2740374L,0x273f084L,0x273f6b0L,0x273f3fcL,0x273f504L,
+                0x273f29cL,0x273f8bcL,
+                // OdDbPolyline vtable methods
+                0x1f387bcL,0x1f38834L,0x1f386e0L,0x1f38150L,0x1f36800L,
+                // BTR / Database implementation candidate methods
+                0x20366b4L,0x203c018L,0x2037488L,0x2037748L,0x2037cc0L,
+                0x20371dcL,0x2037a04L,0x2037f7cL,0x2038240L,0x20384fcL,
+                0x20387b8L,0x2038a94L,0x2038d70L,0x203902cL,0x20392f8L,
+                0x20395a4L,0x2039860L,0x2039b0cL,0x2039e48L,
+                0x1837058L,0x1837060L,0x1837068L,0x183706cL,0x1837074L,0x1837080L,
+                0x18452fcL,0x1845ca4L,0x1848bf0L,0x184b410L,0x184efe8L,
+                0x18972bcL,0x1897440L,0x1897670L,0x1897a5cL,0x18981e8L,0x189ba10L,
+                0x1a3cba0L,0x1a3ca88L,0x1a3caccL,0x1b9a464L,0x1b9e120L,
+                0x207b468L,0x207b4d4L,0x207b504L,0x1f3aa30L
+              };
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("FULL ANALYSIS XREF/CALL GRAPH. Import is intentionally run WITHOUT -noanalysis.");
+                out.println("Target question: does a PlineJig Finish path reach a persistent OdDbBlockTableRecord/Database entity insertion?");
+                LinkedHashSet<Function> targets=new LinkedHashSet<>(),callers=new LinkedHashSet<>();
+                for(long x:seeds){Function f=at(x);out.println("[SEED] "+hx(toAddr(x))+" => "+(f==null?"NO_FUNCTION":f.getName()+"@"+hx(f.getEntryPoint())));if(f!=null)targets.add(f);}
+                Set<String> dumped=new LinkedHashSet<>();
+                for(Function f:targets){monitor.checkCancelled();dump(f,dc,out,dumped);refs(f,dc,out,dumped,callers);}
+                out.println("\n===== FIRST-LEVEL CALLERS ("+callers.size()+") =====");
+                for(Function f:callers){monitor.checkCancelled();dump(f,dc,out,dumped);}
+                LinkedHashSet<Function> second=new LinkedHashSet<>();
+                for(Function f:callers){
+                  ReferenceIterator ri=currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());int n=0;
+                  while(ri.hasNext()&&n++<100){Reference r=ri.next();Function p=getFunctionContaining(r.getFromAddress());if(p!=null&&!callers.contains(p)&&!targets.contains(p))second.add(p);}
+                }
+                out.println("\n===== SECOND-LEVEL CALLERS ("+second.size()+") =====");
+                int limit=0;for(Function f:second){if(limit++>=180)break;monitor.checkCancelled();dump(f,dc,out,dumped);}
+                out.println("\n===== SUMMARY =====");
+                out.println("seed_functions="+targets.size());
+                out.println("first_level_callers="+callers.size());
+                out.println("second_level_callers="+second.size());
+                out.println("unique_functions_decompiled="+dumped.size());
+                out.println("IMPORTANT: XREF to a virtual method entry may be absent when callers use indirect vtable dispatch. Such indirect calls are recorded as CALLIND and must be matched to receiver/vtable evidence; absence of XREF is not proof of no call.");
+                out.println("[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run Ghidra full analysis and call graph
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project PolylineDbCallGraph \
+            -import extracted/libgstarcadmc.so \
+            -analysisTimeoutPerFile 1800 \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript PolylineDbCallGraph.java "$GITHUB_WORKSPACE/analysis-output/polyline-db-callgraph-${GITHUB_RUN_ID}.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/polyline-db-callgraph-${GITHUB_RUN_ID}.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-db-callgraph-script-${GITHUB_RUN_ID}.log"
+          test -s "analysis-output/polyline-db-callgraph-${GITHUB_RUN_ID}.txt"
+      - name: Publish report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "analysis-output/polyline-db-callgraph-${GITHUB_RUN_ID}.txt" "analysis-output/polyline-db-callgraph-${GITHUB_RUN_ID}.log" "analysis-output/polyline-db-callgraph-script-${GITHUB_RUN_ID}.log" || true
+          git commit -m "Publish full polyline database call graph" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 3))
+          done
+      - name: Upload call graph report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: polyline-db-callgraph-${{ github.run_id }}
+          path: |
+            analysis-output/polyline-db-callgraph-${{ github.run_id }}.txt
+            analysis-output/polyline-db-callgraph-${{ github.run_id }}.log
+            analysis-output/polyline-db-callgraph-script-${{ github.run_id }}.log
+          retention-days: 14
