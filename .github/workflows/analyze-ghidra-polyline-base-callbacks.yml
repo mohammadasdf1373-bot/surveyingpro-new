@@ -1,0 +1,142 @@
+name: Ghidra Polyline and Line Base Callback Trace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-polyline-base-callbacks.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-polyline-base-callbacks
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          GHIDRA_DIR="$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)"
+          echo "GHIDRA_DIR=$GHIDRA_DIR" >> "$GITHUB_ENV"
+      - name: Create callback decompiler
+        run: |
+          cat > ghidra_scripts/PolylineBaseCallbacks.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class PolylineBaseCallbacks extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function fn(Address a){Function f=getFunctionAt(a);return f==null?getFunctionContaining(a):f;}
+            private String fname(Address a){Function f=fn(a);return f==null?"<no-function>":f.getName()+" @ "+hx(f.getEntryPoint());}
+            private Function ensure(Address a,PrintWriter out)throws Exception{
+              Function f=fn(a);
+              if(f==null){try{disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+hx(a)+" "+e);}
+                f=fn(a);if(f==null)try{f=createFunction(a,null);}catch(Exception e){out.println("[CREATE-ERR] "+hx(a)+" "+e);}}
+              return f;
+            }
+            private void dump(long v,DecompInterface dc,PrintWriter out,Set<String> seen)throws Exception{
+              Address a=toAddr(v);Function f=ensure(a,out);
+              out.println("\n========== "+hx(a)+" ==========");
+              if(f==null){out.println("[NO-FUNCTION]");return;}
+              out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" bytes="+f.getBody().getNumAddresses());
+              ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());
+              int n=0;while(refs.hasNext()&&n<100){Reference r=refs.next();Address from=r.getFromAddress();out.println("[XREF] "+hx(from)+" type="+r.getReferenceType()+" caller="+fname(from));n++;}
+              out.println("[XREFS_SHOWN] "+n);
+              if(!seen.add(f.getEntryPoint().toString())){out.println("[ALREADY_DUMPED]");return;}
+              DecompileResults dr=dc.decompileFunction(f,45,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+              while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to)+" "+fname(to));}
+            }
+            public void run()throws Exception{
+              long[] targets={
+                0x2897270L,0x2893240L,0x2893248L,0x2893250L,0x289329cL,0x2893224L,0x2893234L,
+                0x289727cL,0x2897284L,0x289728cL,0x2897294L,0x289729cL,0x28972a4L,0x28972acL,
+                0x28972b4L,0x28972bcL,0x28972c4L,0x28972ccL,0x28972d4L,0x28972dcL,0x28972e4L,
+                0x26df488L,0x26df490L,0x26df498L,0x26f0c44L,0x26f0c4cL,0x26f0c54L,0x26f0c5cL,0x26f0c64L,
+                0x27409f0L,0x27418a4L,0x274096cL,0x27419b8L,0x2740af4L,0x2742550L,0x2740a40L,
+                0x27418fcL,0x2740f80L,0x2743dccL,0x2743ed8L,0x2741274L,0x274127cL,0x2740b20L,
+                0x2741f20L,0x2742ee0L,0x2740f88L,0x2740964L,0x2743f5cL,0x2744cbcL,0x2743ee8L,
+                0x2743fa0L,0x274477cL,0x2745d0cL,0x2745540L,0x274556cL,0x2745520L,0x2745528L,
+                0x2745c44L,0x2745c74L,0x2745c5cL,0x2745c8cL,0x274583cL,0x2745ca4L,0x2745530L,
+                0x2745538L,0x2745948L,0x2746378L,0x2746388L,0x2746310L,0x27463b8L,0x2746308L,
+                0x273f6b0L,0x273f3fcL,0x273f29cL,0x273f504L,0x273f084L,0x273f744L,0x273ff90L,
+                0x2740084L,0x273f8bcL,0x273f0fcL,0x273f8c4L,0x273f08cL,0x273f140L,0x273f4d8L
+              };
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("Polyline/Line base callback trace. Targets come from McEdPlineCmd, PlineJig and LineJig vtable slots; shared framework targets are included to classify Finish/Close/Cancel callbacks.");
+                out.println("Target_count="+targets.length);
+                Set<String> seen=new LinkedHashSet<>();
+                for(long v:targets){monitor.checkCancelled();dump(v,dc,out,seen);}
+                out.println("\nUNIQUE_FUNCTIONS="+seen.size());
+                out.println("[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run callback decompilation
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project PolylineBaseCallbacks \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript PolylineBaseCallbacks.java "$GITHUB_WORKSPACE/analysis-output/polyline-base-callbacks-trace.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/polyline-base-callbacks.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-base-callbacks-script.log"
+          test -s analysis-output/polyline-base-callbacks-trace.txt
+      - name: Publish callback report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/polyline-base-callbacks-trace.txt analysis-output/polyline-base-callbacks.log analysis-output/polyline-base-callbacks-script.log
+          git commit -m "Trace polyline and line base callbacks" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main && break
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            git rebase --abort || true
+            git fetch origin main
+            sleep $((attempt * 2))
+          done
+          git push
+      - name: Upload callback artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: polyline-line-base-callback-trace
+          path: |
+            analysis-output/polyline-base-callbacks-trace.txt
+            analysis-output/polyline-base-callbacks.log
+            analysis-output/polyline-base-callbacks-script.log
+          retention-days: 14
