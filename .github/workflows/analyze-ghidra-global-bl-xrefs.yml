@@ -1,0 +1,145 @@
+name: Ghidra Global Direct BL Xrefs to Database and Polyline Methods
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-global-bl-xrefs.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-global-bl-xrefs
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create whole-text direct-call scanner
+        run: |
+          cat > ghidra_scripts/GlobalDbBlXrefs.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.listing.*;
+          import java.io.*;
+          import java.util.*;
+          import java.util.regex.*;
+
+          public class GlobalDbBlXrefs extends GhidraScript {
+            private String hx(long v){return "0x"+Long.toHexString(v);}
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            public void run() throws Exception {
+              String mapPath=getScriptArgs()[0], outPath=getScriptArgs()[1];
+              String map=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(mapPath)),"UTF-8");
+              Set<Long> targets=new TreeSet<>();
+              String active="";
+              String[] wanted={"OdDbPolyline","OdDbBlockTableRecord","OdDbDatabase",
+                "OdDbDatabaseHelper","OdGiPolylineImplForDbPolyline"};
+              Pattern p=Pattern.compile("slot 0x([0-9a-fA-F]+) -> code 0x([0-9a-fA-F]+)");
+              for(String line:map.split("\\r?\\n")){
+                if(line.startsWith("### ")) active=line.substring(4).split(" ")[0];
+                boolean match=false;
+                for(String w:wanted) if(active.contains(w)){match=true;break;}
+                if(match){Matcher m=p.matcher(line);if(m.find()){long v=Long.parseUnsignedLong(m.group(2),16);if(v!=0)targets.add(v);}}
+              }
+              long[] extra={0x1a3c660L,0x1a3c670L,0x1a582b4L,0x1a58334L,
+                0x1f38150L,0x1f387bcL,0x1f386e0L,0x1f36800L,
+                0x2740ca8L,0x278b258L,0x2795b50L,0x27c8470L,
+                0x2740570L,0x2743178L,0x2742140L,0x2744518L,0x2745494L};
+              for(long v:extra)targets.add(v);
+              MemoryBlock[] blocks=currentProgram.getMemory().getBlocks();
+              long bytesScanned=0, blCount=0;
+              List<String> hits=new ArrayList<>();
+              for(MemoryBlock block:blocks){
+                if(!block.isExecute())continue;
+                long size=block.getSize();
+                if(size<=0||size>Integer.MAX_VALUE)continue;
+                byte[] data=new byte[(int)size];
+                currentProgram.getMemory().getBytes(block.getStart(),data);
+                bytesScanned+=size;
+                long base=block.getStart().getOffset();
+                for(int i=0;i+4<=data.length;i+=4){
+                  int word=(data[i]&255)|((data[i+1]&255)<<8)|((data[i+2]&255)<<16)|((data[i+3]&255)<<24);
+                  if((word&0xfc000000)!=0x94000000)continue;
+                  blCount++;
+                  long imm=word&0x03ffffffL;
+                  if((imm&0x02000000L)!=0)imm|=~0x03ffffffL;
+                  long dest=base+i+(imm<<2);
+                  if(!targets.contains(dest))continue;
+                  Address call=toAddr(base+i);
+                  Function f=getFunctionContaining(call);
+                  String fn=f==null?"<function-not-defined>":f.getName()+"@"+hx(f.getEntryPoint());
+                  hits.add("[BL_XREF] target="+hx(dest)+" callsite="+hx(call)+" caller="+fn+
+                    " block="+block.getName());
+                }
+              }
+              Collections.sort(hits);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))){
+                out.println("Global AArch64 BL-immediate scan across executable memory blocks.");
+                out.println("Purpose: identify direct callers of OdDbPolyline/OdDbBlockTableRecord/OdDbDatabase vtable targets without relying on incomplete no-analysis xrefs.");
+                out.println("database_vtable_targets="+targets.size());
+                out.println("executable_bytes_scanned="+bytesScanned);
+                out.println("bl_instructions_scanned="+blCount);
+                out.println("matching_direct_call_sites="+hits.size());
+                for(String h:hits)out.println(h);
+                out.println("[END]");
+              }
+            }
+          }
+          JAVA
+      - name: Run global direct-call scan
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project GlobalDbBlXrefs \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript GlobalDbBlXrefs.java "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" "$GITHUB_WORKSPACE/analysis-output/global-db-bl-xrefs.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/global-db-bl-xrefs.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/global-db-bl-xrefs-script.log"
+          test -s analysis-output/global-db-bl-xrefs.txt
+      - name: Publish direct-call scan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/global-db-bl-xrefs.txt analysis-output/global-db-bl-xrefs.log analysis-output/global-db-bl-xrefs-script.log
+          git commit -m "Scan global direct callers of database and polyline methods" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 3))
+          done
+      - name: Upload scan report
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-db-bl-xrefs
+          path: |
+            analysis-output/global-db-bl-xrefs.txt
+            analysis-output/global-db-bl-xrefs.log
+            analysis-output/global-db-bl-xrefs-script.log
+          retention-days: 14
