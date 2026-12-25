@@ -128,6 +128,11 @@ jobs:
                 // Explicit OdDbBlockTableRecord / OdDbDatabase vtable slot-83 targets
                 0x1837060L,0x1c89888L,0x1728e48L,0x1a92c98L,0x18575c4L,0x1c895d0L,
                 0x2039860L,0x1837068L,0x1c86360L,0x1c86344L,
+                // Secondary OdDbBlockTableRecordImpl vtable family: inspect entity-list operations
+                0x20366b4L,0x203c018L,0x2037488L,0x2037748L,0x2037cc0L,
+                0x20371dcL,0x2037a04L,0x2037f7cL,0x2038240L,0x20384fcL,
+                0x20387b8L,0x2038a94L,0x2038d70L,0x203902cL,0x20392f8L,
+                0x20395a4L,0x2039860L,0x2039b0cL,0x2039e48L,
                 // OdDbPolyline implementation targets at matching slots
                 0x2462a70L,0x1c8a1a0L,0x207b4d4L,0x207b504L};
               DecompInterface dc=new DecompInterface();
