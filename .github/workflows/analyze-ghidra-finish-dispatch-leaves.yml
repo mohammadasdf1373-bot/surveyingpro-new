@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-finish-dispatch-leaves
+  group: ghidra-finish-dispatch-leaves-v2
   cancel-in-progress: false
 
 jobs:
@@ -99,7 +99,7 @@ jobs:
                 0x2701510L,0x2701378L,0x19498ccL,0x277d248L,0x1b6b7b8L,0x1d8907cL,
                 // Trace the next object-manager handoff after 0x19498cc
                 0x213c300L,0x1d8b3e4L,0x1b43aa0L,0x1b435c8L,0x1856ca0L,0xa07924L,
-                0x19499f0L,0x19499f8L,0x1949a0cL,0x0193b08cL,0x213c300L,0x1d8b3e4L,0x1b6ba08L,0x1b6b50cL,
+                0x19499f0L,0x19499f8L,0x1949a0cL,0x0193b08cL,0x213c300L,0x213b56cL,0x1e615e4L,0x1e75404L,0x1d8b3e4L,0x1b6ba08L,0x1b6b50cL,
                 0x1e8c108L,0x1e8c13cL,0x1e61360L,0x1e8c108L,0x1e613c0L,
                 // Helpers called by the command's geometry/finalization branch
                 0x288b5fcL,0x288b520L,0x288b7b8L,0x288b77cL,0x288cde0L,
