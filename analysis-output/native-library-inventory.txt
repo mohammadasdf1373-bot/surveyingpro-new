@@ -1,0 +1,79 @@
+=== SHARED LIBRARY INVENTORY ===
+extracted-all/libgstarcadmc.so 55837656 bytes
+
+=== ELF HEADERS AND DEPENDENCIES ===
+
+===== extracted-all/libgstarcadmc.so =====
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Machine:                           AArch64
+  Entry point address:               0x7a27a0
+ 0x0000000000000001 (NEEDED)             Shared library: [libGLESv1_CM.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libEGL.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libandroid.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x000000000000000e (SONAME)             Library soname: [libgstarcadmc.so]
+--- CAD class / database strings ---
+*Z19collectOwnedObjectsP12OdDbDatabaseRK7OdArrayI12OdDbObjectId17OdMemoryAllocatorIS2_EERS5_E8RefFiler
+*ZNK27OdDbPdfUnderlayGripPointsPE14getOsnapPointsEPK10OdDbEntityN4OdDb9OsnapModeElRK11OdGePoint3dS7_RK12OdGeMatrix3dR7OdArrayIS5_17OdMemoryAllocatorIS5_EEE18PdfSnapGrabberImpl
+10OdDbEntity
+11DimStyleRefI14OdDbEntityImplE
+12OdDbDatabase
+12OdDbPolyline
+12TextStyleRefI14OdDbEntityImplE
+14GcDbEntityWrapI10OdDbEntityE
+14IcDynArrayBaseI14IcGePolyline2dE
+14IcDynArrayBaseIP10OdDbEntityE
+14IcDynArrayBaseIP14IcGePolyline2dE
+14IcGePolyline2d
+14OdDbDatabasePE
+14OdDbEntityImpl
+14OdRxObjectImplI22OdDbDatabaseCollectionS0_E
+14OdRxObjectImplI24OdDbDatabaseIteratorImplS0_E
+14OdRxObjectImplI26OdDbEntityWithGrDataPEImplS0_E
+14OdRxObjectImplI29OdGiPolylineImplForDbPolylineS0_E
+15OdDbDxfPolyline
+16OdDbDatabaseImpl
+16OdDbPolylineImpl
+16OdObjectWithImplI12OdDbPolyline16OdDbPolylineImplE
+16OdObjectWithImplI20OdDbBlockTableRecord24OdDbBlockTableRecordImplE
+16OdStaticRxObjectI14OdDbDatabasePEE
+16OdStaticRxObjectI19OdDbDatabaseReactorE
+16OdStaticRxObjectI22OdDbEntityGripPointsPEE
+16OdStaticRxObjectI24OdDbPolylineGripPointsPEE
+16OdStaticRxObjectI25OdDbEntityHyperlinkPEImplE
+18OdDbDatabaseHelper
+19OdDbDatabaseReactor
+20OdDbBlockTableRecord
+21OdDbEntityHyperlinkPE
+22OdDbDatabaseCollection
+22OdDbEntityGripPointsPE
+22OdDbEntityWithGrDataPE
+23OdDbDatabaseSummaryInfo
+24OdDbBlockTableRecordImpl
+24OdDbDatabaseIteratorImpl
+24OdDbEntityIntersectionPE
+24OdDbPolylineGripPointsPE
+25OdDbEntityHyperlinkPEImpl
+26OdDbDatabaseCollectionImpl
+26OdDbEntityWithGrDataPEImpl
+28OdDbBlockTableRecordIterator
+29OdGiPolylineImplForDbPolyline
+6IcListI14IcGePolyline2dE
+6IcListIP10OdDbEntityE
+6IcListIP14IcGePolyline2dE
+6OdListIP12OdDbDatabaseSaIS1_EE
+7IcDListI14IcGePolyline2dE
+7IcDListIP10OdDbEntityE
+7IcDListIP14IcGePolyline2dE
+8IcPDListI14IcGePolyline2dE
+IcGePolyline2d
+N3ocs12McEdPlineCmdE
+N3ocs8PlineJigE
+St10_List_baseIP12OdDbDatabaseSaIS1_EE
+St4listIP12OdDbDatabaseSaIS1_EE

@@ -1,0 +1,26 @@
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+Scanning the drive for archives:
+1 file, 14378505 bytes (14 MiB)
+
+Listing archive: New WinRAR archive.rar
+
+--
+Path = New WinRAR archive.rar
+Type = Rar5
+Physical Size = 14378505
+Characteristics = Locator QuickOpen:14378402
+Encrypted = -
+Solid = -
+Blocks = 1
+Method = v6:32M:m3
+Multivolume = -
+Volumes = 1
+
+   Date      Time    Attr         Size   Compressed  Name
+------------------- ----- ------------ ------------  ------------------------
+2026-12-25 07:32:32 ....A     55837656     14378327  libgstarcadmc.so
+------------------- ----- ------------ ------------  ------------------------
+2026-12-25 07:32:32           55837656     14378327  1 files
