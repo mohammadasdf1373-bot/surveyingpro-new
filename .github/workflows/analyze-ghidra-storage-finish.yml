@@ -97,6 +97,9 @@ jobs:
                   if(line.contains("PlineJig")) active="PlineJig";
                   else if(line.contains("McEdPlineCmd")) active="McEdPlineCmd";
                   else if(line.contains("LineJig")) active="LineJig";
+                  else if(line.contains("IcDynArrayBaseIP14IcGePolyline2dE")) active="IcDynArrayBaseIP14IcGePolyline2dE";
+                  else if(line.contains("IcListIP14IcGePolyline2dE")) active="IcListIP14IcGePolyline2dE";
+                  else if(line.contains("IcGePolyline2d")) active="IcGePolyline2d";
                   else if(line.contains("OdDb3dPolylineVertex")) active="OdDb3dPolylineVertex";
                   else if(line.contains("OdDb2dVertex")) active="OdDb2dVertex";
                   else if(line.contains("OdDb2dPolyline")) active="OdDb2dPolyline";
@@ -108,7 +111,7 @@ jobs:
                   else active="";
                 }
                 Matcher m=p.matcher(line);
-                if(!active.isEmpty() && m.find()) { int seen=classSlotCounts.containsKey(active)?classSlotCounts.get(active):0; int limit=(active.startsWith("OdDbPolyline") || active.equals("OdDb2dPolyline") || active.equals("OdDb3dPolyline") || active.equals("OdDb2dVertex") || active.equals("OdDb3dPolylineVertex"))?96:24; if(seen<limit) seeds.put(Long.parseUnsignedLong(m.group(1),16),active); classSlotCounts.put(active,seen+1); }
+                if(!active.isEmpty() && m.find()) { int seen=classSlotCounts.containsKey(active)?classSlotCounts.get(active):0; int limit=(active.startsWith("OdDbPolyline") || active.equals("OdDb2dPolyline") || active.equals("OdDb3dPolyline") || active.equals("OdDb2dVertex") || active.equals("OdDb3dPolylineVertex") || active.equals("IcGePolyline2d") || active.equals("IcDynArrayBaseIP14IcGePolyline2dE") || active.equals("IcListIP14IcGePolyline2dE"))?96:24; if(seen<limit) seeds.put(Long.parseUnsignedLong(m.group(1),16),active); classSlotCounts.put(active,seen+1); }
               }
               LinkedHashMap<String,String> targets=new LinkedHashMap<>();
               targets.put("0x273ff90","LineJig vertex-array append candidate");
@@ -167,7 +170,7 @@ jobs:
 
 
               for(Map.Entry<Long,String> e:seeds.entrySet())
-                if(e.getValue().equals("PlineJig") || e.getValue().equals("McEdPlineCmd") || e.getValue().equals("LineJig") || e.getValue().startsWith("OdDb"))
+                if(e.getValue().equals("PlineJig") || e.getValue().equals("McEdPlineCmd") || e.getValue().equals("LineJig") || e.getValue().startsWith("OdDb") || e.getValue().startsWith("IcGePolyline") || e.getValue().startsWith("IcDynArrayBase") || e.getValue().startsWith("IcList"))
                   targets.putIfAbsent("0x"+Long.toHexString(e.getKey()),e.getValue()+" vtable target");
 
               DecompInterface dc=new DecompInterface(); dc.setOptions(new DecompileOptions());
