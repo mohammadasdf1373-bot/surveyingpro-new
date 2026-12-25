@@ -107,6 +107,29 @@ jobs:
               targets.put("0x273f084","LineJig array erase candidate");
               targets.put("0x273f6b0","LineJig array compaction candidate");
               targets.put("0x273f3fc","LineJig array copy/reset candidate");
+              targets.put("0x2734998","PlineJig direct callee from input/state handler");
+              targets.put("0x273551c","PlineJig direct callee from input/state handler");
+              targets.put("0x273e314","Shared dynamic-array erase/resize helper");
+              targets.put("0x273e494","Shared dynamic-array growth/copy helper");
+              targets.put("0x273e614","PlineJig lifecycle/helper candidate");
+              targets.put("0x273d490","PlineJig geometry construction/candidate entity path");
+              targets.put("0x27450d0","PlineJig geometry helper direct callee");
+              targets.put("0x273704c","PlineJig geometry helper direct callee");
+              targets.put("0x272fbac","PlineJig geometry helper direct callee");
+              targets.put("0x27320b8","PlineJig geometry helper direct callee");
+              targets.put("0x2736b80","PlineJig geometry helper direct callee");
+              targets.put("0x2737a24","PlineJig geometry helper direct callee");
+              targets.put("0x2737304","PlineJig geometry helper direct callee");
+              targets.put("0x2737610","PlineJig geometry helper direct callee");
+              targets.put("0x2736dc8","PlineJig geometry helper direct callee");
+              targets.put("0x2734648","Shared graphics/entity helper");
+              targets.put("0x2734b94","PlineJig display/update helper");
+              targets.put("0x27334648","PlineJig input-state helper");
+              targets.put("0x273db54","Shared helper called by LineJig append path");
+              targets.put("0x273fb94","LineJig cleanup helper");
+              targets.put("0x2744de0","PlineJig command option/helper");
+              targets.put("0x2744a80","McEdPlineCmd helper/cleanup candidate");
+
               for(Map.Entry<Long,String> e:seeds.entrySet())
                 if(e.getValue().equals("PlineJig") || e.getValue().equals("McEdPlineCmd") || e.getValue().equals("LineJig"))
                   targets.putIfAbsent("0x"+Long.toHexString(e.getKey()),e.getValue()+" vtable target");
