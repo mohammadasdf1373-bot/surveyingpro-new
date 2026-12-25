@@ -1,0 +1,126 @@
+name: Ghidra Polyline Vtable Method Split and Pline Callers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-polyline-vtable-methods.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-polyline-vtable-methods
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create split-entrypoint decompiler
+        run: |
+          cat > ghidra_scripts/PolylineVtableMethods.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class PolylineVtableMethods extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function find(Address a){Function f=getFunctionAt(a);return f!=null?f:getFunctionContaining(a);}
+            private Function ensure(Address a,PrintWriter out)throws Exception{
+              Function f=getFunctionAt(a);
+              if(f==null){try{disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+hx(a)+" "+e);}
+                try{f=createFunction(a,null);}catch(Exception e){out.println("[CREATE-ERR] "+hx(a)+" "+e);}
+              }
+              return f==null?find(a):f;
+            }
+            private void dump(Function f,DecompInterface dc,PrintWriter out)throws Exception{
+              if(f==null){out.println("[NO-FUNCTION]");return;}
+              out.println("\n===== FUNCTION "+hx(f.getEntryPoint())+" name="+f.getName()+" bytes="+f.getBody().getNumAddresses()+" =====");
+              ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());int n=0;
+              while(refs.hasNext()&&n++<80){Reference r=refs.next();Function caller=find(r.getFromAddress());out.println("[XREF] "+hx(r.getFromAddress())+" caller="+(caller==null?"NONE":caller.getName()+"@"+hx(caller.getEntryPoint())));}
+              DecompileResults dr=dc.decompileFunction(f,60,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to));}
+              Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+              while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
+            }
+            public void run()throws Exception{
+              long[] polyMethods={0x1f387bcL,0x1f38834L,0x1f386e0L,0x1f38150L,0x1f36800L};
+              long[] callSites={0x2740d2cL,0x2740d58L,0x2740d84L};
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("Polyline vtable methods and PlineJig virtual call sites.");
+                out.println("OdDbPolyline vtable candidate 0x342f280: +0x110 -> 0x1f387bc; +0x118 -> 0x1f38834; +0x120 -> 0x1f386e0; +0x128 -> 0x1f38150; +0x130 -> 0x1f36800.");
+                Function overlap=find(toAddr(0x1f38150L));
+                if(overlap!=null){
+                  out.println("[SPLIT] removing existing function "+hx(overlap.getEntryPoint())+" before independent vtable entrypoint analysis");
+                  currentProgram.getFunctionManager().removeFunction(overlap.getEntryPoint());
+                }
+                for(long v:polyMethods){monitor.checkCancelled();Address a=toAddr(v);Function f=ensure(a,out);out.println("\n[VTABLE_ENTRY] "+hx(a)+" resolved="+(f==null?"NONE":hx(f.getEntryPoint())));dump(f,dc,out);}
+                for(long v:callSites){monitor.checkCancelled();Address a=toAddr(v);Function f=find(a);if(f==null)f=ensure(a,out);
+                  out.println("\n[PLINE_CALLSITE] "+hx(a)+" containing="+(f==null?"NONE":hx(f.getEntryPoint())));
+                  if(f!=null)dump(f,dc,out);
+                  Instruction ins=getInstructionAt(a);out.println("[CALLSITE_INSN] "+(ins==null?"NONE":ins.toString()));
+                }
+                out.println("\n[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run split-entrypoint trace
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project PolylineVtableMethods             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript PolylineVtableMethods.java "$GITHUB_WORKSPACE/analysis-output/polyline-vtable-method-split.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/polyline-vtable-method-split.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-vtable-method-split-script.log"
+          test -s analysis-output/polyline-vtable-method-split.txt
+      - name: Publish split-entrypoint trace
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/polyline-vtable-method-split.txt analysis-output/polyline-vtable-method-split.log analysis-output/polyline-vtable-method-split-script.log
+          git commit -m "Split and trace OdDbPolyline vtable entrypoints" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 3))
+          done
+      - name: Upload split-entrypoint trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: polyline-vtable-method-split
+          path: |
+            analysis-output/polyline-vtable-method-split.txt
+            analysis-output/polyline-vtable-method-split.log
+            analysis-output/polyline-vtable-method-split-script.log
+          retention-days: 14
