@@ -81,6 +81,10 @@ jobs:
             }
             public void run()throws Exception{
               long[] targets={
+                // Direct callees reached from the PlineJig command callback family; inspect before assigning DB semantics
+                0x1809fdcL,0x1f45ef8L,0x1913e0cL,0x2734648L,0x273d490L,
+                // Block-record entity-list storage and iterator candidates
+                0x1a50cf8L,0x1a50d40L,0x184d9f4L,0x184d73cL,
                 // McEdPlineCmd vtable leaves reached by the polyline command path
                 0x2897160L,0x2893240L,0x28908acL,0x28951c0L,0x2892b28L,
                 // McEdPlineCmd vtable slots; +0x40 is the callback used by the command's final handoff
