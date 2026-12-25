@@ -332,7 +332,8 @@ jobs:
                           int w3=currentProgram.getMemory().getInt(at.add(m*4));
                           if((w3 & 0xfffffc1f)==0xd63f0000 && ((w3>>>5)&31)==callReg) {
                             Address callAt=at.add(m*4);
-                            if(callAt.getOffset()<0x2600000L || callAt.getOffset()>0x2900000L) continue;\n                            if(!seenSlotCalls.add(callAt.getOffset())) continue;
+                            if(callAt.getOffset()<0x2600000L || callAt.getOffset()>0x2900000L) continue;
+                            if(!seenSlotCalls.add(callAt.getOffset())) continue;
                             slotCallCount++;
                             Function owner=fn(callAt);
                             Address start=null;
