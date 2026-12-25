@@ -87,7 +87,7 @@ jobs:
             public void run()throws Exception{
               String mapPath="analysis-output/rtti-vtable-function-map.txt",outPath=getScriptArgs()[0];
               String map=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(mapPath)),"UTF-8");
-              Set<Long> implTargets=new LinkedHashSet<>();String active="";
+              Map<String,LinkedHashSet<Long>> byClass=new LinkedHashMap<>();String active="";
               Pattern p=Pattern.compile("slot 0x([0-9a-fA-F]+) -> code 0x([0-9a-fA-F]+)");
               Set<String> wanted=new HashSet<>(Arrays.asList(
                 "24OdDbBlockTableRecordImpl","16OdDbDatabaseImpl",
@@ -96,8 +96,13 @@ jobs:
               for(String line:map.split("\\r?\\n")){
                 if(line.startsWith("### "))active=line.substring(4).split(" ")[0];
                 if(!wanted.contains(active))continue;
-                Matcher m=p.matcher(line);if(m.find()){long v=Long.parseUnsignedLong(m.group(2),16);if(v!=0)implTargets.add(v);}
+                Matcher m=p.matcher(line);if(m.find()){long v=Long.parseUnsignedLong(m.group(2),16);if(v!=0)byClass.computeIfAbsent(active,k->new LinkedHashSet<>()).add(v);}
               }
+              Set<Long> implTargets=new LinkedHashSet<>();
+              String[] priority={"24OdDbBlockTableRecordImpl","16OdDbDatabaseImpl",
+                "20OdDbBlockTableRecord","12OdDbDatabase",
+                "16OdDbPolylineImpl","29OdGiPolylineImplForDbPolyline"};
+              for(String cls:priority){Set<Long> group=byClass.get(cls);if(group!=null)implTargets.addAll(group);}
               long[] seeds={0x18452fcL,0x1844ec0L,0x184efe8L,0x1848bf0L,0x184b410L,0x1845ca4L,
                 0x18972bcL,0x1897670L,0x1897a5cL,0x1897440L,0x18981e8L,0x189ba10L,
                 0x1b9a464L,0x1b9e120L,0x1b9a45cL,0x1b9a488L,
@@ -111,9 +116,9 @@ jobs:
                 out.println("vtable_impl_targets="+implTargets.size()+" explicit_seeds="+seeds.length);
                 Set<String> seen=new LinkedHashSet<>();
                 for(long v:seeds){monitor.checkCancelled();dump(v,"explicit-seed",dc,out,seen);}
-                int n=0;for(long v:implTargets){monitor.checkCancelled();if(n++>=320)break;dump(v,"db-implementation-vtable",dc,out,seen);}
+                int n=0;for(long v:implTargets){monitor.checkCancelled();if(n++>=500)break;dump(v,"db-implementation-vtable",dc,out,seen);}
                 out.println("\nUNIQUE_FUNCTIONS_DECOMPILED="+seen.size());
-                out.println("IMPL_TARGETS_SCANNED="+Math.min(n,320));
+                out.println("IMPL_TARGETS_SCANNED="+Math.min(n,500));
                 out.println("[END]");
               }finally{dc.dispose();}
             }
