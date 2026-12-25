@@ -163,7 +163,9 @@ jobs:
                 0x172c7d8L,0x172c958L,0x172927cL,0x172c80cL,0x172c840L,0x172c3ccL,
                 0x172a8d4L,0x17293d8L,0x1727770L,0x172bf8cL,0x1727ec8L,0x1727ee8L,
                 0x1727f18L,0x1727f48L,0x1727f58L,0x1727f00L,0x1727f30L,0x1727f50L,
-                0x1727f60L,0x1727f68L,0x172b178L,0x1727fb0L,0x1729318L};
+                0x1727f60L,0x1727f68L,0x172b178L,0x1727fb0L,0x1729318L,
+                // Adapter table entry and its four pre-insert helpers; BTRImpl list-insert slot +0xa0
+                0x27df6acL,0x1845ca4L,0x277bb78L,0x277bbd0L,0x29a3e50L,0x29aa710L};
               // Split overlapping database vtable entrypoints so each slot is decompiled from its true address point.
               long[] splitEntries={0x177813cL,0x207b488L,0x207b4bcL,0x207b4ccL,0x207b4d4L};
               for(long v:splitEntries){
