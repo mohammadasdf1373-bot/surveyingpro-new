@@ -112,7 +112,9 @@ jobs:
                 // Direct-BL candidates from the global DB/polyline scan
                 0x2795b50L,0x27c8470L,0x1f3aa30L,
                 0x2037f7cL,0x1f38150L,0x1e6f504L,0x184ef74L,
-                0x1a3cba0L,0x1a3ca88L,0x1a3caccL,0x1a3c660L,0x1a3c670L,0x1e11e34L,0x1e17790L,0x1e12a34L
+                0x1a3cba0L,0x1a3ca88L,0x1a3caccL,0x1a3c660L,0x1a3c670L,0x1e11e34L,0x1e17790L,0x1e12a34L,
+                // Strong BTR secondary-vtable slot +0x260 callsites in the polyline/Finish address region
+                0x270a800L,0x27696bcL,0x27a74c0L,0x27a8548L,0x27b1e50L,0x27b6ae4L
               };
               Function overlap=fn(toAddr(0x26df490L));
               if(overlap!=null){println("[SPLIT] remove containing entry "+hx(overlap.getEntryPoint())+" to expose vtable entry 0x26df490");currentProgram.getFunctionManager().removeFunction(overlap.getEntryPoint());}
