@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-command-string-xrefs
+  group: ghidra-command-string-xrefs-v2
   cancel-in-progress: false
 
 jobs:
@@ -69,7 +69,7 @@ jobs:
               long readBytes=0;
               for(MemoryBlock block:currentProgram.getMemory().getBlocks()){
                 if(block.isExecute())continue;long sz=block.getSize();if(sz<4||sz>Integer.MAX_VALUE)continue;
-                byte[] b=new byte[(int)sz];currentProgram.getMemory().getBytes(block.getStart(),b);readBytes+=sz;long base=block.getStart().getOffset();
+                byte[] b=new byte[(int)sz];try{currentProgram.getMemory().getBytes(block.getStart(),b);}catch(Exception readError){println("[SKIP_NONEXEC_BLOCK] "+block.getName()+" start="+hx(block.getStart().getOffset()));continue;}readBytes+=sz;long base=block.getStart().getOffset();
                 for(int i=0;i<b.length;i++){
                   for(String key:keys){byte[] q=key.getBytes("UTF-8");if(contains(b,i,q)){
                     long a=base+i;found.put(a,key);
@@ -80,7 +80,7 @@ jobs:
               long execBytes=0,adrpCount=0,literalCount=0;
               for(MemoryBlock block:currentProgram.getMemory().getBlocks()){
                 if(!block.isExecute())continue;long sz=block.getSize();if(sz<4||sz>Integer.MAX_VALUE)continue;
-                byte[] b=new byte[(int)sz];currentProgram.getMemory().getBytes(block.getStart(),b);long base=block.getStart().getOffset();execBytes+=sz;
+                byte[] b=new byte[(int)sz];try{currentProgram.getMemory().getBytes(block.getStart(),b);}catch(Exception readError){println("[SKIP_EXEC_BLOCK] "+block.getName()+" start="+hx(block.getStart().getOffset()));continue;}long base=block.getStart().getOffset();execBytes+=sz;
                 for(int i=0;i+4<=b.length;i+=4){long w=word(b,i),pc=base+i;
                   if(adrp(w)){adrpCount++;long page=adrpTarget(pc,w);int reg=rd(w);
                     for(int j=1;j<=4&&i+j*4+4<=b.length;j++){long a=word(b,i+j*4);
