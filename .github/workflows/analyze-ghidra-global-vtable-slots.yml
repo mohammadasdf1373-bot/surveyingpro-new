@@ -55,12 +55,12 @@ jobs:
             private boolean blr(int v){return (v&0xfffffc1f)==0xd63f0000;}
             public void run() throws Exception {
               String outPath=getScriptArgs()[0];
-              long[] offsets={0x198L,0x118L,0x110L};
-              long[] counts={0,0,0};
+              long[] offsets={0x198L,0x118L,0x110L,0x2b8L};
+              long[] counts={0,0,0,0};
               long scanned=0, matched=0;
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))){
                 out.println("Global raw AArch64 virtual-call scan for selected vtable slots");
-                out.println("Verified Itanium ABI address-point offsets (subtract the two header words): OdDbBlockTableRecordImpl address point 0x33eb880, slot 0x33eba18 => +0x198 target 0x2037f7c; OdDbPolyline address point 0x342f290, slot 0x342f3a8 => +0x118 target 0x1f38150; OdDbDatabaseImpl address point 0x3443030, slot 0x3443140 => +0x110 target 0x207b468.");
+                out.println("Verified Itanium ABI address-point offsets (subtract the two header words): OdDbBlockTableRecordImpl address point 0x33eb880, slot 0x33eba18 => +0x198 target 0x2037f7c; OdDbPolyline address point 0x342f290, slot 0x342f3a8 => +0x118 target 0x1f38150; OdDbDatabaseImpl address point 0x3443030, slot 0x3443140 => +0x110 target 0x207b468; OdDbBlockTableRecord address point 0x3411138, slot 0x34113f0 => +0x2b8 target 0x1e0a92c.");
                 MemoryBlock[] blocks=currentProgram.getMemory().getBlocks();
                 for(MemoryBlock block:blocks){
                   if(!block.isExecute())continue;
@@ -84,7 +84,7 @@ jobs:
                         long call=load+4L*k;
                         Address ca=toAddr(call);
                         Function fn=getFunctionContaining(ca);
-                        String target=(which==0)?"0x2037f7c":(which==1?"0x1f38150":"0x207b468");
+                        String target=(which==0)?"0x2037f7c":(which==1?"0x1f38150":(which==2?"0x207b468":"0x1e0a92c"));
                         out.println("[VIRTUAL_SLOT_CALL] target="+target+" slot="+hx(off)+" reg=x"+rt+
                           " load="+hx(load)+" call="+hx(call)+
                           " caller="+(fn==null?"<function-not-defined>":fn.getName()+"@"+hx(fn.getEntryPoint().getOffset())));
@@ -106,7 +106,7 @@ jobs:
                 }
                 out.println("[SUMMARY] executable_ldr_candidates="+scanned+
                   " BTRImpl_0x198_calls="+counts[0]+" OdDbPolyline_0x118_calls="+counts[1]+
-                  " OdDbDatabaseImpl_0x110_calls="+counts[2]+" total_virtual_calls="+matched);
+                  " OdDbDatabaseImpl_0x110_calls="+counts[2]+" BTR_0x2b8_calls="+counts[3]+" total_virtual_calls="+matched);
                 out.println("[END]");
               }
             }
