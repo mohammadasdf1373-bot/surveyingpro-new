@@ -100,6 +100,7 @@ jobs:
                 for(long call:calls)traceCall(call,dc,out);
                 out.println("\n===== TARGET METHOD 0x2037f7c =====");dumpFunction(toAddr(0x2037f7cL),dc,out);
                 out.println("\n===== OTHER IMPLEMENTATION SLOT 0x2038240 =====");dumpFunction(toAddr(0x2038240L),dc,out);
+                out.println("\n===== ODBPOLYLINE VERTEX METHOD 0x1f38150 =====");dumpFunction(toAddr(0x1f38150L),dc,out);
                 out.println("[END]");
               }finally{dc.dispose();}
             }
