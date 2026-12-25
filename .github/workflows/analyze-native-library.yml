@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   inspect:
@@ -147,6 +147,18 @@ jobs:
             echo; echo "## RTTI to vtable and function references"; cat analysis-output/rtti-vtable-function-map.txt
             echo; echo "## JNI_OnLoad disassembly"; cat analysis-output/disassembly-JNI_OnLoad.txt
           } > analysis-output/GRIP-PLINE-INVESTIGATION-INDEX.txt
+
+      - name: Publish compact reports to analysis repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/target-rtti-raw.txt analysis-output/target-rtti-demangled.txt analysis-output/rtti-vtable-function-map.txt analysis-output/disassembly-JNI_OnLoad.txt analysis-output/target-symbols.txt analysis-output/GRIP-PLINE-INVESTIGATION-INDEX.txt
+          if git diff --cached --quiet; then
+            echo "No compact report changes."
+          else
+            git commit -m "Publish compact RTTI and JNI analysis reports"
+            git push
+          fi
 
       - name: Upload complete focused analysis artifact
         uses: actions/upload-artifact@v4
