@@ -321,7 +321,7 @@ jobs:
                     long slot=Long.parseUnsignedLong(sm.group(1),16);
                     long fnaddr=Long.parseUnsignedLong(sm.group(2),16);
                     long index=(slot-activeVptr)/8;
-                    if(index>=32 && index<=40) {
+                    if((polyClass.startsWith("Ic") && index>=0 && index<96) || (!polyClass.startsWith("Ic") && index>=32 && index<=40)) {
                       long off=index*8;
                       String label=polyClass+"#"+index+" target=0x"+Long.toHexString(fnaddr);
                       String prev=polySlots.get(off);
