@@ -72,7 +72,7 @@ jobs:
                   for(int back=1;back<=6;back++){
                     int p=i-back*4;if(p<0)break;long load=word(data,p);
                     if(!ldr64(load)||rt(load)!=target)continue;
-                    long off=imm(load);if(!(off==0x38L||off==0x48L||off==0x68L||off==0x80L||off==0x108L||off==0x110L||off==0x118L||off==0x128L||off==0x198L||off==0x1c0L||off==0x258L||off==0x260L||off==0x268L||off==0x308L||off==0x310L||off==0x318L))continue;
+                    long off=imm(load);if(!(off==0x38L||off==0x48L||off==0x68L||off==0x80L||off==0xa0L||off==0x108L||off==0x110L||off==0x118L||off==0x128L||off==0x198L||off==0x1c0L||off==0x258L||off==0x260L||off==0x268L||off==0x308L||off==0x310L||off==0x318L))continue;
                     slotLoadCount++;
                     int baseReg=rn(load);boolean vtableLoad=false;int vtableAt=-1;
                     for(int b=1;b<=4;b++){
@@ -81,7 +81,7 @@ jobs:
                     }
                     if(vtableLoad)pairCount++;
                     String quality=vtableLoad?"STRONG_OBJECT_VTABLE_SLOT":"SLOT_LOAD_ONLY";
-                    String family=(off==0x38L||off==0x198L)?"BTR_IMPL_SLOT":((off==0x260L||off==0x268L||off==0x258L)?"BTR_SECONDARY_SLOT":(off==0x118L?"ODDBPOLYLINE_SLOT":(off==0x308L||off==0x310L||off==0x318L?"DB_EXTENDED_SLOT":"OTHER_DB_SLOT_CANDIDATE")));
+                    String family=off==0xa0L?"BTR_IMPL_LIST_INSERT":((off==0x38L||off==0x198L)?"BTR_IMPL_SLOT":((off==0x260L||off==0x268L||off==0x258L)?"BTR_SECONDARY_SLOT":(off==0x118L?"ODDBPOLYLINE_SLOT":(off==0x308L||off==0x310L||off==0x318L?"DB_EXTENDED_SLOT":"OTHER_DB_SLOT_CANDIDATE"))));
                     StringBuilder context=new StringBuilder();
                     int start=Math.max(0,i-24);
                     for(int q=start;q<=i;q+=4){if(q+4>data.length)break;context.append(hx(base+q)).append(":").append(hx(word(data,q))).append(" ");}
