@@ -1,0 +1,126 @@
+name: Ghidra Polyline Database Handoff Trace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-db-handoff.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-db-handoff
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Java and archive tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create database handoff decompiler
+        run: |
+          cat > ghidra_scripts/DbHandoffTrace.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class DbHandoffTrace extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function locate(Address a,PrintWriter out)throws Exception{
+              Function f=getFunctionAt(a);if(f==null)f=getFunctionContaining(a);
+              if(f==null){try{disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+hx(a)+" "+e);}
+                try{f=createFunction(a,null);}catch(Exception e){out.println("[CREATE-ERR] "+hx(a)+" "+e);}}
+              return f;
+            }
+            private void dump(long value,String label,DecompInterface dc,PrintWriter out)throws Exception{
+              Address a=toAddr(value);out.println("\n===== "+label+" "+hx(a)+" =====");
+              Function f=locate(a,out);if(f==null){out.println("[NO-FUNCTION] "+getInstructionAt(a));return;}
+              out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" bytes="+f.getBody().getNumAddresses());
+              ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());int n=0;
+              while(refs.hasNext()&&n++<100){Reference rr=refs.next();Function p=getFunctionContaining(rr.getFromAddress());out.println("[XREF] "+hx(rr.getFromAddress())+" caller="+(p==null?"NONE":p.getName()+"@"+hx(p.getEntryPoint())));}
+              DecompileResults dr=dc.decompileFunction(f,75,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE-ERR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to));}
+              Iterator<PcodeOpAST> it=dr.getHighFunction().getPcodeOps();
+              while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND||op.getOpcode()==PcodeOp.LOAD||op.getOpcode()==PcodeOp.STORE)
+                out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
+            }
+            public void run()throws Exception{
+              long[] targets={
+                0x2897270L,0x2897160L,0x28951c0L,0x1f7fcb4L,0x207b468L,
+                0x1e8c108L,0x1e8c13cL,0x1f7fc80L,0x1f01378L,0x1f01b38L,
+                0x288b4fcL,0x1f00470L,0x1f00b74L,0x1f10f6cL,0x1f7fb60L,
+                0x1f7fbf0L,0x1f80a80L,0x1f7fcd0L,0x1f7fce8L,0x1f7fcf0L,
+                0x1f7fd00L,0x1f7fd10L,0x1f7fd20L
+              };
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("Polyline command -> database handoff trace. Candidate DB method 0x207b468 is reached through vtable slot +0x110 at callsite 0x1f7fce8.");
+                for(long v:targets){monitor.checkCancelled();dump(v,"db-handoff-target",dc,out);}
+                out.println("[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run database handoff decompilation
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project DbHandoffTrace \
+            -import extracted/libgstarcadmc.so -noanalysis \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript DbHandoffTrace.java "$GITHUB_WORKSPACE/analysis-output/db-handoff-trace-${GITHUB_RUN_ID}.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/db-handoff-${GITHUB_RUN_ID}.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/db-handoff-script-${GITHUB_RUN_ID}.log"
+          test -s "analysis-output/db-handoff-trace-${GITHUB_RUN_ID}.txt"
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "analysis-output/db-handoff-trace-${GITHUB_RUN_ID}.txt" "analysis-output/db-handoff-${GITHUB_RUN_ID}.log" "analysis-output/db-handoff-script-${GITHUB_RUN_ID}.log"
+          git commit -m "Trace polyline database handoff methods" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort || true; sleep $((attempt * 3)); continue; fi
+            if git push; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-handoff-trace-${GITHUB_RUN_ID}
+          path: |
+            analysis-output/db-handoff-trace-${GITHUB_RUN_ID}.txt
+            analysis-output/db-handoff-${GITHUB_RUN_ID}.log
+            analysis-output/db-handoff-script-${GITHUB_RUN_ID}.log
+          retention-days: 14
