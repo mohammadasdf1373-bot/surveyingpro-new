@@ -1,5 +1,118 @@
 
-extracted/libgstarcadmc.so:     file format elf64-little
+extracted/libgstarcadmc.so:     file format elf64-littleaarch64
 
-objdump: can't disassemble for architecture UNKNOWN!
 
+Disassembly of section .text:
+
+00000000007b8b0c <JNI_OnLoad@@Base>:
+  7b8b0c:	a9ba7bfd 	stp	x29, x30, [sp, #-96]!
+  7b8b10:	910003fd 	mov	x29, sp
+  7b8b14:	a90153f3 	stp	x19, x20, [sp, #16]
+  7b8b18:	b0016bd4 	adrp	x20, 3531000 <vtable for __cxxabiv1::__pbase_type_info@@Base+0x1e00>
+  7b8b1c:	aa0003f3 	mov	x19, x0
+  7b8b20:	90000000 	adrp	x0, 7b8000 <log@plt+0x15870>
+  7b8b24:	f9002bbf 	str	xzr, [x29, #80]
+  7b8b28:	912b8000 	add	x0, x0, #0xae0
+  7b8b2c:	b9004fbf 	str	wzr, [x29, #76]
+  7b8b30:	f9463681 	ldr	x1, [x20, #3176]
+  7b8b34:	a9025bf5 	stp	x21, x22, [sp, #32]
+  7b8b38:	f9400021 	ldr	x1, [x1]
+  7b8b3c:	f9002fa1 	str	x1, [x29, #88]
+  7b8b40:	948618be 	bl	293ee38 <std::_Function_base::_Base_manager<JniThumbnailCB>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)@@Base+0x5b28>
+  7b8b44:	b4000bd3 	cbz	x19, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8b48:	f9400263 	ldr	x3, [x19]
+  7b8b4c:	528000c2 	mov	w2, #0x6                   	// #6
+  7b8b50:	72a00022 	movk	w2, #0x1, lsl #16
+  7b8b54:	aa1303e0 	mov	x0, x19
+  7b8b58:	910143a1 	add	x1, x29, #0x50
+  7b8b5c:	f9401863 	ldr	x3, [x3, #48]
+  7b8b60:	d63f0060 	blr	x3
+  7b8b64:	35000ac0 	cbnz	w0, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8b68:	f9402ba2 	ldr	x2, [x29, #80]
+  7b8b6c:	90010f95 	adrp	x21, 29a8000 <_Unwind_Backtrace@@Base+0xde8>
+  7b8b70:	9139e2a1 	add	x1, x21, #0xe78
+  7b8b74:	aa0203e0 	mov	x0, x2
+  7b8b78:	f9400042 	ldr	x2, [x2]
+  7b8b7c:	f9401842 	ldr	x2, [x2, #48]
+  7b8b80:	d63f0040 	blr	x2
+  7b8b84:	f9001fa0 	str	x0, [x29, #56]
+  7b8b88:	b40009a0 	cbz	x0, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8b8c:	910183b3 	add	x19, x29, #0x60
+  7b8b90:	b81ece7f 	str	wzr, [x19, #-20]!
+  7b8b94:	aa1303e0 	mov	x0, x19
+  7b8b98:	9486017e 	bl	2939190 <std::_Rb_tree<std::string, std::pair<std::string const, void**>, std::_Select1st<std::pair<std::string const, void**> >, std::less<std::string>, std::allocator<std::pair<std::string const, void**> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::string const, void**> >, std::string const&)@@Base+0xe1b0>
+  7b8b9c:	f9401fa1 	ldr	x1, [x29, #56]
+  7b8ba0:	b4000120 	cbz	x0, 7b8bc4 <JNI_OnLoad@@Base+0xb8>
+  7b8ba4:	f9402ba4 	ldr	x4, [x29, #80]
+  7b8ba8:	aa0003e2 	mov	x2, x0
+  7b8bac:	b9404fa3 	ldr	w3, [x29, #76]
+  7b8bb0:	aa0403e0 	mov	x0, x4
+  7b8bb4:	f9400084 	ldr	x4, [x4]
+  7b8bb8:	f9435c84 	ldr	x4, [x4, #1720]
+  7b8bbc:	d63f0080 	blr	x4
+  7b8bc0:	37f807e0 	tbnz	w0, #31, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8bc4:	f9402ba2 	ldr	x2, [x29, #80]
+  7b8bc8:	9139e2a1 	add	x1, x21, #0xe78
+  7b8bcc:	aa0203e0 	mov	x0, x2
+  7b8bd0:	f9400042 	ldr	x2, [x2]
+  7b8bd4:	f9401842 	ldr	x2, [x2, #48]
+  7b8bd8:	d63f0040 	blr	x2
+  7b8bdc:	aa0003f6 	mov	x22, x0
+  7b8be0:	b40006e0 	cbz	x0, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8be4:	aa1303e0 	mov	x0, x19
+  7b8be8:	b9004fbf 	str	wzr, [x29, #76]
+  7b8bec:	94860164 	bl	293917c <std::_Rb_tree<std::string, std::pair<std::string const, void**>, std::_Select1st<std::pair<std::string const, void**> >, std::less<std::string>, std::allocator<std::pair<std::string const, void**> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::string const, void**> >, std::string const&)@@Base+0xe19c>
+  7b8bf0:	b4000140 	cbz	x0, 7b8c18 <JNI_OnLoad@@Base+0x10c>
+  7b8bf4:	f9402ba4 	ldr	x4, [x29, #80]
+  7b8bf8:	aa0003e2 	mov	x2, x0
+  7b8bfc:	b9404fa3 	ldr	w3, [x29, #76]
+  7b8c00:	aa1603e1 	mov	x1, x22
+  7b8c04:	aa0403e0 	mov	x0, x4
+  7b8c08:	f9400084 	ldr	x4, [x4]
+  7b8c0c:	f9435c84 	ldr	x4, [x4, #1720]
+  7b8c10:	d63f0080 	blr	x4
+  7b8c14:	37f80540 	tbnz	w0, #31, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8c18:	f9402ba0 	ldr	x0, [x29, #80]
+  7b8c1c:	9139e2a1 	add	x1, x21, #0xe78
+  7b8c20:	aa1603e2 	mov	x2, x22
+  7b8c24:	90010f96 	adrp	x22, 29a8000 <_Unwind_Backtrace@@Base+0xde8>
+  7b8c28:	9485c98f 	bl	292b264 <std::_Rb_tree<std::string, std::pair<std::string const, void**>, std::_Select1st<std::pair<std::string const, void**> >, std::less<std::string>, std::allocator<std::pair<std::string const, void**> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::string const, void**> >, std::string const&)@@Base+0x284>
+  7b8c2c:	f9402ba2 	ldr	x2, [x29, #80]
+  7b8c30:	913a42c1 	add	x1, x22, #0xe90
+  7b8c34:	aa0203e0 	mov	x0, x2
+  7b8c38:	f9400042 	ldr	x2, [x2]
+  7b8c3c:	f9401842 	ldr	x2, [x2, #48]
+  7b8c40:	d63f0040 	blr	x2
+  7b8c44:	aa0003f5 	mov	x21, x0
+  7b8c48:	b40003a0 	cbz	x0, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8c4c:	aa1303e0 	mov	x0, x19
+  7b8c50:	b9004fbf 	str	wzr, [x29, #76]
+  7b8c54:	94860155 	bl	29391a8 <std::_Rb_tree<std::string, std::pair<std::string const, void**>, std::_Select1st<std::pair<std::string const, void**> >, std::less<std::string>, std::allocator<std::pair<std::string const, void**> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::string const, void**> >, std::string const&)@@Base+0xe1c8>
+  7b8c58:	b4000140 	cbz	x0, 7b8c80 <JNI_OnLoad@@Base+0x174>
+  7b8c5c:	f9402ba4 	ldr	x4, [x29, #80]
+  7b8c60:	aa0003e2 	mov	x2, x0
+  7b8c64:	b9404fa3 	ldr	w3, [x29, #76]
+  7b8c68:	aa1503e1 	mov	x1, x21
+  7b8c6c:	aa0403e0 	mov	x0, x4
+  7b8c70:	f9400084 	ldr	x4, [x4]
+  7b8c74:	f9435c84 	ldr	x4, [x4, #1720]
+  7b8c78:	d63f0080 	blr	x4
+  7b8c7c:	37f80200 	tbnz	w0, #31, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8c80:	f9402ba0 	ldr	x0, [x29, #80]
+  7b8c84:	913a42c1 	add	x1, x22, #0xe90
+  7b8c88:	aa1503e2 	mov	x2, x21
+  7b8c8c:	9485c976 	bl	292b264 <std::_Rb_tree<std::string, std::pair<std::string const, void**>, std::_Select1st<std::pair<std::string const, void**> >, std::less<std::string>, std::allocator<std::pair<std::string const, void**> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::string const, void**> >, std::string const&)@@Base+0x284>
+  7b8c90:	528000c0 	mov	w0, #0x6                   	// #6
+  7b8c94:	72a00020 	movk	w0, #0x1, lsl #16
+  7b8c98:	f9463694 	ldr	x20, [x20, #3176]
+  7b8c9c:	f9402fa2 	ldr	x2, [x29, #88]
+  7b8ca0:	f9400281 	ldr	x1, [x20]
+  7b8ca4:	eb01005f 	cmp	x2, x1
+  7b8ca8:	540000e1 	b.ne	7b8cc4 <JNI_OnLoad@@Base+0x1b8>  // b.any
+  7b8cac:	a94153f3 	ldp	x19, x20, [sp, #16]
+  7b8cb0:	a9425bf5 	ldp	x21, x22, [sp, #32]
+  7b8cb4:	a8c67bfd 	ldp	x29, x30, [sp], #96
+  7b8cb8:	d65f03c0 	ret
+  7b8cbc:	12800000 	mov	w0, #0xffffffff            	// #-1
+  7b8cc0:	17fffff6 	b	7b8c98 <JNI_OnLoad@@Base+0x18c>
+  7b8cc4:	97ffa17b 	bl	7a12b0 <__stack_chk_fail@plt>

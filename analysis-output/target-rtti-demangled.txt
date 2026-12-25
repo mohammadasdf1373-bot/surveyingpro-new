@@ -1,0 +1,10 @@
+N3ocs14MeasureAreaJigE -> ocs::MeasureAreaJig
+N3ocs15MeasureAngleJigE -> ocs::MeasureAngleJig
+N3ocs7LineJigE -> ocs::LineJig
+N3ocs12McEdPlineCmdE -> ocs::McEdPlineCmd
+N3ocs8PlineJigE -> ocs::PlineJig
+N3ocs10GripEntityE -> ocs::GripEntity
+N3ocs11GripMgrImplE -> ocs::GripMgrImpl
+N3ocs15GripMgrListenerE -> ocs::GripMgrListener
+N3ocs8OsnapMgrE -> ocs::OsnapMgr
+N3ocs11OsnapRecordE -> ocs::OsnapRecord

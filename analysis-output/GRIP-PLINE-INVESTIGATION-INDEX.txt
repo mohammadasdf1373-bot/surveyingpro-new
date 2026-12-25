@@ -1,19 +1,527 @@
-## Candidate symbol matches
+## Exported target symbols
 00000000007b8b0c T JNI_OnLoad
 00000000007b8cc8 T JNI_OnUnload
 
-## Candidate JNI strings
-   c539 JNI_OnLoad
-   c567 JNI_OnUnload
-  15294 _ZNSt8__detail9_CompilerISt12regex_traitsIcEE14_M_alternativeEv
-2a7c390 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/relaxng.c
-2a7ef88 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/schematron.c
-2a82ab0 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xmlreader.c
-2a83420 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xmlregexp.c
-2a841c8 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xmlschemas.c
-2a8b750 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xmlschemastypes.c
-2a90100 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xpath.c
-2a91198 /Users/gstarmobile/Documents/jenkins-gitcode/native_android/google_main/source/third_party/xml/xpointer.c
-2a9fb20 N4ACIS25AUXLogicalVDirAlternativeE
+## RTTI class names
+N3ocs14MeasureAreaJigE -> ocs::MeasureAreaJig
+N3ocs15MeasureAngleJigE -> ocs::MeasureAngleJig
+N3ocs7LineJigE -> ocs::LineJig
+N3ocs12McEdPlineCmdE -> ocs::McEdPlineCmd
+N3ocs8PlineJigE -> ocs::PlineJig
+N3ocs10GripEntityE -> ocs::GripEntity
+N3ocs11GripMgrImplE -> ocs::GripMgrImpl
+N3ocs15GripMgrListenerE -> ocs::GripMgrListener
+N3ocs8OsnapMgrE -> ocs::OsnapMgr
+N3ocs11OsnapRecordE -> ocs::OsnapRecord
 
-## Candidate relocation matches
+## RTTI to vtable and function references
+
+### N3ocs11GripMgrImplE (type-name occurrences: 1)
+type-name VA=0x2b31080 section=.rodata offset=0x188220
+  typeinfo candidate=0x35245a0 (name ptr relocation at 0x35245a8)
+    vtable candidate=0x32d67f0 (typeinfo ref at 0x32d67e8)
+      slot 0x32d6800 -> code 0x281ca58 [.text]
+      slot 0x32d6808 -> code 0x2600d74 [.text]
+      slot 0x32d6810 -> code 0x281b208 [.text]
+      slot 0x32d6818 -> code 0x281b390 [.text]
+      slot 0x32d6830 -> code 0x281d2f0 [.text]
+      slot 0x32d6838 -> code 0x2707f74 [.text]
+      slot 0x32d6840 -> code 0x2707f7c [.text]
+      slot 0x32d6848 -> code 0x26fb4f4 [.text]
+      slot 0x32d6850 -> code 0x2816f60 [.text]
+      slot 0x32d6858 -> code 0x26fb4fc [.text]
+      slot 0x32d6860 -> code 0x2707f84 [.text]
+      slot 0x32d6868 -> code 0x2707f8c [.text]
+      slot 0x32d6870 -> code 0x2816f68 [.text]
+      slot 0x32d6878 -> code 0x2816f70 [.text]
+      slot 0x32d6880 -> code 0x2816f78 [.text]
+      slot 0x32d6888 -> code 0x2707f94 [.text]
+      slot 0x32d6890 -> code 0x26fb504 [.text]
+      slot 0x32d6898 -> code 0x26fb50c [.text]
+      slot 0x32d68b0 -> code 0x2816f84 [.text]
+      slot 0x32d68b8 -> code 0x2816f94 [.text]
+      slot 0x32d68c0 -> code 0x26f0c3c [.text]
+      slot 0x32d68c8 -> code 0x26f0c44 [.text]
+      slot 0x32d68d0 -> code 0x26f0c4c [.text]
+      slot 0x32d68d8 -> code 0x281a4d0 [.text]
+
+### N3ocs12McEdPlineCmdE (type-name occurrences: 1)
+type-name VA=0x2b2d930 section=.rodata offset=0x184ad0
+  typeinfo candidate=0x351de40 (name ptr relocation at 0x351de48)
+    vtable candidate=0x351df90 (typeinfo ref at 0x351df88)
+      slot 0x351dfa0 -> code 0x274096c [.text]
+      slot 0x351dfa8 -> code 0x2897270 [.text]
+      slot 0x351dfb0 -> code 0x2893240 [.text]
+      slot 0x351dfb8 -> code 0x2893248 [.text]
+      slot 0x351dfc0 -> code 0x2893250 [.text]
+      slot 0x351dfc8 -> code 0x27419b8 [.text]
+      slot 0x351dfd0 -> code 0x26df488 [.text]
+      slot 0x351dfd8 -> code 0x289329c [.text]
+      slot 0x351dfe0 -> code 0x26df490 [.text]
+      slot 0x351dfe8 -> code 0x2893224 [.text]
+      slot 0x351dff0 -> code 0x2893234 [.text]
+      slot 0x351dff8 -> code 0x2740af4 [.text]
+      slot 0x351e000 -> code 0x289727c [.text]
+      slot 0x351e008 -> code 0x2740e50 [.text]
+      slot 0x351e010 -> code 0x289728c [.text]
+      slot 0x351e018 -> code 0x2897294 [.text]
+      slot 0x351e020 -> code 0x289729c [.text]
+      slot 0x351e028 -> code 0x28972a4 [.text]
+      slot 0x351e030 -> code 0x28972ac [.text]
+      slot 0x351e038 -> code 0x28972b4 [.text]
+      slot 0x351e040 -> code 0x28972bc [.text]
+      slot 0x351e048 -> code 0x28972c4 [.text]
+      slot 0x351e050 -> code 0x28972cc [.text]
+      slot 0x351e058 -> code 0x28972d4 [.text]
+    vtable candidate=0x351e088 (typeinfo ref at 0x351e080)
+      slot 0x351e098 -> code 0x2740f80 [.text]
+      slot 0x351e0a0 -> code 0x26f0c44 [.text]
+      slot 0x351e0a8 -> code 0x26f0c4c [.text]
+      slot 0x351e0b0 -> code 0x26f0c54 [.text]
+      slot 0x351e0b8 -> code 0x26f0c5c [.text]
+      slot 0x351e0c0 -> code 0x26f0c64 [.text]
+      slot 0x351e150 -> code 0x2744d58 [.text]
+      slot 0x351e158 -> code 0x2745494 [.text]
+      slot 0x351e160 -> code 0x2744c28 [.text]
+      slot 0x351e168 -> code 0x2744518 [.text]
+      slot 0x351e170 -> code 0x2744058 [.text]
+      slot 0x351e178 -> code 0x274486c [.text]
+      slot 0x351e180 -> code 0x2743ee0 [.text]
+      slot 0x351e188 -> code 0x28af180 [.text]
+      slot 0x351e190 -> code 0x27447a8 [.text]
+      slot 0x351e1a8 -> code 0x2744dc8 [.text]
+      slot 0x351e1b0 -> code 0x274550c [.text]
+      slot 0x351e1b8 -> code 0x2744864 [.text]
+      slot 0x351e1c0 -> code 0x26f0c44 [.text]
+      slot 0x351e1c8 -> code 0x26f0c4c [.text]
+      slot 0x351e1d0 -> code 0x26f0c54 [.text]
+      slot 0x351e1d8 -> code 0x26f0c5c [.text]
+      slot 0x351e1e0 -> code 0x26f0c64 [.text]
+      slot 0x351e200 -> code 0x2743f5c [.text]
+
+### N3ocs8PlineJigE (type-name occurrences: 1)
+type-name VA=0x2b2d970 section=.rodata offset=0x184b10
+  typeinfo candidate=0x351de90 (name ptr relocation at 0x351de98)
+    vtable candidate=0x351dee0 (typeinfo ref at 0x351ded8)
+      slot 0x351def0 -> code 0x2742ee0 [.text]
+      slot 0x351def8 -> code 0x274127c [.text]
+      slot 0x351df00 -> code 0x2740b20 [.text]
+      slot 0x351df08 -> code 0x2741f20 [.text]
+      slot 0x351df10 -> code 0x2740964 [.text]
+      slot 0x351df18 -> code 0x28af180 [.text]
+      slot 0x351df20 -> code 0x2740f88 [.text]
+      slot 0x351df38 -> code 0x2743dcc [.text]
+      slot 0x351df40 -> code 0x2743ed8 [.text]
+      slot 0x351df48 -> code 0x2741274 [.text]
+      slot 0x351df50 -> code 0x26f0c44 [.text]
+      slot 0x351df58 -> code 0x26f0c4c [.text]
+      slot 0x351df60 -> code 0x26f0c54 [.text]
+      slot 0x351df68 -> code 0x26f0c5c [.text]
+      slot 0x351df70 -> code 0x26f0c64 [.text]
+      slot 0x351df90 -> code 0x27409f0 [.text]
+      slot 0x351df98 -> code 0x27418a4 [.text]
+      slot 0x351dfa0 -> code 0x274096c [.text]
+      slot 0x351dfa8 -> code 0x2897270 [.text]
+      slot 0x351dfb0 -> code 0x2893240 [.text]
+      slot 0x351dfb8 -> code 0x2893248 [.text]
+      slot 0x351dfc0 -> code 0x2893250 [.text]
+      slot 0x351dfc8 -> code 0x27419b8 [.text]
+      slot 0x351dfd0 -> code 0x26df488 [.text]
+    vtable candidate=0x351df38 (typeinfo ref at 0x351df30)
+      slot 0x351df48 -> code 0x2741274 [.text]
+      slot 0x351df50 -> code 0x26f0c44 [.text]
+      slot 0x351df58 -> code 0x26f0c4c [.text]
+      slot 0x351df60 -> code 0x26f0c54 [.text]
+      slot 0x351df68 -> code 0x26f0c5c [.text]
+      slot 0x351df70 -> code 0x26f0c64 [.text]
+      slot 0x351df90 -> code 0x27409f0 [.text]
+      slot 0x351df98 -> code 0x27418a4 [.text]
+      slot 0x351dfa0 -> code 0x274096c [.text]
+      slot 0x351dfa8 -> code 0x2897270 [.text]
+      slot 0x351dfb0 -> code 0x2893240 [.text]
+      slot 0x351dfb8 -> code 0x2893248 [.text]
+      slot 0x351dfc0 -> code 0x2893250 [.text]
+      slot 0x351dfc8 -> code 0x27419b8 [.text]
+      slot 0x351dfd0 -> code 0x26df488 [.text]
+      slot 0x351dfd8 -> code 0x289329c [.text]
+      slot 0x351dfe0 -> code 0x26df490 [.text]
+      slot 0x351dfe8 -> code 0x2893224 [.text]
+      slot 0x351dff0 -> code 0x2893234 [.text]
+      slot 0x351dff8 -> code 0x2740af4 [.text]
+      slot 0x351e000 -> code 0x289727c [.text]
+      slot 0x351e008 -> code 0x2740e50 [.text]
+      slot 0x351e010 -> code 0x289728c [.text]
+      slot 0x351e018 -> code 0x2897294 [.text]
+
+### N3ocs7LineJigE (type-name occurrences: 1)
+type-name VA=0x2b2d8c0 section=.rodata offset=0x184a60
+  typeinfo candidate=0x351dc50 (name ptr relocation at 0x351dc58)
+    vtable candidate=0x351dca0 (typeinfo ref at 0x351dc98)
+      slot 0x351dcb0 -> code 0x273f6b0 [.text]
+      slot 0x351dcb8 -> code 0x273f3fc [.text]
+      slot 0x351dcc0 -> code 0x273f29c [.text]
+      slot 0x351dcc8 -> code 0x273f504 [.text]
+      slot 0x351dcd0 -> code 0x273f084 [.text]
+      slot 0x351dcd8 -> code 0x28af180 [.text]
+      slot 0x351dce0 -> code 0x273f744 [.text]
+      slot 0x351dcf8 -> code 0x273ff90 [.text]
+      slot 0x351dd00 -> code 0x2740084 [.text]
+      slot 0x351dd08 -> code 0x273f8bc [.text]
+      slot 0x351dd10 -> code 0x26f0c44 [.text]
+      slot 0x351dd18 -> code 0x26f0c4c [.text]
+      slot 0x351dd20 -> code 0x26f0c54 [.text]
+      slot 0x351dd28 -> code 0x26f0c5c [.text]
+      slot 0x351dd30 -> code 0x26f0c64 [.text]
+      slot 0x351dd50 -> code 0x273f0fc [.text]
+      slot 0x351dd58 -> code 0x273f8c4 [.text]
+      slot 0x351dd60 -> code 0x273f08c [.text]
+      slot 0x351dd68 -> code 0x2897270 [.text]
+      slot 0x351dd70 -> code 0x2893240 [.text]
+      slot 0x351dd78 -> code 0x2893248 [.text]
+      slot 0x351dd80 -> code 0x2893250 [.text]
+      slot 0x351dd88 -> code 0x273f140 [.text]
+      slot 0x351dd90 -> code 0x26df488 [.text]
+    vtable candidate=0x351dcf8 (typeinfo ref at 0x351dcf0)
+      slot 0x351dd08 -> code 0x273f8bc [.text]
+      slot 0x351dd10 -> code 0x26f0c44 [.text]
+      slot 0x351dd18 -> code 0x26f0c4c [.text]
+      slot 0x351dd20 -> code 0x26f0c54 [.text]
+      slot 0x351dd28 -> code 0x26f0c5c [.text]
+      slot 0x351dd30 -> code 0x26f0c64 [.text]
+      slot 0x351dd50 -> code 0x273f0fc [.text]
+      slot 0x351dd58 -> code 0x273f8c4 [.text]
+      slot 0x351dd60 -> code 0x273f08c [.text]
+      slot 0x351dd68 -> code 0x2897270 [.text]
+      slot 0x351dd70 -> code 0x2893240 [.text]
+      slot 0x351dd78 -> code 0x2893248 [.text]
+      slot 0x351dd80 -> code 0x2893250 [.text]
+      slot 0x351dd88 -> code 0x273f140 [.text]
+      slot 0x351dd90 -> code 0x26df488 [.text]
+      slot 0x351dd98 -> code 0x289329c [.text]
+      slot 0x351dda0 -> code 0x26df490 [.text]
+      slot 0x351dda8 -> code 0x2893224 [.text]
+      slot 0x351ddb0 -> code 0x2893234 [.text]
+      slot 0x351ddb8 -> code 0x273f4d8 [.text]
+      slot 0x351ddc0 -> code 0x289727c [.text]
+      slot 0x351ddc8 -> code 0x2897284 [.text]
+      slot 0x351ddd0 -> code 0x289728c [.text]
+      slot 0x351ddd8 -> code 0x2897294 [.text]
+
+### N3ocs10GripEntityE (type-name occurrences: 1)
+type-name VA=0x2b30ff0 section=.rodata offset=0x188190
+  typeinfo candidate=0x35240e0 (name ptr relocation at 0x35240e8)
+    vtable candidate=0x3524110 (typeinfo ref at 0x3524108)
+      slot 0x3524120 -> code 0x1a509e8 [.text]
+      slot 0x3524128 -> code 0x2462a70 [.text]
+      slot 0x3524130 -> code 0x1a3bfb0 [.text]
+      slot 0x3524138 -> code 0x1c89874 [.text]
+      slot 0x3524140 -> code 0x1c956a4 [.text]
+      slot 0x3524148 -> code 0x1c89888 [.text]
+      slot 0x3524150 -> code 0x24628e4 [.text]
+      slot 0x3524158 -> code 0x1e19024 [.text]
+      slot 0x3524160 -> code 0x24628b8 [.text]
+      slot 0x3524168 -> code 0x24628ac [.text]
+      slot 0x3524170 -> code 0x2462964 [.text]
+      slot 0x3524178 -> code 0x8aebfc [.text]
+      slot 0x3524180 -> code 0x1c895ac [.text]
+      slot 0x3524188 -> code 0x1c895d0 [.text]
+      slot 0x3524190 -> code 0x1c8cb38 [.text]
+      slot 0x3524198 -> code 0x1c8cb68 [.text]
+      slot 0x35241a0 -> code 0x2815098 [.text]
+      slot 0x35241a8 -> code 0x1e1754c [.text]
+      slot 0x35241b0 -> code 0x2814fd0 [.text]
+      slot 0x35241b8 -> code 0x1e02334 [.text]
+      slot 0x35241c0 -> code 0x242e900 [.text]
+      slot 0x35241c8 -> code 0x242e910 [.text]
+      slot 0x35241d0 -> code 0x246aa18 [.text]
+      slot 0x35241d8 -> code 0x1c8b150 [.text]
+
+### N3ocs15GripMgrListenerE (type-name occurrences: 1)
+type-name VA=0x2b310a0 section=.rodata offset=0x188240
+  typeinfo candidate=0x35245b8 (name ptr relocation at 0x35245c0)
+    vtable candidate=0x32d68b0 (typeinfo ref at 0x32d68a8)
+      slot 0x32d68c0 -> code 0x26f0c3c [.text]
+      slot 0x32d68c8 -> code 0x26f0c44 [.text]
+      slot 0x32d68d0 -> code 0x26f0c4c [.text]
+      slot 0x32d68d8 -> code 0x281a4d0 [.text]
+      slot 0x32d68e0 -> code 0x26f0c5c [.text]
+      slot 0x32d68e8 -> code 0x26f0c64 [.text]
+      slot 0x32d6900 -> code 0x2816f80 [.text]
+      slot 0x32d6908 -> code 0x2816f90 [.text]
+      slot 0x32d6910 -> code 0x26f0c3c [.text]
+      slot 0x32d6918 -> code 0x281d7e4 [.text]
+      slot 0x32d6920 -> code 0x26f0c4c [.text]
+      slot 0x32d6928 -> code 0x26f0c54 [.text]
+      slot 0x32d6930 -> code 0x26f0c5c [.text]
+      slot 0x32d6938 -> code 0x26f0c64 [.text]
+      slot 0x32d6950 -> code 0x17f743c [.text]
+      slot 0x32d6958 -> code 0x17f7440 [.text]
+      slot 0x32d6960 -> code 0x17f7444 [.text]
+      slot 0x32d6968 -> code 0x17f7448 [.text]
+      slot 0x32d6970 -> code 0x28207e8 [.text]
+      slot 0x32d6978 -> code 0x17f7450 [.text]
+      slot 0x32d6980 -> code 0x17f7454 [.text]
+      slot 0x32d6988 -> code 0x17f7458 [.text]
+      slot 0x32d6990 -> code 0x17f745c [.text]
+      slot 0x32d6998 -> code 0x17f7460 [.text]
+
+### N3ocs8OsnapMgrE (type-name occurrences: 1)
+type-name VA=0x2b31220 section=.rodata offset=0x1883c0
+  typeinfo candidate=0x3524bf0 (name ptr relocation at 0x3524bf8)
+    vtable candidate=0x32d6950 (typeinfo ref at 0x32d6948)
+      slot 0x32d6960 -> code 0x17f7444 [.text]
+      slot 0x32d6968 -> code 0x17f7448 [.text]
+      slot 0x32d6970 -> code 0x28207e8 [.text]
+      slot 0x32d6978 -> code 0x17f7450 [.text]
+      slot 0x32d6980 -> code 0x17f7454 [.text]
+      slot 0x32d6988 -> code 0x17f7458 [.text]
+      slot 0x32d6990 -> code 0x17f745c [.text]
+      slot 0x32d6998 -> code 0x17f7460 [.text]
+      slot 0x32d69a0 -> code 0x17f7464 [.text]
+      slot 0x32d69a8 -> code 0x17f7468 [.text]
+      slot 0x32d69b0 -> code 0x17f746c [.text]
+      slot 0x32d69b8 -> code 0x17f7470 [.text]
+      slot 0x32d69c0 -> code 0x17f7474 [.text]
+      slot 0x32d69c8 -> code 0x17f7478 [.text]
+      slot 0x32d69d0 -> code 0x17f747c [.text]
+      slot 0x32d69d8 -> code 0x17f7480 [.text]
+      slot 0x32d69e0 -> code 0x17f7484 [.text]
+      slot 0x32d69e8 -> code 0x17f7488 [.text]
+      slot 0x32d6a00 -> code 0x2825660 [.text]
+      slot 0x32d6a08 -> code 0x2825d10 [.text]
+      slot 0x32d6a20 -> code 0x282fa88 [.text]
+      slot 0x32d6a28 -> code 0x282fae4 [.text]
+      slot 0x32d6a40 -> code 0x2831458 [.text]
+      slot 0x32d6a48 -> code 0x28316e4 [.text]
+
+### N3ocs11OsnapRecordE (type-name occurrences: 1)
+type-name VA=0x2b312b0 section=.rodata offset=0x188450
+  typeinfo candidate=0x3524c18 (name ptr relocation at 0x3524c20)
+    vtable candidate=0x32d6a20 (typeinfo ref at 0x32d6a18)
+      slot 0x32d6a40 -> code 0x2831458 [.text]
+      slot 0x32d6a48 -> code 0x28316e4 [.text]
+      slot 0x32d6a50 -> code 0x282fb94 [.text]
+      slot 0x32d6a58 -> code 0x282fe00 [.text]
+      slot 0x32d6a60 -> code 0x2830518 [.text]
+      slot 0x32d6a68 -> code 0x282fb50 [.text]
+      slot 0x32d6a70 -> code 0x282fb58 [.text]
+      slot 0x32d6a78 -> code 0x282fd38 [.text]
+      slot 0x32d6a80 -> code 0x282fb48 [.text]
+      slot 0x32d6a88 -> code 0x282ff00 [.text]
+      slot 0x32d6a90 -> code 0x283002c [.text]
+      slot 0x32d6ab0 -> code 0x28316a4 [.text]
+      slot 0x32d6ab8 -> code 0x28316b4 [.text]
+      slot 0x32d6ac0 -> code 0x282fc20 [.text]
+      slot 0x32d6ac8 -> code 0x282fe00 [.text]
+      slot 0x32d6ad0 -> code 0x2830518 [.text]
+      slot 0x32d6ad8 -> code 0x28305d0 [.text]
+      slot 0x32d6ae0 -> code 0x2830580 [.text]
+      slot 0x32d6ae8 -> code 0x282fd38 [.text]
+      slot 0x32d6af0 -> code 0x282fb48 [.text]
+      slot 0x32d6af8 -> code 0x282ff00 [.text]
+      slot 0x32d6b00 -> code 0x283002c [.text]
+      slot 0x32d6b20 -> code 0x2831664 [.text]
+      slot 0x32d6b28 -> code 0x2831674 [.text]
+
+### N3ocs14MeasureAreaJigE (type-name occurrences: 1)
+type-name VA=0x2b2bf30 section=.rodata offset=0x1830d0
+  typeinfo candidate=0x351ba20 (name ptr relocation at 0x351ba28)
+    vtable candidate=0x32d57d0 (typeinfo ref at 0x32d57c8)
+      slot 0x32d57e0 -> code 0x27126a8 [.text]
+      slot 0x32d57e8 -> code 0x271155c [.text]
+      slot 0x32d57f0 -> code 0x27118e0 [.text]
+      slot 0x32d57f8 -> code 0x271135c [.text]
+      slot 0x32d5800 -> code 0x271113c [.text]
+      slot 0x32d5808 -> code 0x2711118 [.text]
+      slot 0x32d5810 -> code 0x2716864 [.text]
+      slot 0x32d5828 -> code 0x2714ad4 [.text]
+      slot 0x32d5830 -> code 0x2714b48 [.text]
+      slot 0x32d5838 -> code 0x27168c8 [.text]
+      slot 0x32d5840 -> code 0x26f0c44 [.text]
+      slot 0x32d5848 -> code 0x26f0c4c [.text]
+      slot 0x32d5850 -> code 0x26f0c54 [.text]
+      slot 0x32d5858 -> code 0x26f0c5c [.text]
+      slot 0x32d5860 -> code 0x26f0c64 [.text]
+      slot 0x32d5880 -> code 0x27251b8 [.text]
+      slot 0x32d5888 -> code 0x2725224 [.text]
+      slot 0x32d5890 -> code 0x2722ed8 [.text]
+      slot 0x32d5898 -> code 0x2722d18 [.text]
+      slot 0x32d58a0 -> code 0x27230d8 [.text]
+      slot 0x32d58a8 -> code 0x2722b18 [.text]
+      slot 0x32d58b0 -> code 0x2722224 [.text]
+      slot 0x32d58b8 -> code 0x2722200 [.text]
+      slot 0x32d58c0 -> code 0x2723568 [.text]
+    vtable candidate=0x32d5828 (typeinfo ref at 0x32d5820)
+      slot 0x32d5838 -> code 0x27168c8 [.text]
+      slot 0x32d5840 -> code 0x26f0c44 [.text]
+      slot 0x32d5848 -> code 0x26f0c4c [.text]
+      slot 0x32d5850 -> code 0x26f0c54 [.text]
+      slot 0x32d5858 -> code 0x26f0c5c [.text]
+      slot 0x32d5860 -> code 0x26f0c64 [.text]
+      slot 0x32d5880 -> code 0x27251b8 [.text]
+      slot 0x32d5888 -> code 0x2725224 [.text]
+      slot 0x32d5890 -> code 0x2722ed8 [.text]
+      slot 0x32d5898 -> code 0x2722d18 [.text]
+      slot 0x32d58a0 -> code 0x27230d8 [.text]
+      slot 0x32d58a8 -> code 0x2722b18 [.text]
+      slot 0x32d58b0 -> code 0x2722224 [.text]
+      slot 0x32d58b8 -> code 0x2722200 [.text]
+      slot 0x32d58c0 -> code 0x2723568 [.text]
+      slot 0x32d58d8 -> code 0x272521c [.text]
+      slot 0x32d58e0 -> code 0x2725290 [.text]
+      slot 0x32d58e8 -> code 0x2723660 [.text]
+      slot 0x32d58f0 -> code 0x26f0c44 [.text]
+      slot 0x32d58f8 -> code 0x26f0c4c [.text]
+      slot 0x32d5900 -> code 0x26f0c54 [.text]
+      slot 0x32d5908 -> code 0x26f0c5c [.text]
+      slot 0x32d5910 -> code 0x26f0c64 [.text]
+      slot 0x32d5930 -> code 0x2730ff8 [.text]
+
+### N3ocs15MeasureAngleJigE (type-name occurrences: 1)
+type-name VA=0x2b2c6d0 section=.rodata offset=0x183870
+  typeinfo candidate=0x351c2a0 (name ptr relocation at 0x351c2a8)
+    vtable candidate=0x351c3e0 (typeinfo ref at 0x351c3d8)
+      slot 0x351c3f0 -> code 0x271e5b4 [.text]
+      slot 0x351c3f8 -> code 0x271d25c [.text]
+      slot 0x351c400 -> code 0x271d3f0 [.text]
+      slot 0x351c408 -> code 0x271d130 [.text]
+      slot 0x351c410 -> code 0x271cf14 [.text]
+      slot 0x351c418 -> code 0x28af180 [.text]
+      slot 0x351c430 -> code 0x271cf80 [.text]
+      slot 0x351c438 -> code 0x271d668 [.text]
+      slot 0x351c440 -> code 0x271cf1c [.text]
+      slot 0x351c448 -> code 0x2897270 [.text]
+      slot 0x351c450 -> code 0x2893240 [.text]
+      slot 0x351c458 -> code 0x2893248 [.text]
+      slot 0x351c460 -> code 0x2893250 [.text]
+      slot 0x351c468 -> code 0x271cfc4 [.text]
+      slot 0x351c470 -> code 0x26df488 [.text]
+      slot 0x351c478 -> code 0x289329c [.text]
+      slot 0x351c480 -> code 0x26df490 [.text]
+      slot 0x351c488 -> code 0x2893224 [.text]
+      slot 0x351c490 -> code 0x2893234 [.text]
+      slot 0x351c498 -> code 0x271d3c4 [.text]
+      slot 0x351c4a0 -> code 0x289727c [.text]
+      slot 0x351c4a8 -> code 0x2897284 [.text]
+      slot 0x351c4b0 -> code 0x289728c [.text]
+      slot 0x351c4b8 -> code 0x2897294 [.text]
+
+## JNI_OnLoad disassembly
+
+extracted/libgstarcadmc.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000007b8b0c <JNI_OnLoad@@Base>:
+  7b8b0c:	a9ba7bfd 	stp	x29, x30, [sp, #-96]!
+  7b8b10:	910003fd 	mov	x29, sp
+  7b8b14:	a90153f3 	stp	x19, x20, [sp, #16]
+  7b8b18:	b0016bd4 	adrp	x20, 3531000 <vtable for __cxxabiv1::__pbase_type_info@@Base+0x1e00>
+  7b8b1c:	aa0003f3 	mov	x19, x0
+  7b8b20:	90000000 	adrp	x0, 7b8000 <log@plt+0x15870>
+  7b8b24:	f9002bbf 	str	xzr, [x29, #80]
+  7b8b28:	912b8000 	add	x0, x0, #0xae0
+  7b8b2c:	b9004fbf 	str	wzr, [x29, #76]
+  7b8b30:	f9463681 	ldr	x1, [x20, #3176]
+  7b8b34:	a9025bf5 	stp	x21, x22, [sp, #32]
+  7b8b38:	f9400021 	ldr	x1, [x1]
+  7b8b3c:	f9002fa1 	str	x1, [x29, #88]
+  7b8b40:	948618be 	bl	293ee38 <std::_Function_base::_Base_manager<JniThumbnailCB>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)@@Base+0x5b28>
+  7b8b44:	b4000bd3 	cbz	x19, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8b48:	f9400263 	ldr	x3, [x19]
+  7b8b4c:	528000c2 	mov	w2, #0x6                   	// #6
+  7b8b50:	72a00022 	movk	w2, #0x1, lsl #16
+  7b8b54:	aa1303e0 	mov	x0, x19
+  7b8b58:	910143a1 	add	x1, x29, #0x50
+  7b8b5c:	f9401863 	ldr	x3, [x3, #48]
+  7b8b60:	d63f0060 	blr	x3
+  7b8b64:	35000ac0 	cbnz	w0, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8b68:	f9402ba2 	ldr	x2, [x29, #80]
+  7b8b6c:	90010f95 	adrp	x21, 29a8000 <_Unwind_Backtrace@@Base+0xde8>
+  7b8b70:	9139e2a1 	add	x1, x21, #0xe78
+  7b8b74:	aa0203e0 	mov	x0, x2
+  7b8b78:	f9400042 	ldr	x2, [x2]
+  7b8b7c:	f9401842 	ldr	x2, [x2, #48]
+  7b8b80:	d63f0040 	blr	x2
+  7b8b84:	f9001fa0 	str	x0, [x29, #56]
+  7b8b88:	b40009a0 	cbz	x0, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8b8c:	910183b3 	add	x19, x29, #0x60
+  7b8b90:	b81ece7f 	str	wzr, [x19, #-20]!
+  7b8b94:	aa1303e0 	mov	x0, x19
+  7b8b98:	9486017e 	bl	2939190 <std::_Rb_tree<std::string, std::pair<std::string const, void**>, std::_Select1st<std::pair<std::string const, void**> >, std::less<std::string>, std::allocator<std::pair<std::string const, void**> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::string const, void**> >, std::string const&)@@Base+0xe1b0>
+  7b8b9c:	f9401fa1 	ldr	x1, [x29, #56]
+  7b8ba0:	b4000120 	cbz	x0, 7b8bc4 <JNI_OnLoad@@Base+0xb8>
+  7b8ba4:	f9402ba4 	ldr	x4, [x29, #80]
+  7b8ba8:	aa0003e2 	mov	x2, x0
+  7b8bac:	b9404fa3 	ldr	w3, [x29, #76]
+  7b8bb0:	aa0403e0 	mov	x0, x4
+  7b8bb4:	f9400084 	ldr	x4, [x4]
+  7b8bb8:	f9435c84 	ldr	x4, [x4, #1720]
+  7b8bbc:	d63f0080 	blr	x4
+  7b8bc0:	37f807e0 	tbnz	w0, #31, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8bc4:	f9402ba2 	ldr	x2, [x29, #80]
+  7b8bc8:	9139e2a1 	add	x1, x21, #0xe78
+  7b8bcc:	aa0203e0 	mov	x0, x2
+  7b8bd0:	f9400042 	ldr	x2, [x2]
+  7b8bd4:	f9401842 	ldr	x2, [x2, #48]
+  7b8bd8:	d63f0040 	blr	x2
+  7b8bdc:	aa0003f6 	mov	x22, x0
+  7b8be0:	b40006e0 	cbz	x0, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8be4:	aa1303e0 	mov	x0, x19
+  7b8be8:	b9004fbf 	str	wzr, [x29, #76]
+  7b8bec:	94860164 	bl	293917c <std::_Rb_tree<std::string, std::pair<std::string const, void**>, std::_Select1st<std::pair<std::string const, void**> >, std::less<std::string>, std::allocator<std::pair<std::string const, void**> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::string const, void**> >, std::string const&)@@Base+0xe19c>
+  7b8bf0:	b4000140 	cbz	x0, 7b8c18 <JNI_OnLoad@@Base+0x10c>
+  7b8bf4:	f9402ba4 	ldr	x4, [x29, #80]
+  7b8bf8:	aa0003e2 	mov	x2, x0
+  7b8bfc:	b9404fa3 	ldr	w3, [x29, #76]
+  7b8c00:	aa1603e1 	mov	x1, x22
+  7b8c04:	aa0403e0 	mov	x0, x4
+  7b8c08:	f9400084 	ldr	x4, [x4]
+  7b8c0c:	f9435c84 	ldr	x4, [x4, #1720]
+  7b8c10:	d63f0080 	blr	x4
+  7b8c14:	37f80540 	tbnz	w0, #31, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8c18:	f9402ba0 	ldr	x0, [x29, #80]
+  7b8c1c:	9139e2a1 	add	x1, x21, #0xe78
+  7b8c20:	aa1603e2 	mov	x2, x22
+  7b8c24:	90010f96 	adrp	x22, 29a8000 <_Unwind_Backtrace@@Base+0xde8>
+  7b8c28:	9485c98f 	bl	292b264 <std::_Rb_tree<std::string, std::pair<std::string const, void**>, std::_Select1st<std::pair<std::string const, void**> >, std::less<std::string>, std::allocator<std::pair<std::string const, void**> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::string const, void**> >, std::string const&)@@Base+0x284>
+  7b8c2c:	f9402ba2 	ldr	x2, [x29, #80]
+  7b8c30:	913a42c1 	add	x1, x22, #0xe90
+  7b8c34:	aa0203e0 	mov	x0, x2
+  7b8c38:	f9400042 	ldr	x2, [x2]
+  7b8c3c:	f9401842 	ldr	x2, [x2, #48]
+  7b8c40:	d63f0040 	blr	x2
+  7b8c44:	aa0003f5 	mov	x21, x0
+  7b8c48:	b40003a0 	cbz	x0, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8c4c:	aa1303e0 	mov	x0, x19
+  7b8c50:	b9004fbf 	str	wzr, [x29, #76]
+  7b8c54:	94860155 	bl	29391a8 <std::_Rb_tree<std::string, std::pair<std::string const, void**>, std::_Select1st<std::pair<std::string const, void**> >, std::less<std::string>, std::allocator<std::pair<std::string const, void**> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::string const, void**> >, std::string const&)@@Base+0xe1c8>
+  7b8c58:	b4000140 	cbz	x0, 7b8c80 <JNI_OnLoad@@Base+0x174>
+  7b8c5c:	f9402ba4 	ldr	x4, [x29, #80]
+  7b8c60:	aa0003e2 	mov	x2, x0
+  7b8c64:	b9404fa3 	ldr	w3, [x29, #76]
+  7b8c68:	aa1503e1 	mov	x1, x21
+  7b8c6c:	aa0403e0 	mov	x0, x4
+  7b8c70:	f9400084 	ldr	x4, [x4]
+  7b8c74:	f9435c84 	ldr	x4, [x4, #1720]
+  7b8c78:	d63f0080 	blr	x4
+  7b8c7c:	37f80200 	tbnz	w0, #31, 7b8cbc <JNI_OnLoad@@Base+0x1b0>
+  7b8c80:	f9402ba0 	ldr	x0, [x29, #80]
+  7b8c84:	913a42c1 	add	x1, x22, #0xe90
+  7b8c88:	aa1503e2 	mov	x2, x21
+  7b8c8c:	9485c976 	bl	292b264 <std::_Rb_tree<std::string, std::pair<std::string const, void**>, std::_Select1st<std::pair<std::string const, void**> >, std::less<std::string>, std::allocator<std::pair<std::string const, void**> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::string const, void**> >, std::string const&)@@Base+0x284>
+  7b8c90:	528000c0 	mov	w0, #0x6                   	// #6
+  7b8c94:	72a00020 	movk	w0, #0x1, lsl #16
+  7b8c98:	f9463694 	ldr	x20, [x20, #3176]
+  7b8c9c:	f9402fa2 	ldr	x2, [x29, #88]
+  7b8ca0:	f9400281 	ldr	x1, [x20]
+  7b8ca4:	eb01005f 	cmp	x2, x1
+  7b8ca8:	540000e1 	b.ne	7b8cc4 <JNI_OnLoad@@Base+0x1b8>  // b.any
+  7b8cac:	a94153f3 	ldp	x19, x20, [sp, #16]
+  7b8cb0:	a9425bf5 	ldp	x21, x22, [sp, #32]
+  7b8cb4:	a8c67bfd 	ldp	x29, x30, [sp], #96
+  7b8cb8:	d65f03c0 	ret
+  7b8cbc:	12800000 	mov	w0, #0xffffffff            	// #-1
+  7b8cc0:	17fffff6 	b	7b8c98 <JNI_OnLoad@@Base+0x18c>
+  7b8cc4:	97ffa17b 	bl	7a12b0 <__stack_chk_fail@plt>
