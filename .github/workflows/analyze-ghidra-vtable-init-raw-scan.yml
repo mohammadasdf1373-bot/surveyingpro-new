@@ -127,6 +127,9 @@ jobs:
                     }
                   }catch(Exception ex){out.println("[RAW_WORD_ERR] at="+hx(a)+" "+ex.getMessage());}
                 }
+                for(long a:new long[]{0x2c2a400L,0x2c2a410L,0x2c2a420L,0x362cee0L,0x3628c30L}){
+                  try{byte[] bb=new byte[96];currentProgram.getMemory().getBytes(toAddr(a),bb);StringBuilder hxbuf=new StringBuilder(),asc=new StringBuilder();for(byte z:bb){hxbuf.append(String.format("%02x ",z&255));if(z==0)asc.append('\\0');else if((z&255)>=32&&(z&255)<=126)asc.append((char)(z&255));else asc.append('.');}out.println("[RAW_BYTES] at="+hx(a)+" hex="+hxbuf+" ascii="+asc);}catch(Exception ex){out.println("[RAW_BYTES_ERR] at="+hx(a)+" "+ex.getMessage());}
+                }
                 for(long v:vt){List<String> l=hits.get(v);out.println("\n===== VTABLE "+hx(v)+" hits="+l.size()+" =====");for(String x:l)out.println(x);}
                 out.println("[END]");
               }
