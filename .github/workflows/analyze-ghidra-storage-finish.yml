@@ -240,6 +240,10 @@ jobs:
                     if(line.contains("PlineJig")) vtClass="PlineJig";
                     else if(line.contains("McEdPlineCmd")) vtClass="McEdPlineCmd";
                     else if(line.contains("LineJig")) vtClass="LineJig";
+                    else if(line.contains("IcDynArrayBaseIP14IcGePolyline2dE")) vtClass="IcDynArrayBaseIP14IcGePolyline2dE";
+                    else if(line.contains("IcDynArrayBaseI14IcGePolyline2dE")) vtClass="IcDynArrayBaseI14IcGePolyline2dE";
+                    else if(line.contains("IcListIP14IcGePolyline2dE")) vtClass="IcListIP14IcGePolyline2dE";
+                    else if(line.contains("IcGePolyline2d")) vtClass="IcGePolyline2d";
                     else if(line.contains("OdDb2dPolyline")) vtClass="OdDb2dPolyline";
                     else if(line.contains("OdDb3dPolyline")) vtClass="OdDb3dPolyline";
                     else if(line.contains("OdDbPolyline")) vtClass="OdDbPolyline";
