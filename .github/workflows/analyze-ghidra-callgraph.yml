@@ -161,7 +161,7 @@ jobs:
           mkdir -p /tmp/ghidra-project
           "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project HOKCallGraph \
             -import extracted/libgstarcadmc.so \
-            -noanalysis \
+            -analysisTimeoutPerFile 1800 \
             -max-cpu 2 \
             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
             -postScript PolylineLineCallGraph.java \
