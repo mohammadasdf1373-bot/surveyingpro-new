@@ -75,7 +75,8 @@ jobs:
               "10OdDbEntity", "10OdDbObject", "12OdDb2dVertex", "20OdDb3dPolylineVertex",
               "16OdObjectWithImplI12OdDbPolyline16OdDbPolylineImplE",
               "16OdObjectWithImplI14OdDb2dPolyline18OdDb2dPolylineImplE",
-              "16OdObjectWithImplI14OdDb3dPolyline18OdDb3dPolylineImplE"\n          ]
+              "16OdObjectWithImplI14OdDb3dPolyline18OdDb3dPolylineImplE"
+          ]
           out = []
           with open(path, "rb") as f:
               elf = ELFFile(f)
