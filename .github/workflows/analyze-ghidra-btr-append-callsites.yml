@@ -97,7 +97,7 @@ jobs:
               long[] calls={0x273c280L,0x27447e0L,0x22f1bb0L,0x22f2c84L,0x22f4204L};
               DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
-                out.println("Candidate BlockTableRecordImpl slot +0x1a8 callsites. These are candidates, not assumed final DB appends.");
+                out.println("Candidate BlockTableRecordImpl slot +0x1a8 and OdDbPolyline slot +0x128 callsites. Resolve each receiver before classifying a persistent append.");
                 for(long call:calls)traceCall(call,dc,out);
                 out.println("\n===== TARGET METHOD 0x2037f7c =====");dumpFunction(toAddr(0x2037f7cL),dc,out);
                 out.println("\n===== OTHER IMPLEMENTATION SLOT 0x2038240 =====");dumpFunction(toAddr(0x2038240L),dc,out);
