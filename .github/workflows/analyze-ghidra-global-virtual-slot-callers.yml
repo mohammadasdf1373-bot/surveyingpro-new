@@ -1,0 +1,134 @@
+name: Ghidra Global Virtual Slot Caller Scan
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-global-virtual-slot-callers.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-global-virtual-slot-callers
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create whole-text virtual slot scanner
+        run: |
+          cat > ghidra_scripts/GlobalVirtualSlotCallers.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.program.model.mem.*;
+          import ghidra.program.model.address.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class GlobalVirtualSlotCallers extends GhidraScript {
+            private long word(byte[] b,int i){return (b[i]&255L)|((b[i+1]&255L)<<8)|((b[i+2]&255L)<<16)|((b[i+3]&255L)<<24);}
+            private boolean ldr64(long w){return (w&0xffc00000L)==0xf9400000L;}
+            private int rt(long w){return (int)(w&31);}
+            private int rn(long w){return (int)((w>>>5)&31);}
+            private long imm(long w){return ((w>>>10)&0xfffL)<<3;}
+            private boolean blr(long w){return (w&0xfffffc1fL)==0xd63f0000L;}
+            private int blrRn(long w){return (int)((w>>>5)&31);}
+            private String hx(long v){return "0x"+Long.toHexString(v);}
+            public void run() throws Exception {
+              long[] wanted={0x48L,0x128L};
+              long bytes=0,blrCount=0,slotLoadCount=0,pairCount=0;
+              List<String> hits=new ArrayList<>();
+              for(MemoryBlock block:currentProgram.getMemory().getBlocks()){
+                if(!block.isExecute())continue;
+                long size=block.getSize();if(size<4||size>Integer.MAX_VALUE)continue;
+                byte[] data=new byte[(int)size];currentProgram.getMemory().getBytes(block.getStart(),data);bytes+=size;
+                long base=block.getStart().getOffset();
+                for(int i=24;i+4<=data.length;i+=4){
+                  long call=word(data,i);if(!blr(call))continue;blrCount++;
+                  int target=blrRn(call);
+                  for(int back=1;back<=6;back++){
+                    int p=i-back*4;if(p<0)break;long load=word(data,p);
+                    if(!ldr64(load)||rt(load)!=target)continue;
+                    long off=imm(load);if(off!=0x48L&&off!=0x128L)continue;
+                    slotLoadCount++;
+                    int baseReg=rn(load);boolean vtableLoad=false;int vtableAt=-1;
+                    for(int b=1;b<=4;b++){
+                      int q=p-b*4;if(q<0)break;long prev=word(data,q);
+                      if(ldr64(prev)&&rt(prev)==baseReg&&imm(prev)==0){vtableLoad=true;vtableAt=q;break;}
+                    }
+                    if(vtableLoad)pairCount++;
+                    String quality=vtableLoad?"STRONG_OBJECT_VTABLE_SLOT":"SLOT_LOAD_ONLY";
+                    StringBuilder context=new StringBuilder();
+                    int start=Math.max(0,i-24);
+                    for(int q=start;q<=i;q+=4){if(q+4>data.length)break;context.append(hx(base+q)).append(":").append(hx(word(data,q))).append(" ");}
+                    hits.add("[VIRTUAL_SLOT_CALL] quality="+quality+" slot_offset="+hx(off)+
+                      " callsite="+hx(base+i)+" blr_reg=x"+target+" slot_base_reg=x"+baseReg+
+                      " slot_load="+hx(base+p)+(vtableLoad?" vtable_load="+hx(base+vtableAt):"")+
+                      " block="+block.getName()+" context="+context);
+                    break;
+                  }
+                }
+              }
+              Collections.sort(hits);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("Whole executable-memory ARM64 BLR scan; slot offsets target BlockTableRecordImpl secondary vtable +0x48 and OdDbPolyline wrapper vtable +0x128.");
+                out.println("executable_bytes_scanned="+bytes);
+                out.println("blr_instructions_scanned="+blrCount);
+                out.println("matching_slot_loads="+slotLoadCount);
+                out.println("strong_object_vtable_slot_pairs="+pairCount);
+                out.println("matching_call_sites="+hits.size());
+                for(String h:hits)out.println(h);
+                out.println("[END]");
+              }
+            }
+          }
+          JAVA
+      - name: Run global virtual slot scan
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project GlobalVirtualSlotCallers             -import extracted/libgstarcadmc.so -noanalysis             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts"             -postScript GlobalVirtualSlotCallers.java "$GITHUB_WORKSPACE/analysis-output/global-virtual-slot-callers.txt"             -deleteProject             -log "$GITHUB_WORKSPACE/analysis-output/global-virtual-slot-callers.log"             -scriptlog "$GITHUB_WORKSPACE/analysis-output/global-virtual-slot-callers-script.log"
+          test -s analysis-output/global-virtual-slot-callers.txt
+      - name: Publish global virtual slot report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis-output/global-virtual-slot-callers.txt analysis-output/global-virtual-slot-callers.log analysis-output/global-virtual-slot-callers-script.log
+          git commit -m "Scan global callers of database virtual slots" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 3))
+          done
+      - name: Upload virtual slot report
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-virtual-slot-callers
+          path: |
+            analysis-output/global-virtual-slot-callers.txt
+            analysis-output/global-virtual-slot-callers.log
+            analysis-output/global-virtual-slot-callers-script.log
+          retention-days: 14
