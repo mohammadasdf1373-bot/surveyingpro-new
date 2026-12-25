@@ -100,7 +100,16 @@ jobs:
                       0x2897010L, 0x28951c0L, 0x28908acL, 0x288d6a8L, 0x288b4fcL,
                       0x1845ca4L, 0x1845c78L, 0x1845d50L, 0x1845fb0L,
                       0x1b9a464L, 0x1b9e120L, 0x207b330L,
-                      0x2743178L, 0x273d490L, 0x2740570L, 0x27419b8L
+                      0x2743178L, 0x273d490L, 0x2740570L, 0x27419b8L,
+                      // Callsite owners from the global BTR slot +0xa0 scan; resolve receiver type and argument flow.
+                      0x2775d88L, 0x2778928L, 0x2792bbcL, 0x27930c8L, 0x2793504L, 0x27936f0L,
+                      0x27acbdcL, 0x27bdde8L, 0x27be8d4L, 0x27bedb4L,
+                      0x27c0c20L, 0x27c17b4L, 0x27c2658L, 0x27c37e0L, 0x27c61e4L,
+                      0x27c756cL, 0x27cb044L, 0x27cdbe4L, 0x276f0c0L, 0x27df510L, 0x27f04d0L,
+                      0x282789cL, 0x2839c08L, 0x2839c78L, 0x284ada8L, 0x284d260L,
+                      0x2858a80L, 0x285ba88L, 0x285d818L, 0x2861f18L, 0x2866438L,
+                      0x2871958L, 0x28c3af8L, 0x28c80e8L, 0x28e7dd8L,
+                      0x2740ca8L, 0x27472bcL, 0x2748368L, 0x2750504L, 0x27549e4L, 0x275e3bcL
                   };
                   for (long value : lifecycleSeeds) seeds.put(value, "FinishCloseCancelLifecycle");
 
