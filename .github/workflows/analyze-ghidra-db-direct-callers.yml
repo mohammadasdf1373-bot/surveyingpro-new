@@ -75,8 +75,8 @@ jobs:
               while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
             }
             public void run()throws Exception{
-              long[] targets={0x1f3aa30L,0x1f38150L,0x1f36800L,0x2795b50L,0x27c8470L,0x2740ca8L,0x27409f0L,0x2740af4L,0x2740e50L};
-              long[] sites={0x1f3c82cL,0x2740d2cL,0x2740d58L,0x2740d84L,0x2796030L,0x2796178L,0x2795ec8L};
+              long[] targets={0x1f3aa30L,0x1f38150L,0x1f36800L,0x20371dcL,0x2037f7cL,0x184d9f4L,0x2795b50L,0x27c8470L,0x2740ca8L,0x27409f0L,0x2740af4L,0x2740e50L};
+              long[] sites={0x1f3c82cL,0x2740d2cL,0x2740d58L,0x2740d84L,0x2796030L,0x2796178L,0x2795ec8L,0x2747964L,0x2747968L};
               DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
                 out.println("Exact direct-call targets and caller-site deep trace for database/polyline append candidates.");
