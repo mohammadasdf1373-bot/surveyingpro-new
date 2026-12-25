@@ -96,3 +96,113 @@ Resolving External Symbols of [/libgstarcadmc.so] - 374 unresolved symbols, no e
 2026-12-25 11:24:03 INFO  (LocalFileSystem) /libgstarcadmc.so: file created (runner)  
 2026-12-25 11:24:03 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /libgstarcadmc.so (VtableCallsiteScan:/libgstarcadmc.so)  
 2026-12-25 11:24:03 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
+2026-12-25 11:25:54 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-25 11:25:54 INFO  (LoggingInitialization) Using log file: /home/runner/work/surveyingpro-new/surveyingpro-new/analysis-output/vtable-callsite-scan.log  
+2026-12-25 11:25:54 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-25 11:25:54 INFO  (Preferences) Loading user preferences: /home/runner/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-25 11:25:54 INFO  (ClassSearcher) Searching for classes...  
+2026-12-25 11:25:54 INFO  (ClassSearcher) Class search complete (766 ms)  
+2026-12-25 11:25:55 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-25 11:25:56 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-25 11:25:56 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-25 11:25:56 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 112 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-25 11:25:56 INFO  (DefaultTrustManagerFactory) Loaded 112 trusted CA certificates from the OS trust store.  
+2026-12-25 11:25:56 INFO  (DefaultTrustManagerFactory) Loaded 112 trusted CA certificates from the Java default trust store.  
+2026-12-25 11:25:56 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/runner-ghidra/fscache2  
+2026-12-25 11:25:56 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-25 11:25:56 INFO  (AnalyzeHeadless) Headless startup complete (3877 ms)  
+2026-12-25 11:25:56 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-25 11:25:57 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/runner/work/surveyingpro-new/surveyingpro-new/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts  
+2026-12-25 11:25:57 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-25 11:25:57 INFO  (HeadlessAnalyzer) Creating temporary project: /tmp/ghidra-project/VtableCallsiteScan  
+2026-12-25 11:25:57 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-12-25 11:25:57 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-12-25 11:25:57 INFO  (DefaultProject) Creating project: /tmp/ghidra-project/VtableCallsiteScan  
+2026-12-25 11:25:57 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-12-25 11:25:57 INFO  (HeadlessAnalyzer)      project: /tmp/ghidra-project/VtableCallsiteScan  
+2026-12-25 11:25:57 INFO  (HeadlessAnalyzer) IMPORTING: file:///home/runner/work/surveyingpro-new/surveyingpro-new/extracted/libgstarcadmc.so  
+2026-12-25 11:25:58 DEBUG (SleighLanguage) Took 406ms (164ms inside lock) to initialize language /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/AARCH64/data/languages/AARCH64.slaspec -> /opt/ghidra_12.2_PUBLIC/Ghidra/Processors/AARCH64/data/languages/AARCH64.sla  
+2026-12-25 11:25:58 INFO  (ProgramLoader) Using Loader: Executable and Linking Format (ELF)  
+2026-12-25 11:25:58 INFO  (ProgramLoader) Using Language/Compiler: AARCH64:LE:64:v8A:default  
+2026-12-25 11:25:58 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64]  
+2026-12-25 11:25:58 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-12-25 11:25:58 DEBUG (ElfHeader) Elf relocation table section .rela.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-12-25 11:25:58 DEBUG (ElfHeader) Elf relocation table section .rela.plt linked to symbol table section .dynsym affecting .plt  
+2026-12-25 11:25:59 DEBUG (ElfProgramBuilder) Discarding 8-byte alignment/filler segment_1.3 at 03395118  
+2026-12-25 11:25:59 DEBUG (ElfProgramBuilder) Discarding 8-byte alignment/filler segment_1.7 at 03633ff8  
+2026-12-25 11:25:59 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.3 at 001001ec  
+2026-12-25 11:25:59 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.5 at 00102ba4  
+2026-12-25 11:25:59 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.14 at 02aa8e5c  
+2026-12-25 11:25:59 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_0.17 at 02d11334  
+2026-12-25 11:26:02 INFO  (ProgramLoader) Additional info:
+Loading file:///home/runner/work/surveyingpro-new/surveyingpro-new/extracted/libgstarcadmc.so?MD5=d3ec0539dbc3f67f823baf6fe21010ac...
+Setting block .init_array to read-only
+Setting block .fini_array to read-only
+Setting block .data.rel.ro to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of 'libgstarcadmc.so' to imported libraries...
+  [libGLESv1_CM.so] -> not found in project
+  [libEGL.so] -> not found in project
+  [liblog.so] -> not found in project
+  [libandroid.so] -> not found in project
+  [libz.so] -> not found in project
+  [libdl.so] -> not found in project
+  [libm.so] -> not found in project
+  [libstdc++.so] -> not found in project
+  [libc.so] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/libgstarcadmc.so] - 374 unresolved symbols, no external libraries configured - skipping
+  
+2026-12-25 11:26:02 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-25 11:26:02 INFO  (HeadlessAnalyzer) REPORT: Execute script: VtableCallsiteScan.java '/home/runner/work/surveyingpro-new/surveyingpro-new/analysis-output/vtable-callsite-scan.txt'   
+2026-12-25 11:26:04 INFO  (HeadlessAnalyzer) SCRIPT: /home/runner/work/surveyingpro-new/surveyingpro-new/ghidra_scripts/VtableCallsiteScan.java  
+2026-12-25 11:26:05 WARN  (DecompileCallback) Decompiling 027409f0, pcode error at 03697a50: Unable to disassemble EXTERNAL block location: 03697a50  
+2026-12-25 11:26:05 WARN  (DecompileCallback) Decompiling 02740f88, pcode error at 02747894: Unable to resolve constructor at 02747894  
+2026-12-25 11:26:05 WARN  (DecompileCallback) Decompiling 027418a4, pcode error at 03697b50: Unable to disassemble EXTERNAL block location: 03697b50  
+2026-12-25 11:26:05 WARN  (DecompileCallback) Decompiling 02745494, pcode error at 03697310: Unable to disassemble EXTERNAL block location: 03697310  
+2026-12-25 11:26:05 WARN  (DecompileCallback) Decompiling 02744de0, pcode error at 036976c8: Unable to disassemble EXTERNAL block location: 036976c8  
+2026-12-25 11:26:06 WARN  (DecompileCallback) Decompiling 0273e494, pcode error at 03697b50: Unable to disassemble EXTERNAL block location: 03697b50  
+2026-12-25 11:26:06 WARN  (DecompileCallback) Decompiling 020366b4, pcode error at 020367e8: Unable to resolve constructor at 020367e8  
+2026-12-25 11:26:06 WARN  (DecompileCallback) Decompiling 02038240, pcode error at 020386d0: Unable to resolve constructor at 020386d0  
+2026-12-25 11:26:06 WARN  (DecompileCallback) Decompiling 020384fc, pcode error at 020386d0: Unable to resolve constructor at 020386d0  
+2026-12-25 11:26:08 WARN  (DecompileCallback) Decompiling 0274486c, pcode error at 036973e8: Unable to disassemble EXTERNAL block location: 036973e8  
+2026-12-25 11:26:08 WARN  (DecompileCallback) Decompiling 02743ee0, pcode error at 03697150: Unable to disassemble EXTERNAL block location: 03697150  
+2026-12-25 11:26:08 WARN  (DecompileCallback) Decompiling 02744d58, pcode error at 03697b50: Unable to disassemble EXTERNAL block location: 03697b50  
+2026-12-25 11:26:08 WARN  (DecompileCallback) Decompiling 02744c28, pcode error at 03697b50: Unable to disassemble EXTERNAL block location: 03697b50  
+2026-12-25 11:26:08 WARN  (DecompileCallback) Decompiling 02744864, pcode error at 036973e8: Unable to disassemble EXTERNAL block location: 036973e8  
+2026-12-25 11:26:08 WARN  (DecompileCallback) Decompiling 02744cbc, pcode error at 03697b50: Unable to disassemble EXTERNAL block location: 03697b50  
+2026-12-25 11:26:08 WARN  (DecompileCallback) Decompiling 02745514, pcode error at 03697310: Unable to disassemble EXTERNAL block location: 03697310  
+2026-12-25 11:26:08 WARN  (DecompileCallback) Decompiling 02744dd0, pcode error at 03697b50: Unable to disassemble EXTERNAL block location: 03697b50  
+2026-12-25 11:26:08 WARN  (DecompileCallback) Decompiling 0274550c, pcode error at 03697310: Unable to disassemble EXTERNAL block location: 03697310  
+2026-12-25 11:26:08 WARN  (DecompileCallback) Decompiling 02740f80, pcode error at 02747894: Unable to resolve constructor at 02747894  
+2026-12-25 11:26:09 WARN  (DecompileCallback) Decompiling 02743ed8, pcode error at 03697150: Unable to disassemble EXTERNAL block location: 03697150  
+2026-12-25 11:26:10 WARN  (DecompileCallback) Decompiling 0273f504, pcode error at 03697b50: Unable to disassemble EXTERNAL block location: 03697b50  
+2026-12-25 11:26:10 INFO  (LocalFileSystem) /libgstarcadmc.so: file created (runner)  
+2026-12-25 11:26:10 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /libgstarcadmc.so (VtableCallsiteScan:/libgstarcadmc.so)  
+2026-12-25 11:26:10 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
