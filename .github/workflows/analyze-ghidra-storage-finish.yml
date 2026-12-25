@@ -268,6 +268,85 @@ jobs:
                   }
                 }
                 out.println("[VTABLE-REF-COUNT] "+vtRefCount);
+                // Resolve indirect virtual dispatches to polyline vertex-related vtable slots.
+                out.println("\\n===== POLYLINE VTABLE SLOT CALL-SITE SCAN =====");
+                LinkedHashMap<Long,String> polySlots=new LinkedHashMap<>();
+                String polyClass=""; long activeVptr=-1;
+                Pattern vtp=Pattern.compile("vtable candidate=0x([0-9a-fA-F]+)");
+                Pattern slp=Pattern.compile("slot 0x([0-9a-fA-F]+) -> code 0x([0-9a-fA-F]+)");
+                for(String line:map.split("\\r?\\n")) {
+                  if(line.startsWith("### ")) {
+                    if(line.contains("OdDb3dPolylineVertex")) polyClass="OdDb3dPolylineVertex";
+                    else if(line.contains("OdDb2dVertex")) polyClass="OdDb2dVertex";
+                    else if(line.contains("OdDb2dPolyline")) polyClass="OdDb2dPolyline";
+                    else if(line.contains("OdDb3dPolyline")) polyClass="OdDb3dPolyline";
+                    else if(line.contains("OdDbPolyline")) polyClass="OdDbPolyline";
+                    else polyClass="";
+                    activeVptr=-1;
+                  }
+                  Matcher vtm=vtp.matcher(line);
+                  if(!polyClass.isEmpty() && vtm.find()) activeVptr=Long.parseUnsignedLong(vtm.group(1),16)+16;
+                  Matcher sm=slp.matcher(line);
+                  if(!polyClass.isEmpty() && activeVptr>=0 && sm.find()) {
+                    long slot=Long.parseUnsignedLong(sm.group(1),16);
+                    long fnaddr=Long.parseUnsignedLong(sm.group(2),16);
+                    long index=(slot-activeVptr)/8;
+                    if(index>=24 && index<96) {
+                      long off=index*8;
+                      String label=polyClass+"#"+index+" target=0x"+Long.toHexString(fnaddr);
+                      String prev=polySlots.get(off);
+                      if(prev==null) polySlots.put(off,label);
+                      else if(!prev.contains(label)) polySlots.put(off,prev+" | "+label);
+                    }
+                  }
+                }
+                HashSet<Long> seenSlotCalls=new HashSet<>(); long slotCallCount=0;
+                for(ghidra.program.model.mem.MemoryBlock block:currentProgram.getMemory().getBlocks()) {
+                  if(!block.isExecute()) continue;
+                  long size=block.getSize();
+                  for(long off=0;off+28<=size;off+=4) {
+                    Address at=block.getStart().add(off);
+                    try {
+                      int w1=currentProgram.getMemory().getInt(at);
+                      if((w1 & 0xffc00000)!=0xf9400000) continue;
+                      int firstImm=(w1>>>10)&0xfff;
+                      if(firstImm>4) continue;
+                      int vptrReg=w1&31;
+                      int firstBase=(w1>>>5)&31;
+                      for(int k=1;k<=5;k++) {
+                        int w2=currentProgram.getMemory().getInt(at.add(k*4));
+                        if((w2 & 0xffc00000)!=0xf9400000 || ((w2>>>5)&31)!=vptrReg) continue;
+                        long slotOff=((long)(w2>>>10)&0xfffL)*8L;
+                        if(!polySlots.containsKey(slotOff)) continue;
+                        int callReg=w2&31;
+                        for(int m=k+1;m<=k+4;m++) {
+                          int w3=currentProgram.getMemory().getInt(at.add(m*4));
+                          if((w3 & 0xfffffc1f)==0xd63f0000 && ((w3>>>5)&31)==callReg) {
+                            Address callAt=at.add(m*4);
+                            if(!seenSlotCalls.add(callAt.getOffset())) continue;
+                            slotCallCount++;
+                            Function owner=fn(callAt);
+                            Address start=null;
+                            if(owner==null) {
+                              for(long back=4;back<=0x400 && back<=off+m*4;back+=4) {
+                                Address probe=callAt.subtract(back);
+                                int pw=currentProgram.getMemory().getInt(probe);
+                                if((pw & 0xffc07fff)==0xa9807bfd) { start=probe; break; }
+                              }
+                              if(start!=null) {
+                                try { if(getInstructionAt(start)==null) disassemble(start); owner=createFunction(start,null); } catch(Exception ignored) {}
+                              }
+                            }
+                            if(owner!=null) selected.put(hx(owner.getEntryPoint()),owner);
+                            out.println("[VTABLE-SLOT-CALL] call="+hx(callAt)+" slot_offset=0x"+Long.toHexString(slotOff)+" class_candidates="+polySlots.get(slotOff)+" first_object_base_reg="+firstBase+" vptr_reg="+vptrReg+" target_reg="+callReg+" prologue="+(start==null?"<existing-or-not-found>":hx(start))+" owner="+(owner==null?"<unresolved>":owner.getName()+" @ "+hx(owner.getEntryPoint())));
+                          }
+                        }
+                      }
+                    } catch(Exception ignored) {}
+                  }
+                }
+                out.println("[VTABLE-SLOT-CALL-COUNT] "+slotCallCount);
+
 
                 // Direct references to important command/jig functions, then callers one hop outward.
                 out.println("\n===== FUNCTION DECOMPILES AND MEMORY-FIELD/P-CODE =====");
