@@ -89,12 +89,12 @@ jobs:
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
                 out.println("Focused proof run. No semantic Finish/append labels inferred from address coincidence.");
                 out.println("RTTI address points: BTR primary 0x3411230, BTR secondary 0x341c7d0, Polyline primary 0x342de40, Polyline secondary 0x342f290.");
-                slots(0x3411230L,"OdDbBlockTableRecord primary",out);slots(0x341c7d0L,"OdDbBlockTableRecord secondary",out);
+                slots(0x3411230L,"OdDbBlockTableRecord primary",out);slots(0x341c7d0L,"OdDbBlockTableRecord secondary",out);slots(0x33eb880L,"OdDbBlockTableRecordImpl primary",out);
                 slots(0x342de40L,"OdDbPolyline primary",out);slots(0x342f290L,"OdDbPolyline secondary",out);
                 Set<String> seen=new LinkedHashSet<>();
-                long[] targets={0x1f38110L,0x1f38150L,0x1f37e7cL,0x1f3aa30L,0x1f3a920L,0x1f3b028L,0x1e0a92cL,0x1dfc244L,0x24628acL,0x1e11e34L,0x1e17790L,0x1e12a34L,0x2037f7cL,0x207b330L,0x207b468L,0x2762ab4L,0x27621a0L,0x2743178L,0x27495acL,0x273875cL,0x2744dc8L,0x2744864L,0x2743f5cL,0x2743ee8L};
+                long[] targets={0x1f38110L,0x1f38150L,0x1f37e7cL,0x1f3aa30L,0x1f3a920L,0x1f3b028L,0x1e0a92cL,0x1dfc244L,0x24628acL,0x1e11e34L,0x1e17790L,0x1e12a34L,0x2037f7cL,0x207b330L,0x207b468L,0x1f01228L,0x9b73acL,0x1f0d2a8L,0x9b8a5cL,0x1845ca4L,0x1c4a234L,0x194efe8L,0x288cde0L,0x288d6a8L,0x2897270L,0x2893240L,0x273d490L,0x27409f0L,0x2742140L,0x273ff90L,0x2740374L,0x2762ab4L,0x27621a0L,0x2743178L,0x27495acL,0x273875cL,0x2744dc8L,0x2744864L,0x2743f5cL,0x2743ee8L};
                 for(long x:targets){monitor.checkCancelled();dump(x,dc,out,seen);refs(x,out);}
-                long[] calls={0x2763944L,0x27639e4L,0x2763a7cL,0x2763b14L,0x2763b98L};
+                long[] calls={0x2763944L,0x27639e4L,0x2763a7cL,0x2763b14L,0x2763b98L,0x27421ccL,0x2742294L,0x2742314L,0x2742438L,0x2897504L,0x2897520L,0x28976c4L,0x2897750L,0x2763578L,0x2763618L};
                 for(long x:calls)context(x,out);
                 out.println("\n========== SUMMARY ==========");
                 out.println("functions_decompiled="+seen.size());
