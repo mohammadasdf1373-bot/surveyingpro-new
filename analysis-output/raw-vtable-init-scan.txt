@@ -1,0 +1,43 @@
+Raw ARM64 executable-code scan for ADRP/ADD and LDR-literal references to RTTI-derived vtable addresses.
+executable_bytes_scanned=52965476 adrp_instructions=259977 literal_vptr_refs=0
+
+===== VTABLE 0x351dfa0 hits=0 =====
+
+===== VTABLE 0x351e098 hits=0 =====
+
+===== VTABLE 0x351def0 hits=0 =====
+
+===== VTABLE 0x351df48 hits=0 =====
+
+===== VTABLE 0x351dcb0 hits=0 =====
+
+===== VTABLE 0x351dd08 hits=0 =====
+
+===== VTABLE 0x342dc00 hits=0 =====
+
+===== VTABLE 0x342f290 hits=0 =====
+
+===== VTABLE 0x3411138 hits=0 =====
+
+===== VTABLE 0x341c7d0 hits=0 =====
+
+===== VTABLE 0x343f240 hits=0 =====
+
+===== VTABLE 0x34e20d0 hits=0 =====
+
+===== VTABLE 0x3443030 hits=0 =====
+
+===== VTABLE 0x3443060 hits=0 =====
+
+===== VTABLE 0x3495250 hits=0 =====
+
+===== VTABLE 0x34953c0 hits=0 =====
+
+===== VTABLE 0x33eb880 hits=0 =====
+
+===== VTABLE 0x33eb9e0 hits=0 =====
+
+===== VTABLE 0x341ca40 hits=0 =====
+
+===== VTABLE 0x342f7e0 hits=0 =====
+[END]
