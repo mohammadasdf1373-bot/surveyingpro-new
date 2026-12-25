@@ -65,6 +65,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add analysis-output/icge-polyline-targets.txt analysis-output/icge-polyline-disassembly.txt
           git commit -m "Disassemble IcGePolyline2d vertex storage methods" || echo "No report changes"
+          git pull --rebase origin main
           git push
       - name: Upload disassembly artifact
         uses: actions/upload-artifact@v4
