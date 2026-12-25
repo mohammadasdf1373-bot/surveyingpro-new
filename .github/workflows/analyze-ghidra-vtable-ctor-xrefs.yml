@@ -47,6 +47,7 @@ jobs:
           import ghidra.program.model.listing.*;
           import ghidra.program.model.address.*;
           import ghidra.program.model.symbol.*;
+          import ghidra.program.model.mem.MemoryBlock;
           import ghidra.program.model.pcode.*;
           import ghidra.program.model.mem.MemoryBlock;
           import java.io.*;
@@ -56,6 +57,16 @@ jobs:
           public class VtableCtorXrefs extends GhidraScript {
             private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
             private Function containing(Address a){Function f=getFunctionAt(a);return f!=null?f:getFunctionContaining(a);}
+            private long word(byte[] b,int p){return (b[p]&255L)|((b[p+1]&255L)<<8)|((b[p+2]&255L)<<16)|((b[p+3]&255L)<<24);}
+            private long adrpPage(long pc,long ins){
+              long immlo=(ins>>>29)&3L,immhi=(ins>>>5)&0x7ffffL,imm=(immhi<<2)|immlo;
+              if((imm&(1L<<20))!=0)imm|=~((1L<<21)-1);
+              return (pc&~0xfffL)+(imm<<12);
+            }
+            private boolean add64(long w){return (w&0xff000000L)==0x91000000L;}
+            private boolean str64(long w){return (w&0xffc00000L)==0xf9000000L;}
+            private boolean prologue(long w){return (w&0xffc07fffL)==0xa9807bfdL;}
+            private void putVptr(Map<Long,String> map,long a,String name){String old=map.get(a);map.put(a,old==null?name:old+"; "+name);}
             private void dump(Function f,DecompInterface dc,PrintWriter out,Set<String> seen,String tag)throws Exception{
               if(f==null||!seen.add(f.getEntryPoint().toString()))return;
               out.println("\n===== FUNCTION "+hx(f.getEntryPoint())+" tag="+tag+" name="+f.getName()+" bytes="+f.getBody().getNumAddresses()+" =====");
@@ -130,21 +141,68 @@ jobs:
               String[] wanted={"McEdPlineCmd","PlineJig","LineJig","OdDbPolyline","OdDbBlockTableRecord","OdDbDatabase"};
               LinkedHashMap<Long,String> vptrs=new LinkedHashMap<>();
               String active="";
+              long candidate=0;boolean waiting=false;boolean wantedTable=false;
               Pattern p=Pattern.compile("vtable candidate=0x([0-9a-fA-F]+)");
+              Pattern sp=Pattern.compile("slot 0x([0-9a-fA-F]+) -> code");
               for(String line:map.split("\\r?\\n")){
-                if(line.startsWith("### "))active=line.substring(4);
-                boolean match=false;for(String w:wanted)if(active.contains(w)){match=true;break;}
-                if(!match)continue;
-                Matcher m=p.matcher(line);if(m.find()){
-                  long candidate=Long.parseUnsignedLong(m.group(1),16);
-                  long vptr=candidate+0x10L;
-                  vptrs.put(vptr,active);
+                if(line.startsWith("### ")){active=line.substring(4);waiting=false;}
+                Matcher m=p.matcher(line);
+                if(m.find()){
+                  candidate=Long.parseUnsignedLong(m.group(1),16);
+                  wantedTable=false;for(String w:wanted)if(active.contains(w)){wantedTable=true;break;}
+                  waiting=wantedTable;continue;
+                }
+                if(waiting){
+                  Matcher sm=sp.matcher(line);
+                  if(sm.find()){
+                    long firstSlot=Long.parseUnsignedLong(sm.group(1),16);
+                    vptrs.put(firstSlot,active+" [first-slot]");
+                    vptrs.put(candidate+0x10L,active+" [candidate+0x10-alt]");
+                    waiting=false;
+                  }
                 }
               }
               DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))){
                 out.println("RTTI-derived vptr xrefs. vtable candidate + 0x10 is treated as the object vptr; every reference remains a candidate until caller context is verified.");
                 out.println("VPTR_TARGETS="+vptrs.size());
+                out.println("Raw ADRP+ADD+STR scan is used because -noanalysis does not populate code references.");
+                LinkedHashSet<Long> prologues=new LinkedHashSet<>();
+                Map<Long,Integer> perVptr=new HashMap<>();
+                for(MemoryBlock block:currentProgram.getMemory().getBlocks()){
+                  if(!block.isExecute())continue;
+                  long sz=block.getSize();if(sz<4||sz>Integer.MAX_VALUE)continue;
+                  byte[] data=new byte[(int)sz];currentProgram.getMemory().getBytes(block.getStart(),data);
+                  for(int pos=0;pos+20<=data.length;pos+=4){
+                    long ins=word(data,pos);
+                    if((ins&0x9f000000L)!=0x90000000L)continue;
+                    int rd=(int)(ins&31);long page=adrpPage(block.getStart().getOffset()+pos,ins);
+                    for(int k=1;k<=4&&pos+4*k+4<=data.length;k++){
+                      long add=word(data,pos+4*k);
+                      if(!add64(add)||((add>>>5)&31)!=rd||(add&31)!=rd)continue;
+                      long imm=((add>>>10)&0xfffL)<<(((add>>>22)&1)!=0?12:0);
+                      long target=page+imm;
+                      if(!vptrs.containsKey(target))continue;
+                      for(int q=k+1;q<=k+3&&pos+4*q+4<=data.length;q++){
+                        long st=word(data,pos+4*q);
+                        if(!str64(st)||(st&31)!=rd)continue;
+                        int count=perVptr.getOrDefault(target,0);if(count>=80)break;
+                        perVptr.put(target,count+1);
+                        long at=block.getStart().getOffset()+pos;
+                        long store=block.getStart().getOffset()+pos+4L*q;
+                        long storeOff=((st>>>10)&0xfffL)*8L;
+                        out.println("[VPTR_STORE] vptr="+hx(target)+" class="+vptrs.get(target)+
+                          " adrp="+hx(at)+" add="+hx(at+4L*k)+" store="+hx(store)+" object_offset="+hx(storeOff));
+                        long chosen=-1;
+                        for(int back=pos;back>=0&&pos-back<=0x1000;back-=4){if(prologue(word(data,back))){chosen=block.getStart().getOffset()+back;break;}}
+                        if(chosen>=0){prologues.add(chosen);out.println("[PROLOGUE] "+hx(chosen));}
+                        break;
+                      }
+                    }
+                  }
+                }
+                out.println("[VPTR_STORE_COUNTS] "+perVptr);
+                out.println("[PROLOGUE_CANDIDATES] "+prologues.size());
                 LinkedHashSet<String> ctorFunctions=new LinkedHashSet<>();
                 for(Map.Entry<Long,String> e:vptrs.entrySet()){
                   Address vptr=toAddr(e.getKey());
@@ -161,9 +219,18 @@ jobs:
                 }
                 out.println("\n===== RAW ADRP/ADD/LDR VTABLE CONSTRUCTION SCAN =====");
                 scanRawVptrStores(vptrs,out);
-                out.println("\n===== CONSTRUCTOR / FACTORY CANDIDATES =====");
+                out.println("\n===== VPTR STORE FUNCTION CANDIDATES =====");
                 LinkedHashSet<String> parents=new LinkedHashSet<>();
                 Set<String> seen=new LinkedHashSet<>();
+                int emitted=0;
+                for(Long pro:prologues){
+                  if(emitted++>=40)break;
+                  Address a=toAddr(pro);Function f=containing(a);
+                  if(f==null){try{disassemble(a);}catch(Exception e){out.println("[DISASM-ERR] "+hx(a)+" "+e);}f=getFunctionAt(a);}
+                  if(f==null){try{f=createFunction(a,null);}catch(Exception e){out.println("[CREATE-ERR] "+hx(a)+" "+e);}}
+                  dump(f,dc,out,seen,"raw-vptr-store");
+                }
+                out.println("\n===== CONSTRUCTOR / FACTORY CANDIDATES =====");
                 for(String key:ctorFunctions){
                   Address a=toAddr(Long.parseUnsignedLong(key.substring(2),16));Function f=containing(a);
                   if(f==null)continue;
