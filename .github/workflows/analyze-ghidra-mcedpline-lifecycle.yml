@@ -90,7 +90,7 @@ jobs:
                 0x2037f7cL,0x1f38150L,
                 // Owners of DB/polyline vtable dispatches found in raw P-code scan
                 0x2747924L,0x2747d54L,0x27448368L,0x2746cacL,0x2747138L,0x2740ca8L,0x2740e50L,
-                0x27448c50L,0x27448f48L,0x27447d54L,0x2747d54L,
+                0x2748c50L,0x2748f48L,
                 // Candidate BlockTableRecord/Database implementation targets
                 0x2039860L,0x203902cL,0x2038d70L,0x20395a4L,0x20384fcL,0x2037f7cL,
                 0x1844eb4L,0x1890cdcL,0x184e21cL,0x1844eccL,0x1845038L,0x188f354L,
