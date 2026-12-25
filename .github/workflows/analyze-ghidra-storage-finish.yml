@@ -98,7 +98,11 @@ jobs:
                   else if(line.contains("McEdPlineCmd")) active="McEdPlineCmd";
                   else if(line.contains("LineJig")) active="LineJig";
                   else if(line.contains("IcDynArrayBaseIP14IcGePolyline2dE")) active="IcDynArrayBaseIP14IcGePolyline2dE";
+                  else if(line.contains("IcDynArrayBaseI14IcGePolyline2dE")) active="IcDynArrayBaseI14IcGePolyline2dE";
                   else if(line.contains("IcListIP14IcGePolyline2dE")) active="IcListIP14IcGePolyline2dE";
+                  else if(line.contains("IcListI14IcGePolyline2dE")) active="IcListI14IcGePolyline2dE";
+                  else if(line.contains("IcDListI14IcGePolyline2dE")) active="IcDListI14IcGePolyline2dE";
+                  else if(line.contains("IcPDListI14IcGePolyline2dE")) active="IcPDListI14IcGePolyline2dE";
                   else if(line.contains("IcGePolyline2d")) active="IcGePolyline2d";
                   else if(line.contains("OdDb3dPolylineVertex")) active="OdDb3dPolylineVertex";
                   else if(line.contains("OdDb2dVertex")) active="OdDb2dVertex";
@@ -111,7 +115,7 @@ jobs:
                   else active="";
                 }
                 Matcher m=p.matcher(line);
-                if(!active.isEmpty() && m.find()) { int seen=classSlotCounts.containsKey(active)?classSlotCounts.get(active):0; int limit=(active.startsWith("OdDbPolyline") || active.equals("OdDb2dPolyline") || active.equals("OdDb3dPolyline") || active.equals("OdDb2dVertex") || active.equals("OdDb3dPolylineVertex") || active.equals("IcGePolyline2d") || active.equals("IcDynArrayBaseIP14IcGePolyline2dE") || active.equals("IcListIP14IcGePolyline2dE"))?96:24; if(seen<limit) seeds.put(Long.parseUnsignedLong(m.group(1),16),active); classSlotCounts.put(active,seen+1); }
+                if(!active.isEmpty() && m.find()) { int seen=classSlotCounts.containsKey(active)?classSlotCounts.get(active):0; int limit=(active.startsWith("OdDbPolyline") || active.equals("OdDb2dPolyline") || active.equals("OdDb3dPolyline") || active.equals("OdDb2dVertex") || active.equals("OdDb3dPolylineVertex") || active.equals("IcGePolyline2d") || active.startsWith("IcDynArrayBase") || active.startsWith("IcList") || active.startsWith("IcDList") || active.startsWith("IcPDList"))?96:24; if(seen<limit) seeds.put(Long.parseUnsignedLong(m.group(1),16),active); classSlotCounts.put(active,seen+1); }
               }
               LinkedHashMap<String,String> targets=new LinkedHashMap<>();
               targets.put("0x273ff90","LineJig vertex-array append candidate");
@@ -306,7 +310,14 @@ jobs:
                 Pattern slp=Pattern.compile("slot 0x([0-9a-fA-F]+) -> code 0x([0-9a-fA-F]+)");
                 for(String line:map.split("\\r?\\n")) {
                   if(line.startsWith("### ")) {
-                    if(line.contains("OdDb3dPolylineVertex")) polyClass="OdDb3dPolylineVertex";
+                    if(line.contains("IcDynArrayBaseIP14IcGePolyline2dE")) polyClass="IcDynArrayBaseIP14IcGePolyline2dE";
+                    else if(line.contains("IcDynArrayBaseI14IcGePolyline2dE")) polyClass="IcDynArrayBaseI14IcGePolyline2dE";
+                    else if(line.contains("IcListIP14IcGePolyline2dE")) polyClass="IcListIP14IcGePolyline2dE";
+                    else if(line.contains("IcListI14IcGePolyline2dE")) polyClass="IcListI14IcGePolyline2dE";
+                    else if(line.contains("IcDListI14IcGePolyline2dE")) polyClass="IcDListI14IcGePolyline2dE";
+                    else if(line.contains("IcPDListI14IcGePolyline2dE")) polyClass="IcPDListI14IcGePolyline2dE";
+                    else if(line.contains("IcGePolyline2d")) polyClass="IcGePolyline2d";
+                    else if(line.contains("OdDb3dPolylineVertex")) polyClass="OdDb3dPolylineVertex";
                     else if(line.contains("OdDb2dVertex")) polyClass="OdDb2dVertex";
                     else if(line.contains("OdDb2dPolyline")) polyClass="OdDb2dPolyline";
                     else if(line.contains("OdDb3dPolyline")) polyClass="OdDb3dPolyline";
