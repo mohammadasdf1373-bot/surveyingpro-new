@@ -70,7 +70,7 @@ jobs:
               while(it.hasNext()){PcodeOp op=it.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)out.println("[PCODE "+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
             }
             public void run()throws Exception{
-              long[] calls={0x2738d80L,0x2748f88L,0x2792d7cL,0x2792ed0L,0x2793448L,0x2793548L,0x279371cL,0x27acc38L,0x27c15a4L,0x27c1a90L,0x27c2c98L,0x27c39b0L,0x27c3c0cL,0x27c6234L,0x27c7824L,0x27c78f0L,0x27cb07cL,0x27cb090L,0x27cdd44L,0x27cdf28L,0x27d0e3cL,0x27df6e0L,0x27f0620L};
+              long[] calls={0x27fc908L,0x27fcc84L,0x27fd10cL,0x27fd500L,0x27fd5b4L,0x2738d80L,0x2748f88L,0x2792d7cL,0x2792ed0L,0x2793448L,0x2793548L,0x279371cL,0x27acc38L,0x27c15a4L,0x27c1a90L,0x27c2c98L,0x27c39b0L,0x27c3c0cL,0x27c6234L,0x27c7824L,0x27c78f0L,0x27cb07cL,0x27cb090L,0x27cdd44L,0x27cdf28L,0x27d0e3cL,0x27df6e0L,0x27f0620L};
               DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
                 out.println("Candidate callsites for BlockTableRecordImpl list-insert method at vtable slot +0xa0; prioritize the Pline/Line command callsites 0x2738d80 and 0x2748f88, and verify receiver type before classifying as persistent append.");
@@ -96,6 +96,8 @@ jobs:
                 dumpFunction(toAddr(0x2793400L),dc,out);
                 dumpFunction(toAddr(0x2793504L),dc,out);
                 dumpFunction(toAddr(0x27936f0L),dc,out);
+                dumpFunction(toAddr(0x29a3d1cL),dc,out);
+                dumpFunction(toAddr(0x288b4fcL),dc,out);
                 dumpFunction(toAddr(0x1845ca4L),dc,out);
                 dumpFunction(toAddr(0x18452fcL),dc,out);
                 out.println("[END]");
