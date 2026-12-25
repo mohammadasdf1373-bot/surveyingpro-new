@@ -87,6 +87,9 @@ jobs:
                 0x288b4fcL,0x1f07cecL,0x1f00470L,0x1f7fcb4L,0x1f7fc80L,
                 // Context lookup and final entity operation called by 0x288b4fc
                 0x277bb78L,0x277bbd0L,0x29a3d1cL,
+                // Trace the global manager dispatch and object-registration handoff
+                0x2701510L,0x2701378L,0x19498ccL,0x277d248L,0x1b6b7b8L,0x1d8907cL,
+                0x19499f0L,0x19499f8L,0x1949a0cL,0x0193b08cL,
                 0x1e8c108L,0x1e8c13cL,0x1e61360L,0x1e8c108L,0x1e613c0L,
                 // Helpers called by the command's geometry/finalization branch
                 0x288b5fcL,0x288b520L,0x288b7b8L,0x288b77cL,0x288cde0L,
@@ -117,16 +120,16 @@ jobs:
           "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project FinishDispatchLeaves \
             -import extracted/libgstarcadmc.so -noanalysis \
             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
-            -postScript FinishDispatchLeaves.java "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf-trace.txt" \
+            -postScript FinishDispatchLeaves.java "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf-trace-${GITHUB_RUN_ID}.txt" \
             -deleteProject \
-            -log "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf.log" \
-            -scriptlog "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf-script.log"
-          test -s analysis-output/finish-dispatch-leaf-trace.txt
+            -log "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf-${GITHUB_RUN_ID}.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/finish-dispatch-leaf-script-${GITHUB_RUN_ID}.log"
+          test -s analysis-output/finish-dispatch-leaf-trace-${GITHUB_RUN_ID}.txt
       - name: Publish dispatch leaf report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-output/finish-dispatch-leaf-trace.txt analysis-output/finish-dispatch-leaf.log analysis-output/finish-dispatch-leaf-script.log
+          git add analysis-output/finish-dispatch-leaf-trace-${GITHUB_RUN_ID}.txt analysis-output/finish-dispatch-leaf-${GITHUB_RUN_ID}.log analysis-output/finish-dispatch-leaf-script-${GITHUB_RUN_ID}.log
           git commit -m "Trace finish command dispatch leaf functions" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
@@ -142,7 +145,7 @@ jobs:
         with:
           name: finish-dispatch-leaf-trace
           path: |
-            analysis-output/finish-dispatch-leaf-trace.txt
-            analysis-output/finish-dispatch-leaf.log
-            analysis-output/finish-dispatch-leaf-script.log
+            analysis-output/finish-dispatch-leaf-trace-${GITHUB_RUN_ID}.txt
+            analysis-output/finish-dispatch-leaf-${GITHUB_RUN_ID}.log
+            analysis-output/finish-dispatch-leaf-script-${GITHUB_RUN_ID}.log
           retention-days: 14
