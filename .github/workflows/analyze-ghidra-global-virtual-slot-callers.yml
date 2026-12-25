@@ -80,11 +80,11 @@ jobs:
                       if(ldr64(prev)&&rt(prev)==baseReg&&imm(prev)==0){vtableLoad=true;vtableAt=q;break;}
                     }
                     if(vtableLoad)pairCount++;
-                    String quality=vtableLoad?"STRONG_OBJECT_VTABLE_SLOT":"SLOT_LOAD_ONLY";
+                    String quality=vtableLoad?"STRONG_OBJECT_VTABLE_SLOT":"SLOT_LOAD_ONLY";\n                    String family=(off==0x40L||off==0x48L)?"BTR_SECONDARY_SLOT_CANDIDATE":"ODDBPOLYLINE_SLOT_CANDIDATE";
                     StringBuilder context=new StringBuilder();
                     int start=Math.max(0,i-24);
                     for(int q=start;q<=i;q+=4){if(q+4>data.length)break;context.append(hx(base+q)).append(":").append(hx(word(data,q))).append(" ");}
-                    hits.add("[VIRTUAL_SLOT_CALL] quality="+quality+" slot_offset="+hx(off)+
+                    hits.add("[VIRTUAL_SLOT_CALL] family="+family+" quality="+quality+" slot_offset="+hx(off)+
                       " callsite="+hx(base+i)+" blr_reg=x"+target+" slot_base_reg=x"+baseReg+
                       " slot_load="+hx(base+p)+(vtableLoad?" vtable_load="+hx(base+vtableAt):"")+
                       " block="+block.getName()+" context="+context);
