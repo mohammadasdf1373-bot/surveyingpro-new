@@ -92,7 +92,7 @@ jobs:
               while(ii.hasNext()){Instruction ins=ii.next();if(ins.getAddress().compareTo(end)>0)break;out.println(hx(ins.getAddress())+" "+ins);}
             }
             public void run()throws Exception{
-              long[] calls={0x273c280L,0x27447e0L};
+              long[] calls={0x273c280L,0x27447e0L,0x22f1bb0L,0x22f2c84L,0x22f4204L};
               DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
                 out.println("Candidate BlockTableRecordImpl slot +0x1a8 callsites. These are candidates, not assumed final DB appends.");
