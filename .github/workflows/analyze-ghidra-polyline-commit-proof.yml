@@ -1,0 +1,143 @@
+name: Ghidra Polyline Commit Proof and VTable Receiver Trace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analyze-ghidra-polyline-commit-proof.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghidra-polyline-commit-proof
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tools and Java
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip wget
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Extract native library
+        run: |
+          mkdir -p extracted analysis-output ghidra_scripts
+          7z x -y "New WinRAR archive.rar" -oextracted
+          test -s extracted/libgstarcadmc.so
+      - name: Install Ghidra
+        run: |
+          wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip -O /tmp/ghidra.zip
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  /tmp/ghidra.zip" | sha256sum -c -
+          unzip -q /tmp/ghidra.zip -d /opt
+          echo "GHIDRA_DIR=$(find /opt -maxdepth 1 -type d -name 'ghidra_*' | head -1)" >> "$GITHUB_ENV"
+      - name: Create focused proof script
+        run: |
+          cat > ghidra_scripts/PolylineCommitProof.java <<'JAVA'
+          import ghidra.app.script.GhidraScript;
+          import ghidra.app.decompiler.*;
+          import ghidra.program.model.address.*;
+          import ghidra.program.model.listing.*;
+          import ghidra.program.model.mem.*;
+          import ghidra.program.model.symbol.*;
+          import ghidra.program.model.pcode.*;
+          import java.io.*;
+          import java.util.*;
+
+          public class PolylineCommitProof extends GhidraScript {
+            private String hx(Address a){return "0x"+a.toString().replaceFirst("^0+","").toLowerCase();}
+            private Function fn(long x){Address a=toAddr(x);Function f=getFunctionAt(a);return f!=null?f:getFunctionContaining(a);}
+            private void dump(long x,DecompInterface dc,PrintWriter out,Set<String> seen)throws Exception{
+              Address a=toAddr(x);Function f=fn(x);
+              out.println("\n========== TARGET "+hx(a)+" ==========");
+              if(f==null){out.println("[NO_FUNCTION] "+currentProgram.getListing().getInstructionAt(a));return;}
+              out.println("[FUNCTION] "+f.getName()+" entry="+hx(f.getEntryPoint())+" size="+f.getBody().getNumAddresses());
+              if(!seen.add(f.getEntryPoint().toString())){out.println("[ALREADY_DUMPED]");return;}
+              DecompileResults dr=dc.decompileFunction(f,120,monitor);
+              if(dr==null||!dr.decompileCompleted()||dr.getHighFunction()==null){out.println("[DECOMPILE_ERROR] "+(dr==null?"null":dr.getErrorMessage()));return;}
+              out.println("[C]\n"+dr.getDecompiledFunction().getC());
+              Iterator<PcodeOpAST> pi=dr.getHighFunction().getPcodeOps();
+              while(pi.hasNext()){PcodeOp op=pi.next();if(op.getOpcode()==PcodeOp.CALL||op.getOpcode()==PcodeOp.CALLIND)out.println("[PCODE_"+op.getMnemonic()+" @"+hx(op.getSeqnum().getTarget())+"] "+op);}
+              InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
+              while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())for(Address to:ins.getFlows())out.println("[DIRECT_CALL] "+hx(ins.getAddress())+" -> "+hx(to));}
+            }
+            private void refs(long x,PrintWriter out)throws Exception{
+              Address a=toAddr(x);out.println("\n========== XREFS TO "+hx(a)+" ==========");
+              ReferenceIterator it=currentProgram.getReferenceManager().getReferencesTo(a);int n=0;
+              while(it.hasNext()&&n++<1000){Reference r=it.next();Function c=currentProgram.getListing().getFunctionContaining(r.getFromAddress());out.println("[XREF] "+hx(r.getFromAddress())+" type="+r.getReferenceType()+" caller="+(c==null?"NONE":c.getName()+"@"+hx(c.getEntryPoint())));}
+            }
+            private void context(long x,PrintWriter out)throws Exception{
+              Address a=toAddr(x);MemoryBlock b=currentProgram.getMemory().getBlock(a);out.println("\n========== INSTRUCTION CONTEXT "+hx(a)+" ==========");
+              if(b==null)return;Address lo=toAddr(Math.max(b.getStart().getOffset(),x-0x50));Address hi=toAddr(Math.min(b.getEnd().getOffset(),x+0x50));
+              InstructionIterator it=currentProgram.getListing().getInstructions(lo,true);int n=0;
+              while(it.hasNext()&&n++<80){Instruction ins=it.next();if(ins.getAddress().compareTo(hi)>0)break;out.println(hx(ins.getAddress())+" "+ins);}
+            }
+            private void slots(long base,String label,PrintWriter out)throws Exception{
+              out.println("\n========== VTABLE "+label+" address_point="+hx(toAddr(base))+" ==========");
+              for(long off=0;off<=0x300;off+=8){long v;try{v=getLong(toAddr(base+off));}catch(Exception e){continue;}Address t=toAddr(v);MemoryBlock b=currentProgram.getMemory().getBlock(t);if(b!=null&&b.isExecute()){Function f=fn(v);out.println("[SLOT +0x"+Long.toHexString(off)+"] "+hx(t)+" "+(f==null?"NO_FUNCTION":f.getName()+" entry="+hx(f.getEntryPoint())));}}
+            }
+            public void run()throws Exception{
+              DecompInterface dc=new DecompInterface();dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
+              try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(getScriptArgs()[0]),"UTF-8"))){
+                out.println("Focused proof run. No semantic Finish/append labels inferred from address coincidence.");
+                out.println("RTTI address points: BTR primary 0x3411230, BTR secondary 0x341c7d0, Polyline primary 0x342de40, Polyline secondary 0x342f290.");
+                slots(0x3411230L,"OdDbBlockTableRecord primary",out);slots(0x341c7d0L,"OdDbBlockTableRecord secondary",out);
+                slots(0x342de40L,"OdDbPolyline primary",out);slots(0x342f290L,"OdDbPolyline secondary",out);
+                Set<String> seen=new LinkedHashSet<>();
+                long[] targets={0x1f38110L,0x1f38150L,0x1f37e7cL,0x1f3aa30L,0x1f3a920L,0x1f3b028L,0x1e0a92cL,0x1dfc244L,0x24628acL,0x1e11e34L,0x1e17790L,0x1e12a34L,0x2037f7cL,0x207b330L,0x207b468L,0x2762ab4L,0x27621a0L,0x2743178L,0x27495acL,0x273875cL,0x2744dc8L,0x2744864L,0x2743f5cL,0x2743ee8L};
+                for(long x:targets){monitor.checkCancelled();dump(x,dc,out,seen);refs(x,out);}
+                long[] calls={0x2763944L,0x27639e4L,0x2763a7cL,0x2763b14L,0x2763b98L};
+                for(long x:calls)context(x,out);
+                out.println("\n========== SUMMARY ==========");
+                out.println("functions_decompiled="+seen.size());
+                out.println("Class method attribution requires both receiver-vptr and slot-load resolution.");
+                out.println("Database commit requires a Finish-reachable call passing the entity to a verified BTR append method and handling its ObjectId/status.");
+                out.println("[END]");
+              }finally{dc.dispose();}
+            }
+          }
+          JAVA
+      - name: Run Ghidra analysis
+        run: |
+          mkdir -p /tmp/ghidra-project
+          "$GHIDRA_DIR/support/analyzeHeadless" /tmp/ghidra-project PolylineCommitProof \
+            -import extracted/libgstarcadmc.so \
+            -analysisTimeoutPerFile 1800 \
+            -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
+            -postScript PolylineCommitProof.java "$GITHUB_WORKSPACE/analysis-output/polyline-commit-proof-${GITHUB_RUN_ID}.txt" \
+            -deleteProject \
+            -log "$GITHUB_WORKSPACE/analysis-output/polyline-commit-proof-${GITHUB_RUN_ID}.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/polyline-commit-proof-script-${GITHUB_RUN_ID}.log"
+          test -s "analysis-output/polyline-commit-proof-${GITHUB_RUN_ID}.txt"
+      - name: Publish report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "analysis-output/polyline-commit-proof-${GITHUB_RUN_ID}.txt" "analysis-output/polyline-commit-proof-${GITHUB_RUN_ID}.log" "analysis-output/polyline-commit-proof-script-${GITHUB_RUN_ID}.log" || true
+          git commit -m "Publish focused polyline commit proof trace" || echo "No report changes"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep $((attempt * 3)); continue; }
+            if git push; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
+      - name: Upload proof report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: polyline-commit-proof-${{ github.run_id }}
+          path: |
+            analysis-output/polyline-commit-proof-${GITHUB_RUN_ID}.txt
+            analysis-output/polyline-commit-proof-${GITHUB_RUN_ID}.log
+            analysis-output/polyline-commit-proof-script-${GITHUB_RUN_ID}.log
+          retention-days: 14
