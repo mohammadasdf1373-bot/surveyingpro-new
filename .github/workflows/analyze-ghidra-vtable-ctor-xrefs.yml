@@ -48,6 +48,7 @@ jobs:
           import ghidra.program.model.address.*;
           import ghidra.program.model.symbol.*;
           import ghidra.program.model.pcode.*;
+          import ghidra.program.model.mem.MemoryBlock;
           import java.io.*;
           import java.util.*;
           import java.util.regex.*;
@@ -67,6 +68,60 @@ jobs:
               InstructionIterator ii=currentProgram.getListing().getInstructions(f.getBody(),true);
               while(ii.hasNext()){Instruction ins=ii.next();if(ins.getFlowType()!=null&&ins.getFlowType().isCall())
                 for(Address to:ins.getFlows())out.println("[CALLREF] "+hx(ins.getAddress())+" -> "+hx(to));}
+            }
+            private int word(byte[] b,int p){return (b[p]&0xff)|((b[p+1]&0xff)<<8)|((b[p+2]&0xff)<<16)|((b[p+3]&0xff)<<24);}
+            private boolean adrp(int v){return (v&0x9f000000)==0x90000000;}
+            private boolean add64(int v){return (v&0xff000000)==0x91000000;}
+            private boolean ldr64(int v){return (v&0xffc00000)==0xf9400000;}
+            private boolean str64(int v){return (v&0xffc00000)==0xf9000000;}
+            private boolean stopFlow(int v){return (v&0x7c000000)==0x14000000||(v&0xff000010)==0x54000000||(v&0x7e000000)==0x34000000||(v&0xfffffc1f)==0xd61f0000||(v&0xfffffc1f)==0xd65f0000;}
+            private long sign21(long v){return (v&(1L<<20))!=0?v|~((1L<<21)-1):v;}
+            private void scanRawVptrStores(Map<Long,String> vptrs,PrintWriter out)throws Exception{
+              long adrpCount=0,addHits=0,ldrHits=0,storeHits=0;
+              MemoryBlock[] blocks=currentProgram.getMemory().getBlocks();
+              for(MemoryBlock block:blocks){
+                if(!block.isExecute())continue;
+                long size=block.getSize();if(size<4||size>Integer.MAX_VALUE)continue;
+                byte[] data=new byte[(int)size];currentProgram.getMemory().getBytes(block.getStart(),data);
+                for(int p=0;p+8<=data.length;p+=4){
+                  int a=word(data,p);if(!adrp(a))continue;adrpCount++;
+                  int rd=a&31;long immlo=(a>>>29)&3L,immhi=((long)a>>>5)&0x7ffffL;
+                  long imm=sign21((immhi<<2)|immlo);
+                  long pc=block.getStart().getOffset()+p;
+                  long page=(pc&~0xfffL)+(imm<<12);
+                  for(int k=1;k<=4&&p+4*k+4<=data.length;k++){
+                    int b=word(data,p+4*k);
+                    if(add64(b)&&(((b>>>5)&31)==rd)){
+                      int dest=b&31;long add=((long)b>>>10)&0xfffL;if(((b>>>22)&1)!=0)add<<=12;
+                      long target=page+add;String cls=vptrs.get(target);
+                      if(cls!=null){
+                        addHits++;long at=block.getStart().getOffset()+p+4L*k;
+                        boolean stored=false;String storeAt="";
+                        for(int z=1;z<=4&&p+4*(k+z)+4<=data.length;z++){
+                          int st=word(data,p+4*(k+z));
+                          if(str64(st)&&(st&31)==dest){stored=true;storeAt=hx(at+4L*z);storeHits++;break;}
+                          if(stopFlow(st)||(st&31)==dest)break;
+                        }
+                        out.println("[ADRP_ADD_VPTR] class="+cls+" vptr="+hx(toAddr(target))+" adrp="+hx(toAddr(pc))+" add="+hx(toAddr(at))+" reg=x"+dest+" stored="+stored+" store="+storeAt);
+                      }
+                    }
+                    if(ldr64(b)&&(((b>>>5)&31)==rd)){
+                      int dest=b&31;long off=(((long)b>>>10)&0xfffL)*8L;long loc=page+off;
+                      try{
+                        byte[] ptr=new byte[8];currentProgram.getMemory().getBytes(toAddr(loc),ptr);
+                        long target=0;for(int z=0;z<8;z++)target|=((long)ptr[z]&0xffL)<<(8*z);
+                        String cls=vptrs.get(target);
+                        if(cls!=null){
+                          ldrHits++;long at=block.getStart().getOffset()+p+4L*k;
+                          out.println("[ADRP_LDR_VPTR] class="+cls+" vptr="+hx(toAddr(target))+" adrp="+hx(toAddr(pc))+" ldr="+hx(toAddr(at))+" got="+hx(toAddr(loc))+" reg=x"+dest);
+                        }
+                      }catch(Exception ignored){}
+                    }
+                    if(stopFlow(b))break;
+                  }
+                }
+              }
+              out.println("[RAW_VPTR_SCAN_SUMMARY] adrp_instructions="+adrpCount+" adrp_add_matches="+addHits+" adrp_ldr_matches="+ldrHits+" following_str_matches="+storeHits);
             }
             public void run()throws Exception{
               String mapPath="analysis-output/rtti-vtable-function-map.txt";
@@ -104,6 +159,8 @@ jobs:
                   }
                   out.println("[VPTR_REF_COUNT] "+n);
                 }
+                out.println("\n===== RAW ADRP/ADD/LDR VTABLE CONSTRUCTION SCAN =====");
+                scanRawVptrStores(vptrs,out);
                 out.println("\n===== CONSTRUCTOR / FACTORY CANDIDATES =====");
                 LinkedHashSet<String> parents=new LinkedHashSet<>();
                 Set<String> seen=new LinkedHashSet<>();
