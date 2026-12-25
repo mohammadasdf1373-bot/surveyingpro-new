@@ -55,12 +55,12 @@ jobs:
             private boolean blr(int v){return (v&0xfffffc1f)==0xd63f0000;}
             public void run() throws Exception {
               String outPath=getScriptArgs()[0];
-              long[] offsets={0x1a8L,0x128L,0x120L};
+              long[] offsets={0x198L,0x118L,0x110L};
               long[] counts={0,0,0};
               long scanned=0, matched=0;
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))){
                 out.println("Global raw AArch64 virtual-call scan for selected vtable slots");
-                out.println("Verified RTTI vtable deltas: OdDbBlockTableRecordImpl vtable 0x33eb870 slot 0x33eba18 => +0x1a8 target 0x2037f7c; OdDbPolyline vtable 0x342f280 slot 0x342f3a8 => +0x128 target 0x1f38150; OdDbDatabaseImpl vtable 0x3443020 slot 0x3443140 => +0x120 target 0x207b468.");
+                out.println("Verified Itanium ABI address-point offsets (subtract the two header words): OdDbBlockTableRecordImpl address point 0x33eb880, slot 0x33eba18 => +0x198 target 0x2037f7c; OdDbPolyline address point 0x342f290, slot 0x342f3a8 => +0x118 target 0x1f38150; OdDbDatabaseImpl address point 0x3443030, slot 0x3443140 => +0x110 target 0x207b468.");
                 MemoryBlock[] blocks=currentProgram.getMemory().getBlocks();
                 for(MemoryBlock block:blocks){
                   if(!block.isExecute())continue;
@@ -105,8 +105,8 @@ jobs:
                   }
                 }
                 out.println("[SUMMARY] executable_ldr_candidates="+scanned+
-                  " BTRImpl_0x1a8_calls="+counts[0]+" OdDbPolyline_0x128_calls="+counts[1]+
-                  " OdDbDatabaseImpl_0x120_calls="+counts[2]+" total_virtual_calls="+matched);
+                  " BTRImpl_0x198_calls="+counts[0]+" OdDbPolyline_0x118_calls="+counts[1]+
+                  " OdDbDatabaseImpl_0x110_calls="+counts[2]+" total_virtual_calls="+matched);
                 out.println("[END]");
               }
             }
