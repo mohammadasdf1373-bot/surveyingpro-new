@@ -136,9 +136,25 @@ jobs:
                 // OdDbPolyline implementation targets at matching slots
                 0x2462a70L,0x1c8a1a0L,0x207b4d4L,0x207b504L,
                 // Finish -> object factory -> OdDbDatabase virtual +0x198 candidate and its internal helpers
-                0x29a3d1cL,0x2701378L,0x19498ccL,0x1d8b3e4L,0x1778138L,
+                0x29a3d1cL,0x2701378L,0x19498ccL,0x1d8b3e4L,0x177813cL,
                 0x17276d4L,0x1724a60L,0x172467cL,0x17018d8L,0x213c300L,
-                0x1b43aa0L,0x1b435c8L,0x1856ca0L};
+                0x1b43aa0L,0x1b435c8L,0x1856ca0L,
+                // OdDbDatabase and OdDbDatabaseImpl vtable entries at their exact address points
+                0x1a93cf0L,0x24628e4L,0x1a92290L,0x177813cL,
+                0x207b468L,0x2462964L,0x207b488L,0x207b4bcL,
+                0x1c928fcL,0x1c9344cL,0x1c8a1a0L,0x1c8a1b0L,
+                0x24628b8L,0x207ca84L,0x207c924L,0x171d260L,
+                0x207b4ccL,0x207b4d4L};
+              // Split overlapping database vtable entrypoints so each slot is decompiled from its true address point.
+              long[] splitEntries={0x177813cL,0x207b488L,0x207b4bcL,0x207b4ccL,0x207b4d4L};
+              for(long v:splitEntries){
+                Address a=toAddr(v);
+                Function prior=currentProgram.getFunctionManager().getFunctionContaining(a);
+                if(prior!=null && !prior.getEntryPoint().equals(a)){
+                  println("[SPLIT] "+hx(a)+" removes containing "+hx(prior.getEntryPoint()));
+                  currentProgram.getFunctionManager().removeFunction(prior.getEntryPoint());
+                }
+              }
               DecompInterface dc=new DecompInterface();
               dc.setOptions(new DecompileOptions());dc.toggleCCode(true);dc.toggleSyntaxTree(true);dc.openProgram(currentProgram);
               try(PrintWriter out=new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))){
