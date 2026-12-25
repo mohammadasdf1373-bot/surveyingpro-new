@@ -66,7 +66,20 @@ jobs:
                   Pattern code = Pattern.compile("slot 0x[0-9a-fA-F]+ -> code 0x([0-9a-fA-F]+)");
                   for (String line : map.split("\\r?\\n")) {
                       if (line.startsWith("### ")) {
-                          if (line.contains("PlineJig")) active = "PlineJig";
+                          if (line.contains("OdObjectWithImplI20OdDbBlockTableRecord")) active = "OdDbBlockTableRecord-wrapper";
+                          else if (line.contains("OdObjectWithImplI12OdDbPolyline")) active = "OdDbPolyline-wrapper";
+                          else if (line.contains("OdDbBlockTableRecordImpl")) active = "OdDbBlockTableRecordImpl";
+                          else if (line.contains("OdDbBlockTableRecord")) active = "OdDbBlockTableRecord";
+                          else if (line.contains("OdDbDatabaseImpl")) active = "OdDbDatabaseImpl";
+                          else if (line.contains("OdDbDatabaseHelper")) active = "OdDbDatabaseHelper";
+                          else if (line.contains("OdDbDatabase")) active = "OdDbDatabase";
+                          else if (line.contains("OdDbPolylineImpl")) active = "OdDbPolylineImpl";
+                          else if (line.contains("OdDbDxfPolyline")) active = "OdDbDxfPolyline";
+                          else if (line.contains("OdGiPolylineImplForDbPolyline")) active = "OdGiPolylineImplForDbPolyline";
+                          else if (line.contains("OdDbPolyline")) active = "OdDbPolyline";
+                          else if (line.contains("OdDbEntityImpl")) active = "OdDbEntityImpl";
+                          else if (line.contains("OdDbEntity")) active = "OdDbEntity";
+                          else if (line.contains("PlineJig")) active = "PlineJig";
                           else if (line.contains("McEdPlineCmd")) active = "McEdPlineCmd";
                           else if (line.contains("LineJig")) active = "LineJig";
                           else active = "";
@@ -93,6 +106,7 @@ jobs:
                   LinkedHashSet<String> edges = new LinkedHashSet<>();
                   LinkedHashSet<String> indirect = new LinkedHashSet<>();
                   LinkedHashSet<String> callers = new LinkedHashSet<>();
+                  LinkedHashSet<String> polylineToDatabase = new LinkedHashSet<>();
                   FunctionIterator allFns = currentProgram.getFunctionManager().getFunctions(true);
                   Map<String,Function> all = new HashMap<>();
                   while (allFns.hasNext()) {
@@ -131,17 +145,27 @@ jobs:
                           ReferenceIterator ri = currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());
                           while (ri.hasNext()) {
                               Reference ref = ri.next();
-                              if (!ref.getReferenceType().isCall()) continue;
                               Function caller = resolve(ref.getFromAddress());
-                              callers.add((caller == null ? "<unknown>" : hex(caller.getEntryPoint())) + "\\t" + key + "\\t" + ref.getReferenceType() + "\\t" + ref.getFromAddress());
+                              String callerKey = caller == null ? "<unknown>" : hex(caller.getEntryPoint());
+                              String callerClass = nodeClass.get(callerKey);
+                              String targetClass = nodeClass.get(key);
+                              String refLine = callerKey + "\\t" + key + "\\t" + ref.getReferenceType() + "\\t" + ref.getFromAddress();
+                              callers.add(refLine);
+                              if (callerClass != null && targetClass != null &&
+                                  (callerClass.equals("PlineJig") || callerClass.equals("McEdPlineCmd") || callerClass.equals("LineJig")) &&
+                                  targetClass.startsWith("OdDb")) {
+                                  polylineToDatabase.add(callerClass + "\\t" + callerKey + "\\t" + targetClass + "\\t" + key + "\\t" + ref.getReferenceType() + "\\t" + ref.getFromAddress());
+                              }
                           }
                       }
                       out.println("\\n[DIRECT CALL EDGES FROM SEED FUNCTIONS]");
                       for (String e : edges) out.println(e);
                       out.println("\\n[INDIRECT OR UNRESOLVED CALLS]");
                       for (String e : indirect) out.println(e);
-                      out.println("\\n[EXTERNAL CALLERS INTO SEED FUNCTIONS]");
+                      out.println("\\n[REFERENCES INTO SEED FUNCTIONS - CALL AND DATA]");
                       for (String e : callers) out.println(e);
+                      out.println("\\n[POLYLINE OR LINE SEEDS REFERENCING DATABASE SEEDS]");
+                      for (String e : polylineToDatabase) out.println(e);
                       out.println("\\n[ONE-HOP CALLEE NODES]");
                       for (String k : expanded) out.println(k + "\\t" + nodeClass.get(k) + "\\t" + nodes.get(k).getName());
                       out.println("\\n[SEED FUNCTION SUMMARIES]");
@@ -151,7 +175,8 @@ jobs:
                       }
                       out.println("\\nSUMMARY seeds=" + seedKeys.size() + " nodes_with_callees=" + expanded.size() +
                                   " call_edges=" + edges.size() + " indirect_or_unresolved=" + indirect.size() +
-                                  " external_callers=" + callers.size());
+                                  " references_into_seeds=" + callers.size() +
+                                  " polyline_to_db_xrefs=" + polylineToDatabase.size());
                   }
               }
           }
@@ -177,8 +202,21 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add analysis-output/polyline-line-callgraph.txt analysis-output/callgraph-analysis.log analysis-output/callgraph-script.log
-          git commit -m "Add Polyline and Line call graph analysis" || echo "No report changes"
-          git push
+          git commit -m "Add Polyline, Line and Database call graph analysis" || echo "No report changes"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              sleep 3
+              continue
+            fi
+            if git push; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Could not publish call graph report after 3 attempts"
+          exit 1
       - name: Upload reports
         uses: actions/upload-artifact@v4
         with:
