@@ -47,6 +47,7 @@ jobs:
           import ghidra.program.model.address.*;
           import ghidra.program.model.listing.*;
           import ghidra.program.model.mem.*;
+          import ghidra.program.model.symbol.*;
           import ghidra.program.model.pcode.*;
           import java.io.*;
           import java.util.*;
