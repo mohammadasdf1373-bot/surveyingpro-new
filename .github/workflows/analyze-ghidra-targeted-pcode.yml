@@ -77,6 +77,9 @@ jobs:
                           if (line.contains("PlineJig")) active = "PlineJig";
                           else if (line.contains("McEdPlineCmd")) active = "McEdPlineCmd";
                           else if (line.contains("LineJig")) active = "LineJig";
+                          else if (line.contains("OdDbBlockTableRecordImpl")) active = "OdDbBlockTableRecordImpl";
+                          else if (line.contains("OdDbDatabaseImpl")) active = "OdDbDatabaseImpl";
+                          else if (line.contains("OdDbPolylineImpl")) active = "OdDbPolylineImpl";
                           else active = "";
                       }
                       Matcher m = code.matcher(line);
@@ -92,7 +95,12 @@ jobs:
                       0x27419b8L, 0x2748f48L, 0x2748fbcL, 0x2037f7cL,
                       0x1f38150L, 0x1a3cba0L, 0x1a3ca88L, 0x1a3caccL,
                       0x2400030L, 0x2400088L, 0x2400224L,
-                      0x273ff90L, 0x2740374L
+                      0x273ff90L, 0x2740374L,
+                      // Explicit Pline command -> entity update -> BTR/Database insertion candidates
+                      0x2897010L, 0x28951c0L, 0x28908acL, 0x288d6a8L, 0x288b4fcL,
+                      0x1845ca4L, 0x1845c78L, 0x1845d50L, 0x1845fb0L,
+                      0x1b9a464L, 0x1b9e120L, 0x207b330L,
+                      0x2743178L, 0x273d490L, 0x2740570L, 0x27419b8L
                   };
                   for (long value : lifecycleSeeds) seeds.put(value, "FinishCloseCancelLifecycle");
 
@@ -122,7 +130,7 @@ jobs:
                   LinkedHashSet<String> indirectOps = new LinkedHashSet<>();
                   LinkedHashSet<String> failures = new LinkedHashSet<>();
                   int processed = 0;
-                  final int MAX_FUNCTIONS = 220;
+                  final int MAX_FUNCTIONS = 600;
                   final int MAX_DEPTH = 2;
 
                   try (PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(outPath),"UTF-8"))) {
@@ -268,10 +276,10 @@ jobs:
             -scriptPath "$GITHUB_WORKSPACE/ghidra_scripts" \
             -postScript TargetedPolylinePcode.java \
               "$GITHUB_WORKSPACE/analysis-output/rtti-vtable-function-map.txt" \
-              "$GITHUB_WORKSPACE/analysis-output/polyline-line-targeted-pcode.txt" \
+              "$GITHUB_WORKSPACE/analysis-output/polyline-finish-transfer-ready-pcode-${GITHUB_RUN_ID}.txt" \
             -deleteProject \
-            -log "$GITHUB_WORKSPACE/analysis-output/targeted-pcode-analysis.log" \
-            -scriptlog "$GITHUB_WORKSPACE/analysis-output/targeted-pcode-script.log"
+            -log "$GITHUB_WORKSPACE/analysis-output/targeted-pcode-analysis-${GITHUB_RUN_ID}.log" \
+            -scriptlog "$GITHUB_WORKSPACE/analysis-output/targeted-pcode-script-${GITHUB_RUN_ID}.log"
           test -s analysis-output/polyline-line-targeted-pcode.txt
           grep -E "SUMMARY seeds=" analysis-output/polyline-line-targeted-pcode.txt
       - name: Publish targeted reports
@@ -279,7 +287,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add analysis-output/polyline-line-targeted-pcode.txt analysis-output/targeted-pcode-analysis.log analysis-output/targeted-pcode-script.log
-          git commit -m "Add bounded Polyline and Line P-code analysis" || echo "No report changes"
+          git commit -m "Expand Polyline Finish to BTR and Database P-code analysis" || echo "No report changes"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
             if git push; then
@@ -292,7 +300,7 @@ jobs:
       - name: Upload targeted reports
         uses: actions/upload-artifact@v4
         with:
-          name: polyline-line-targeted-pcode
+          name: polyline-finish-transfer-ready-pcode-${{ github.run_id }}
           path: |
             analysis-output/polyline-line-targeted-pcode.txt
             analysis-output/targeted-pcode-analysis.log
