@@ -1,0 +1,48 @@
+HOK / SURVEYINGPRO-NEW — POLYLINE FINISH → DATABASE APPEND TRACE
+Date: 2026-12-25
+Scope: static analysis only; libgstarcadmc.so; no HOK HOK source or algorithm changes.
+
+EXECUTION RESULT
+The existing Ghidra outputs were cross-correlated by exact function body, RTTI vtable address point, indirect-call offset, and caller context. Several earlier labels are false positives and must not be used as evidence of Finish or persistent insertion.
+
+1) 0x1F38150
+- RTTI places this address in the OdDbPolyline/implementation family at virtual slot offset +0x118 in the relevant address point.
+- The body is a vertex/geometry-data method: it manipulates an internal array/record sequence and reference-counted storage.
+- No direct call to OdDbBlockTableRecord::appendOdDbEntity or a database insertion routine is present in the decompiled body.
+- Therefore: NOT proven Finish; NOT proven database append.
+
+2) False-positive candidate 0x27447C8 / callsite 0x27447E0
+- Function body calls virtual slot +0x1A8 on its receiver, but then queries three indexed values and calls glGetIntegerv(0xD33,...).
+- It is graphics/OpenGL capability/state setup, not entity insertion.
+- The +0x1A8 offset alone is not enough to classify a call as BTR append.
+
+3) PlineJig-related slot +0x118 calls
+- 0x2740CA8 calls through an object returned by receiver+0x218, then calls virtual +0x118 with indices 0,1,2.
+- It stores the returned values into fields around +0x1FB8..+0x1FD0. The surrounding logic sets graphics/viewport configuration fields.
+- 0x2795B50 also invokes +0x118 in a file/filer path; its body processes an "OFCP" tagged stream and is not the interactive Finish path.
+- These are not database-append proof.
+
+4) OdDbBlockTableRecordImpl RTTI
+- RTTI identifies a primary vtable at 0x33EB870 (address point 0x33EB880).
+- Its slot +0x1A8 maps to 0x20384FC.
+- The decompiled 0x20384FC body is a geometry/input-event processing loop over point-like records and calls back into an input interface. It does not show a BTR append or database object registration.
+- Thus this slot is also NOT the persistent append method.
+
+5) Other reclassified candidates
+- 0x2745738 initializes/clears an object and its fields; constructor/lifecycle initialization, not Finish.
+- 0x2744518 performs rendering/state cleanup and releases a referenced object; no persistent append.
+- 0x2745494 updates display/graphics flags and releases temporary resources; no persistent append.
+- 0x27419B8 is geometry/render processing over vertex/index arrays; no database insertion visible.
+- 0x2038240 and 0x20384FC are geometry/input processing functions, not append routines.
+
+CURRENT CONCLUSION
+The call-graph pass has been executed against the existing full-analysis, RTTI, storage-finish, and entity-append traces. It eliminates several tempting but incorrect candidates. It has NOT yet proved the exact persistent insertion call or the final Finish-vs-Close-vs-Cancel split.
+
+NEXT REQUIRED ANALYSIS
+A. Resolve the receiver type and this-adjustment for the OdDbBlockTableRecordImpl vtable callsites in the actual McEdPlineCmd Finish caller chain; do not infer receiver type from slot offset alone.
+B. Inspect every method in the OdDbBlockTableRecordImpl primary vtable around slots +0x180..+0x220 and trace any method that allocates/opens an OdDbEntity, returns an OdDbObjectId/handle, updates the owning database, or invokes a DatabaseImpl virtual method.
+C. Trace the concrete OdDbDatabaseImpl candidates from the matching receiver (not every same-offset candidate): especially the function that mutates the object table/owner relation and the return value/ID path.
+D. Compare the resulting path against the PlineJig finish/close/cancel event dispatch and prove which branch reaches that mutation.
+E. Evidence standard: a concrete caller → resolved receiver/vtable target → function body → database/object-table mutation → returned object ID/handle. Until all links exist, label the result UNPROVEN.
+
+No application source was modified. No HOK HOK code, branch, or build was touched.
