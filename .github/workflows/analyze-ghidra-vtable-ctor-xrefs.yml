@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ghidra-vtable-ctor-xrefs-v4
+  group: ghidra-vtable-ctor-xrefs-v5
   cancel-in-progress: false
 
 jobs:
@@ -150,6 +150,7 @@ jobs:
               targets.put(0x33eb880L,"OdDbBlockTableRecordImpl vtable address point");
               targets.put(0x342f290L,"OdDbPolyline vtable address point");
               targets.put(0x3443030L,"OdDbDatabaseImpl vtable address point");
+              targets.put(0x3618fd0L,"unnamed function-pointer table containing 0x27df6ac");
               long hits=0;
               for(MemoryBlock block:currentProgram.getMemory().getBlocks()){
                 if(block.isExecute())continue;
@@ -184,6 +185,7 @@ jobs:
               String map=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(mapPath)),"UTF-8");
               String[] wanted={"McEdPlineCmd","PlineJig","LineJig","OdDbPolyline","OdDbBlockTableRecord","OdDbDatabase"};
               LinkedHashMap<Long,String> vptrs=new LinkedHashMap<>();
+              vptrs.put(0x3618fd0L,"unnamed function-pointer table containing 0x27df6ac");
               String active="";
               long candidate=0;boolean waiting=false;boolean wantedTable=false;
               Pattern p=Pattern.compile("vtable candidate=0x([0-9a-fA-F]+)");
