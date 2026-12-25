@@ -51,7 +51,7 @@ jobs:
         run: |
           LIB="extracted/libgstarcadmc.so"
           strings -a -t x -n 4 "$LIB" > analysis-output/strings-with-offsets.txt
-          grep -Ei 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|Java_|native[A-Z_]|GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig|polyline|vertex|grip|snap|cursor|touch|gesture|render|entity|geometry|area|angle|OdDbPolyline|OdDb2dPolyline|OdDb3dPolyline|OdDbBlockTableRecord|OdDbDatabase|OdDbBlockTable|OdDbEntity|OdDbObject' analysis-output/strings-with-offsets.txt > analysis-output/target-strings.txt || true
+          grep -Ei 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|Java_|native[A-Z_]|GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig|polyline|vertex|grip|snap|cursor|touch|gesture|render|entity|geometry|area|angle|OdDbPolyline|OdDb2dPolyline|OdDb3dPolyline|OdDbBlockTableRecord|OdDbDatabase|OdDbBlockTable|OdDbEntity|OdDbObject|IcGePolyline2d|IcGePolyline3d|IcDynArrayBase|IcList|IcDList|IcPDList|OdDbDxfPolyline|OdGiPolylineImplForDbPolyline' analysis-output/strings-with-offsets.txt > analysis-output/target-strings.txt || true
           grep -Ei -C 5 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|GripMgrImpl|McEdPlineCmd|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig' analysis-output/strings-with-offsets.txt > analysis-output/target-strings-context.txt || true
           grep -Ei 'JNI_OnLoad|JNI_OnUnload|RegisterNatives|Java_|native[A-Z_]' analysis-output/strings-with-offsets.txt > analysis-output/jni-candidates.txt || true
           grep -E 'N3ocs[0-9]+(GripMgrImpl|McEdPlineCmd|PlineJig|LineJig|GripEntity|GripMgrListener|OsnapMgr|OsnapRecord|MeasureAreaJig|MeasureAngleJig)' analysis-output/strings-with-offsets.txt > analysis-output/target-rtti-raw.txt || true
@@ -75,7 +75,13 @@ jobs:
               "10OdDbEntity", "10OdDbObject", "12OdDb2dVertex", "20OdDb3dPolylineVertex",
               "16OdObjectWithImplI12OdDbPolyline16OdDbPolylineImplE",
               "16OdObjectWithImplI14OdDb2dPolyline18OdDb2dPolylineImplE",
-              "16OdObjectWithImplI14OdDb3dPolyline18OdDb3dPolylineImplE"
+              "16OdObjectWithImplI14OdDb3dPolyline18OdDb3dPolylineImplE",
+              "14IcGePolyline2d", "14IcGePolyline3d",
+              "14IcDynArrayBaseIP14IcGePolyline2dE", "6IcListIP14IcGePolyline2dE",
+              "7IcDListIP14IcGePolyline2dE", "8IcPDListI14IcGePolyline2dE",
+              "14IcDynArrayBaseI14IcGePolyline2dE", "6IcListI14IcGePolyline2dE",
+              "7IcDListI14IcGePolyline2dE", "8IcPDListI14IcGePolyline2dE",
+              "14OdDbDxfPolyline", "29OdGiPolylineImplForDbPolyline"
           ]
           out = []
           with open(path, "rb") as f:
