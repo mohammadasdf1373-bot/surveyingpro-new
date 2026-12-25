@@ -92,6 +92,9 @@ jobs:
                 // Candidate block-record acquisition and entity-append path below 0x29a3d1c
                 0x19498ccL,0x2701378L,0x2701510L,0x277d248L,0x1d8907cL,
                 0x1b6b7b8L,0x29efac8L,
+                // Entity registration delegate from 0x19498cc and its context helpers
+                0x213c300L,0x1856ca0L,0x1d8b3e4L,0x1b43aa0L,0x1b435c8L,
+                0xa07924L,0x1bba1f4L,0x1bba06cL,0x1b6ba08L,0x1d88fe4L,
                 // Trace the global manager dispatch and object-registration handoff
                 0x2701510L,0x2701378L,0x19498ccL,0x277d248L,0x1b6b7b8L,0x1d8907cL,
                 0x19499f0L,0x19499f8L,0x1949a0cL,0x0193b08cL,0x213c300L,0x1d8b3e4L,0x1b6ba08L,0x1b6b50cL,
